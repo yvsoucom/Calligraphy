@@ -46,7 +46,7 @@ CHISE_FILES = (
 )
 SOURCE_LICENSES = {
     "unihan": "Unicode License v3; see https://www.unicode.org/license.txt",
-    "cjkvi_ids": "GPL-2.0 for ids.txt lineage; see upstream README and CHISE lineage",
+    "cjkvi_ids": "Follows CHISE IDS terms (GPL-2.0-or-later); see upstream README and CHISE lineage",
     "chise_ids": "GPL-2.0-or-later; see upstream COPYING",
 }
 IDC_ARITY = {ch: (3 if ch in "⿲⿳" else 2) for ch in "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻"}
@@ -321,6 +321,7 @@ def build_records(unihan: dict[int, dict[str, str]],
             },
             "epistemic_status": "candidate",
             "source_refs": [unihan_ref],
+            "source_properties": props,
             "forms": [form],
             "language_profiles": _language_profiles(props, [unihan_ref]),
             "notes": "Generated from Unihan properties and source-scoped IDS analyses. No Li Bai sample records are read or migrated.",

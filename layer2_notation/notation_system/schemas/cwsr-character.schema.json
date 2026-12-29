@@ -156,6 +156,13 @@
       "items": {
         "$ref": "#/$defs/recordReference"
       }
+    },
+    "source_properties": {
+      "type": "object",
+      "description": "Verbatim Unicode Unihan property values keyed by their original Unihan property identifiers. Preserve raw values; interpret them only through property-specific rules and retain the Unihan source reference.",
+      "additionalProperties": {
+        "type": "string"
+      }
     }
   },
   "$defs": {

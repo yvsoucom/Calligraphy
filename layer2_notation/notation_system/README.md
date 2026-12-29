@@ -72,3 +72,6 @@ The corpus uses index.json entries with exactly unicode and file, and JSON shard
 Stroke-type taxonomy entries are not duplicated in character records. Where a future source-backed character annotation identifies a stroke type, it must reference the existing canonical WORK taxonomy ID. The three corpus sources do not themselves provide a verified per-character calligraphic stroke sequence, so the importer creates no such assignments.
 
 The generated corpus retains the separate licenses of its source data. The root MIT license covers project-authored importer code only; it does not relicense Unicode Unihan or GPL-licensed IDS data.
+
+
+The character record schema also preserves all raw Unihan property/value pairs in source_properties. This is a provenance-bearing source-data field, not a claim that every Unihan property has been semantically interpreted.

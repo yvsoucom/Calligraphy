@@ -61,6 +61,9 @@ Layer 1 owns acquisition, source revision pinning, source-license assessment, ex
 
 CJKVI ids.txt is CHISE-derived. Matching entries are retained with both source references but are not treated as independent corroboration. Alternative IDS expressions remain separate candidate analyses. Original expressions and source locators are preserved.
 
-The corpus contains third-party data under source-specific terms (Unicode License v3 and GPL-2.0 / GPL-2.0-or-later for the IDS datasets). The root MIT license covers importer code only and does not relicense the generated corpus. Keep the generated corpus and its source notices distinct from MIT-only derived score packages; do not silently redistribute corpus records as MIT.
+The corpus contains third-party data under source-specific terms (Unicode License v3 and CHISE GPL-2.0-or-later terms for the IDS datasets). The root MIT license covers importer code only and does not relicense the generated corpus. Keep the generated corpus and its source notices distinct from MIT-only derived score packages; do not silently redistribute corpus records as MIT.
 
 Unihan, CJKVI IDS and CHISE IDS do not provide a verified per-character calligraphic stroke sequence/type mapping. The importer therefore does not invent stroke assignments. Any future stroke-type annotation must reference existing canonical Layer-2 WORK stroke-type concept IDs; unresolved mappings remain unresolved.
+
+
+The importer stores all Unihan property/value pairs verbatim in the character record's source_properties object, in addition to normalized language-profile readings. This prevents loss of properties not yet modeled by the ontology; raw values remain source data, not silently interpreted semantic facts.

@@ -9366,3 +9366,8 @@ The existing repository license audit uses a strict MIT-only default for bundled
 The Layer-1 importer and the two Layer-2 corpus schemas are added in this change. The importer downloads the three pinned sources, creates source-scoped candidate decompositions and language profiles, and writes the Unicode-to-shard index and 1,000-record shards. It does not consume any Li Bai sample files. The corpus itself is generated locally at runtime and is not committed as a large data dump by this code change.
 
 Validation status must be reported from actual test/CI results after the commit; no full source download or complete corpus generation is claimed by this log entry.
+
+
+### Additional source-property preservation
+
+The Character schema now allows source_properties, and the importer copies every Unihan property/value pair verbatim into each corresponding character record. Normalized language profiles are derived only for the explicitly mapped Unihan reading properties. Other values remain raw, provenance-linked source data until a property-specific interpretation is reviewed.

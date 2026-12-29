@@ -46,6 +46,7 @@ class CJKCharacterCorpusImporterTests(unittest.TestCase):
             {"unihan":"a"*64,"cjkvi_ids":"b"*64,"chise_ids":"c"*64},
         )
         self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["source_properties"]["kMandarin"], "míng")
         decompositions = records[0]["forms"][0]["decompositions"]
         self.assertEqual([d["raw_expression"] for d in decompositions], ["⿰日月","⿱日月"])
         self.assertEqual([d["source_refs"][0]["source_id"] for d in decompositions],
