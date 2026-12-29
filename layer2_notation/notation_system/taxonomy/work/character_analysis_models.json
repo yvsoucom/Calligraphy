@@ -24,7 +24,33 @@
         "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "按明确声明的构形模型描述字形的部件与拓扑关系；不自动构成历史字源结论。",
+        "en": "Describes components and topological relations under an explicitly declared graphic analysis model; it is not automatically an etymological claim."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.analysis_model.dictionary_radical",
@@ -46,7 +72,33 @@
         "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "按指定字典或检字体系记录部首及索引角色；不等同于完整图形分解。",
+        "en": "Records a radical and indexing role under a named dictionary or lookup system; it is not equivalent to a complete graphic decomposition."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.analysis_model.pedagogical_component",
@@ -68,7 +120,33 @@
         "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "按特定教学体系划分便于识读或书写教学的部件；不得默认为唯一或普遍分解。",
+        "en": "Segments a character according to a specified pedagogical system; do not treat it as the sole or universal decomposition."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.analysis_model.model_specific",
@@ -90,7 +168,33 @@
         "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "仅在明确命名的来源、学派、模型或数据集约定内成立的结构分析。",
+        "en": "A structural analysis valid only within a named source, school, model or dataset convention."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.analysis_model.mixed",
@@ -112,7 +216,33 @@
         "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "同一记录组合多个分析约定；必须分别标识各部分所依据的模型与证据。",
+        "en": "Combines more than one analysis convention; each part must identify its own model and evidence."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.analysis_model.unknown",
@@ -134,7 +264,33 @@
         "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "分析约定未确定或来源未说明；保留未知状态，不推断分析模型。",
+        "en": "The analysis convention is undetermined or unstated by the source; preserve the unknown state rather than inferring a model."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     }
   ]
 }
