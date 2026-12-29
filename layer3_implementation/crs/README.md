@@ -19,3 +19,12 @@ The active CRS implementation target is **v0.4.0**.
 The v0.4.0 preview does not synthesize stroke paths. It preserves unresolved
 stroke units and reports them as such. See the workflow artifact report for
 source, plan and renderer hashes and explicit limitations.
+
+
+## CWSR source-score compatibility
+
+The v0.4.0 compiler accepts CWSR score schema versions **1.2.1** and
+**1.2.2**. Both versions share the whole-work → page → line → character →
+stroke hierarchy consumed by this compiler. The compiler records a hash of
+the exact source score and does not infer stroke geometry or brush trajectories
+from either schema version.
