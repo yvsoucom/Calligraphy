@@ -163,6 +163,24 @@
       "additionalProperties": {
         "type": "string"
       }
+    },
+    "entity_semantics": {
+      "$ref": "cwsr-semantic-core.schema.json#/$defs/entityIdentity",
+      "description": "Portable identity/semantic contract for this character entity; separate from its glyph forms, language profiles, decomposition analyses and score occurrences."
+    },
+    "name_representations": {
+      "type": "array",
+      "items": {
+        "$ref": "cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+      },
+      "description": "Language/script-tagged names and aliases for the character entity."
+    },
+    "typed_relations": {
+      "type": "array",
+      "items": {
+        "$ref": "cwsr-semantic-core.schema.json#/$defs/semanticRelation"
+      },
+      "description": "Portable typed semantic relationships; legacy relationship objects remain for migration."
     }
   },
   "$defs": {
