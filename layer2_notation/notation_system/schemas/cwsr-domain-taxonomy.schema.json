@@ -44,40 +44,12 @@
     "scope_axis": {
       "type": "array",
       "items": {
-        "type": "object",
-        "required": [
-          "id",
-          "level",
-          "name_zh",
-          "scope"
-        ],
-        "properties": {
-          "id": {
-            "enum": [
-              "stroke",
-              "character",
-              "line",
-              "page",
-              "whole_work"
-            ]
-          },
-          "level": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 5
-          },
-          "name_zh": {
-            "type": "string"
-          },
-          "scope": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "additionalProperties": false
-      }
+        "$ref": "cwsr-semantic-core.schema.json#/$defs/structuralScope"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "description": "Shared CWSR structural scopes, defined once and reused across all three semantic domains."
     },
     "script_profiles": {
       "type": "object"
@@ -120,6 +92,10 @@
         }
       },
       "additionalProperties": true
+    },
+    "semantic_contract_version": {
+      "type": "string",
+      "const": "1.0.0"
     }
   },
   "$defs": {
@@ -130,11 +106,13 @@
         "domain",
         "family",
         "name",
-        "definition",
         "scope",
         "status",
         "evidence",
-        "relations"
+        "relations",
+        "semantic_definition",
+        "ontology",
+        "semantic_review"
       ],
       "properties": {
         "id": {
@@ -152,27 +130,11 @@
           "type": "string"
         },
         "name": {
-          "type": "object",
-          "required": [
-            "zh",
-            "en"
-          ],
-          "properties": {
-            "zh": {
-              "type": "string"
-            },
-            "en": {
-              "type": "string"
-            }
-          },
-          "additionalProperties": false
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/localizedText"
         },
         "definition": {
           "type": "object",
-          "required": [
-            "en",
-            "zh"
-          ],
+          "description": "Deprecated legacy field retained temporarily for consumer migration. semantic_definition is the only authoritative semantic definition.",
           "properties": {
             "en": {
               "type": "string"
@@ -212,7 +174,7 @@
         "relations": {
           "type": "array",
           "items": {
-            "type": "object"
+            "$ref": "cwsr-semantic-core.schema.json#/$defs/semanticRelation"
           }
         },
         "symbol": {
@@ -247,7 +209,8 @@
           "type": "string"
         },
         "broader_concept_id": {
-          "type": "string"
+          "type": "string",
+          "description": "Deprecated local-only relation shortcut; migrate to a typed portable ontology relation."
         },
         "review_status": {
           "type": "string"
@@ -262,7 +225,7 @@
         "aliases": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
           }
         },
         "examples": {
@@ -277,6 +240,61 @@
         },
         "notes": {
           "type": "string"
+        },
+        "semantic_definition": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/localizedText"
+        },
+        "ontology": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/ontology"
+        },
+        "semantic_review": {
+          "type": "object",
+          "required": [
+            "status",
+            "review_required",
+            "source_definition_status",
+            "note"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "UNRESOLVED",
+                "CANDIDATE",
+                "PENDING_DOMAIN_REVIEW",
+                "REVIEWED",
+                "APPROVED",
+                "REJECTED"
+              ]
+            },
+            "review_required": {
+              "type": "boolean"
+            },
+            "source_definition_status": {
+              "enum": [
+                "NOT_PROMOTED",
+                "CANDIDATE_ONLY",
+                "REVIEWED_AND_PROMOTED"
+              ]
+            },
+            "review_flags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reviewer": {
+              "type": "string"
+            },
+            "reviewed_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": true
