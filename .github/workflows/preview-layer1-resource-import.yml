@@ -29,6 +29,64 @@ jobs:
         run: |
           cp data/layer1_intelligence/knowledge.sqlite3 /tmp/knowledge-preview.sqlite3
           PYTHONPATH=. python -m layer1_intelligence.knowledge.knowledge_store --database /tmp/knowledge-preview.sqlite3 init
+      - name: Enforce MIT-compatible source licenses
+        env:
+          PACKAGE_PATH: ${{ inputs.package }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          package_path = Path(os.environ["PACKAGE_PATH"])
+          package = json.loads(package_path.read_text(encoding="utf-8"))
+
+          # Allow only explicit, permissive licenses compatible with the
+          # repository's MIT distribution. Share-alike, non-commercial,
+          # proprietary, unknown, and missing licenses fail closed.
+          aliases = {
+              "CC0": "CC0-1.0",
+              "CC0 1.0": "CC0-1.0",
+              "CC BY 4.0": "CC-BY-4.0",
+              "CC-BY 4.0": "CC-BY-4.0",
+              "CREATIVE COMMONS ATTRIBUTION 4.0": "CC-BY-4.0",
+          }
+          allowed = {
+              "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause",
+              "ISC", "0BSD", "Unlicense", "CC0-1.0", "CC-BY-4.0",
+          }
+
+          sources = package.get("sources")
+          if not isinstance(sources, list) or not sources:
+              raise SystemExit("LICENSE CHECK FAILED: package has no declared sources.")
+
+          failures = []
+          for source in sources:
+              if not isinstance(source, dict):
+                  failures.append("malformed source record")
+                  continue
+              source_id = source.get("source_id", "<missing source_id>")
+              raw = source.get("license")
+              if not isinstance(raw, str) or not raw.strip():
+                  failures.append(f"{source_id}: license is missing or unknown")
+                  continue
+              declared = raw.strip()
+              normalized = aliases.get(declared.upper(), declared)
+              if normalized not in allowed:
+                  failures.append(
+                      f"{source_id}: {declared!r} is not on the MIT-compatible allow-list"
+                  )
+                  continue
+              print(f"LICENSE OK: {source_id}: {declared} ({normalized})")
+
+          if failures:
+              print("LICENSE CHECK FAILED:")
+              for failure in failures:
+                  print(f" - {failure}")
+              raise SystemExit(1)
+
+          print(f"License compatibility passed for {len(sources)} source(s).")
+          PY
       - name: Validate and preview without writing to the tracked database
         env:
           PACKAGE_PATH: ${{ inputs.package }}
