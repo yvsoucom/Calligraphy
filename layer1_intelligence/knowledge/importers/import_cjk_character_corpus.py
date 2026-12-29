@@ -29,6 +29,7 @@ DEFAULT_OUTPUT = ROOT / "layer2_notation" / "notation_system" / "taxonomy" / "ch
 DEFAULT_CACHE = Path.home() / ".cache" / "calligraphy-character-corpus"
 SHARD_SIZE = 1000
 VERSION = "2.0.0"
+CORPUS_SCHEMA_VERSION = "1.0.0"
 
 UNIHAN_VERSION = "18.0.0"
 UNIHAN_URL = f"https://www.unicode.org/Public/{UNIHAN_VERSION}/ucd/Unihan.zip"
@@ -325,11 +326,11 @@ def write_corpus(records: list[dict[str, Any]], output: Path, source_manifest: d
         shard_no = offset // SHARD_SIZE + 1
         filename = f"characters_{shard_no:04d}.json"
         chunk = ordered[offset:offset + SHARD_SIZE]
-        payload = {"schema_version": VERSION, "source_manifest": source_manifest, "records": chunk}
+        payload = {"schema_version": CORPUS_SCHEMA_VERSION, "source_manifest": source_manifest, "records": chunk}
         _atomic_json(output / filename, payload, overwrite)
         entries.extend({"unicode": f"U+{int(r['identity']['unicode_codepoints'][0],16):04X}",
                         "file": filename} for r in chunk)
-    _atomic_json(output / "index.json", {"schema_version": VERSION, "entries": entries}, overwrite)
+    _atomic_json(output / "index.json", {"schema_version": CORPUS_SCHEMA_VERSION, "entries": entries}, overwrite)
     for stale in existing - expected:
         (output / stale).unlink()
     return {"characters": len(ordered), "shards": (len(ordered) + SHARD_SIZE - 1) // SHARD_SIZE,
