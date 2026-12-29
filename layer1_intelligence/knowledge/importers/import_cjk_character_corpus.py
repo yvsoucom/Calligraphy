@@ -119,11 +119,14 @@ def _parse_codepoint(token: str) -> int | None:
 def parse_ids_lines(data: bytes, source_id: str) -> dict[int, list[dict[str, str]]]:
     found: dict[int, list[dict[str, str]]] = defaultdict(list)
     current_file = ""
+    file_line_no = 0
     for line_no, raw in enumerate(data.decode("utf-8-sig").splitlines(), 1):
         line = raw.strip()
         if line.startswith(";; FILE "):
             current_file = line[len(";; FILE "):].strip()
+            file_line_no = 0
             continue
+        file_line_no += 1
         if not line or line.startswith((";", "#")):
             continue
         cols = raw.split("\t")
@@ -142,7 +145,7 @@ def parse_ids_lines(data: bytes, source_id: str) -> dict[int, list[dict[str, str
             "glyph": glyph, "expression": expression, "apparent": apparent or "",
             "alternatives": alternatives,
             "source_id": source_id, "locator": (
-                f"{current_file}:line:{line_no}" if current_file else f"line:{line_no}"
+                f"{current_file}:line:{file_line_no}" if current_file else f"line:{line_no}"
             ),
         })
     return dict(found)
@@ -367,6 +370,28 @@ def _atomic_json(path: Path, value: Any, overwrite: bool) -> None:
     temporary.replace(path)
 
 
+def validate_records(records: list[dict[str, Any]]) -> None:
+    """Validate generated records against the canonical Layer-2 Character schema."""
+    from jsonschema import Draft202012Validator
+    from referencing import Registry, Resource
+
+    character_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-character.schema.json"
+    source_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-source-reference.schema.json"
+    character_schema = json.loads(character_path.read_text(encoding="utf-8"))
+    source_schema = json.loads(source_path.read_text(encoding="utf-8"))
+    registry = Registry().with_resource(
+        character_schema["$id"], Resource.from_contents(character_schema)
+    ).with_resource(source_schema["$id"], Resource.from_contents(source_schema))
+    validator = Draft202012Validator(character_schema, registry=registry)
+    errors = []
+    for index, record in enumerate(records):
+        for error in validator.iter_errors(record):
+            location = "/".join(str(part) for part in error.absolute_path)
+            errors.append(f"record[{index}]/{location}: {error.message}")
+    if errors:
+        raise ValueError("Generated character records failed schema validation:\\n" + "\\n".join(errors))
+
+
 def run(output: Path, cache: Path, overwrite: bool = False) -> dict[str, int]:
     acquired = acquire(cache)
     unihan_bytes = acquired["unihan"][0]
@@ -377,6 +402,7 @@ def run(output: Path, cache: Path, overwrite: bool = False) -> dict[str, int]:
     chise = parse_ids_lines(chise_bytes, "chise_ids")
     digests = {key: value[1] for key, value in acquired.items()}
     records = build_records(unihan, cjkvi, chise, digests)
+    validate_records(records)
     manifest = {
         "importer_version": VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),

@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 from layer1_intelligence.knowledge.importers.import_cjk_character_corpus import (
-    build_records, parse_ids_lines, parse_ids_tree, write_corpus,
+    build_records, parse_ids_lines, parse_ids_tree, validate_records, write_corpus,
 )
 
 
@@ -29,7 +29,7 @@ class CJKCharacterCorpusImporterTests(unittest.TestCase):
             ";; FILE IDS-UCS-Basic.txt\nU+4E00\t一\t⿱一丨\n".encode(),
             "chise_ids",
         )
-        self.assertEqual(chise[0x4E00][0]["locator"], "IDS-UCS-Basic.txt:line:2")
+        self.assertEqual(chise[0x4E00][0]["locator"], "IDS-UCS-Basic.txt:line:1")
 
     def test_recursive_ids_tree_has_operator_and_component_nodes(self):
         tree = parse_ids_tree("⿰日⿱月明", "test")
@@ -46,6 +46,7 @@ class CJKCharacterCorpusImporterTests(unittest.TestCase):
             {"unihan":"a"*64,"cjkvi_ids":"b"*64,"chise_ids":"c"*64},
         )
         self.assertEqual(len(records), 1)
+        validate_records(records)
         self.assertEqual(records[0]["source_properties"]["kMandarin"], "míng")
         decompositions = records[0]["forms"][0]["decompositions"]
         self.assertEqual([d["raw_expression"] for d in decompositions], ["⿰日月","⿱日月"])
