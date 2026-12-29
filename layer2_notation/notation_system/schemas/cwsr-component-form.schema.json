@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-component-form.schema.json",
+  "title": "CWSR Component Form",
+  "description": "A glyph-bearing form attached to one component entity. Form identity is separate from component identity; preserve exact source token strings and do not collapse forms by glyph equality.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "component_form_id",
+    "component_entity_id",
+    "glyph",
+    "form_kind",
+    "form_status"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.component_form"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "component_form_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "component_entity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "glyph": {
+      "type": "string",
+      "minLength": 1
+    },
+    "script_profile": {
+      "enum": [
+        "kaishu",
+        "xingshu",
+        "caoshu",
+        "lishu",
+        "zhuanshu",
+        "other",
+        "unknown"
+      ]
+    },
+    "form_kind": {
+      "enum": [
+        "standard",
+        "positional_allograph",
+        "historical_allograph",
+        "regional_variant",
+        "source_registry_form",
+        "composite_token",
+        "unencoded_token",
+        "unknown"
+      ]
+    },
+    "form_status": {
+      "enum": [
+        "candidate",
+        "source_supported",
+        "reviewed",
+        "approved",
+        "rejected",
+        "legacy_unreviewed"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+      },
+      "uniqueItems": true
+    },
+    "witness": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "document_ref": {
+          "type": "string"
+        },
+        "record_locator": {
+          "type": "string"
+        },
+        "registry_version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
