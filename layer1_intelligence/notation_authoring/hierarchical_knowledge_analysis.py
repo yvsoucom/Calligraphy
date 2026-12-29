@@ -13,11 +13,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
-from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
-
 try:
+    from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
     from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
 except ImportError:
+    from cwsr_schema_loader import build_score_validator
     from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
