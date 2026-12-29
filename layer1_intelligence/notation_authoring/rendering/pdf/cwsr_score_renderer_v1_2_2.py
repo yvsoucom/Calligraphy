@@ -204,13 +204,13 @@ def _stroke_table_rows(score_data: dict[str, Any]) -> list[dict[str, Any]]:
 
 def render_score(score: dict[str, Any], output_path: Path) -> Path:
     if score.get("schema_id") != "cwsr.calligraphy_score" or score.get("schema_version") != "1.2.2":
-        raise ValueError("This renderer accepts only CWSR schema_version 1.2.1.")
+        raise ValueError("This renderer accepts only CWSR schema_version 1.2.2.")
     from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
     from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
     schema_errors = list(build_score_validator("1.2.2").iter_errors(score))
     if schema_errors:
         details = [f"{list(error.absolute_path)}: {error.message}" for error in schema_errors]
-        raise ValueError("CWSR v1.2.2 JSON Schema validation failed:\\n- " + "\\n- ".join(details))
+        raise ValueError("CWSR v1.2.2 JSON Schema validation failed: " + "; ".join(details))
     errors = validate_score(score, allow_proposed=True)
     if errors:
         raise ValueError("CWSR v1.2.2 semantic validation failed:\n- " + "\n- ".join(errors))
