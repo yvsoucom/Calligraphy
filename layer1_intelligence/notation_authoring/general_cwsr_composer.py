@@ -86,7 +86,7 @@ try:
 except ImportError:  # module execution from package root is preferred
     from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
     from score_semantic_validator import validate_score
-    from cwsr_schema_loader import build_score_validator
+    from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
 
 try:
     from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
@@ -2609,7 +2609,7 @@ def compose(
     return compose_score(request, allow_proposed=allow_proposed, **kwargs)
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Compose a general CWSR v1.2.1 score from user text, script and optional style.")
+    parser = argparse.ArgumentParser(description="Compose a general CWSR v1.2.2 score from user text, script and optional style.")
     parser.add_argument("--request", type=Path, required=True, help="JSON or human-readable text authoring request")
     parser.add_argument("--output", type=Path, required=True, help="Output score JSON")
     parser.add_argument("--coverage-report", type=Path, help="Optional knowledge coverage JSON")
