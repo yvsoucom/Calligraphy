@@ -9162,3 +9162,13 @@ The user directed that this work proceed on `research/three-layer-agi`, adding J
 All newly authored JSON documents were parsed as JSON before creation. The two new taxonomy partitions were constructed with the existing CWSR concept-record shape, correct WORK-prefixed IDs and PROPOSED status. This change has not yet run the repository's JSON Schema validator, taxonomy loader, Python test suite or GitHub Actions; no claim of runtime validation or CI success is made here. The mapping is an architecture contract, not a data export.
 
 No SQLite data was exported, imported, modified or deleted. No character or component instances were bulk-generated, and no source assertions were promoted. `master` was not modified. The next implementation gate is to add Layer-1 JSON Schemas/instances for source and review governance, then build a deterministic lossless exporter and parity audit before changing the composer or retiring SQLite.
+
+
+### 2026-12-29 — JSON-native contract validation follow-up
+
+- The WORK taxonomy version was advanced to `0.1.1-draft` because the manifest-declared concept set expanded additively from 173 to 182. Existing concept IDs were not rewritten.
+- The two active CWSR v1.2.1 score instances (Li Bai 《静夜思》 and Yan Zhenqing 《颜家庙碑》 excerpt) were updated only at `taxonomy_versions.domains.WORK` to pin the new WORK taxonomy revision. The legacy Li Bai v1.0.0 migration-draft fixture was updated at its corresponding `notation.taxonomy_versions.work` pin. Score content and semantic annotations were not otherwise changed.
+- Existing conformance expectations were updated from 173 to 182 WORK concepts. The initial CI run exposed these stale expectations and pins; they were corrected rather than suppressing validation or reverting the taxonomy revision.
+- Added `layer2_notation/notation_system/validation/tests/test_json_native_contracts.py`. It checks Draft 2020-12 schema validity, representative character/component/decomposition instances (including unresolved nodes), manifest-driven taxonomy loading and unique IDs, and one-to-one coverage of all 25 SQLite schema-v6 tables in the mapping.
+- Final GitHub Actions run `52437517714` completed successfully on commit `383a2c2a11c90aace6ac833191d5873ae0e7d29d`: CWSR schema/semantic conformance tests, Layer-1 notation-authoring tests, and the complete unittest suite all passed.
+- No database export/import or production SQLite modification occurred. `master` remains untouched. The JSON contracts and table map are now in place, but a deterministic lossless Layer-1 JSON export, parity audit, and composer migration are still future work.
