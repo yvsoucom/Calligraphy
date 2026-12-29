@@ -9386,3 +9386,18 @@ The pinned CHISE source includes 15 abstract-character IDS files and six glyph-o
 ## 2026-12-30 — CJK corpus permissive-source decision
 
 The user approved revising the Layer-1 CJK character corpus importer to use Unicode Unihan 18.0 and Yi Bai IDS as the first permissive-source configuration. Unihan remains under Unicode License v3 (SPDX Unicode-3.0), not MIT. Yi Bai `ids_lv0.txt` is pinned to commit `2f5edf58fe49e4a0dcaba73097756c5f0172da07` and carries the repository's explicit MIT license (Copyright (c) 2021 Yi Bai); because its README does not document upstream data lineage, its decompositions remain candidate evidence and are not treated as independently corroborated. The importer preserves primary and alternative expressions separately, records source locators/checksums/license metadata, and only parses plain IDC syntax with dot separators. Extended or malformed expressions remain verbatim unresolved nodes. CHISE and CHISE-derived CJKVI are excluded due to GPL/CHISE lineage. hfhchan/ids is deferred pending a separate coverage and lineage audit; CJK Decomposition Data is not selected because it is archived and its repository README license list conflicts with its Apache-2.0 LICENSE file. No Li Bai sample input or stroke-order inference is permitted. The corpus remains source-specifically licensed, not wholly MIT. This decision and implementation scope are documented in `research_decisions/2026-12-30-cjk-corpus-permissive-source-decision.md`.
+
+
+## 2026-12-30 — Self-describing taxonomy semantics and ontology fields
+
+The user requires every canonical taxonomy entry to carry explicit semantic content, not merely a local identifier. The motivation is cross-agent and cross-repository interoperability: independent agents cannot be assumed to share the same ID registry, and an opaque ID alone does not communicate what a concept means.
+
+Design requirement:
+
+1. Every taxonomy concept must include a clear human-readable semantic definition.
+2. Every taxonomy concept must include a structured ontology field/representation describing its semantic type or category and the meaning/relationships/constraints needed for another agent to interpret it consistently.
+3. Stable domain-qualified IDs remain useful for local references, graph integrity, and deduplication, but IDs are identifiers, not definitions; consumers must not need the originating ID registry to understand the concept.
+4. Apply this requirement consistently to WORK, RHYTHM, PERFORMANCE, and other canonical taxonomies, through reusable taxonomy schema contracts rather than one-off fields.
+5. Preserve existing modular taxonomy organization and source evidence/provenance. Semantic definitions and ontology content must be grounded in knowledge/evidence; do not fabricate semantics to fill required fields. Unknown or unresolved semantics should be represented explicitly as such.
+
+This is a design decision recorded for subsequent schema audit and implementation planning. It does not itself authorize changing schemas, taxonomy records, or generated corpus data.
