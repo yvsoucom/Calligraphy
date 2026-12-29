@@ -38,11 +38,9 @@ class CWSRV1AuthoringRendererTests(unittest.TestCase):
         cls.score = build_score_instance(cls.draft)
         cls.concepts = build_concept_index()
 
-    @staticmethod
-    def _write_synthetic_candidate(path):
+    def _write_synthetic_candidate(self, path):
         path.write_text(
-            json.dumps(CWSRV1AuthoringRendererTests.setUpClass and CWSRV1AuthoringRendererTests.draft,
-                       ensure_ascii=False, indent=2),
+            json.dumps(self.score, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
 

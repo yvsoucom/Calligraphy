@@ -18,7 +18,7 @@ from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer im
 ROOT = Path(__file__).resolve().parents[1]
 SCORE_PATH = (
     ROOT / "legacy/test_fixtures/notation_instances/"
-    "libai_jingyesi_kaishu_symbolic_score_v0.5.json"
+    "practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json"
 )
 
 
@@ -180,42 +180,15 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
 
 
 
-    def test_libi_jingyesi_uses_source_transcribed_primary_feature_sequences(self):
+    def test_unlicensed_GF0023_sequence_data_is_not_bundled(self):
         knowledge_path = (
             ROOT / "layer1_intelligence/knowledge/sources/calligraphy/foundations/"
             "character_stroke_sequences_gf0023_2020.json"
         )
-        knowledge = json.loads(knowledge_path.read_text(encoding="utf-8"))
-        records = {record["glyph"]: record for record in knowledge["records"]}
-        for glyph in "床前明月光是地上举头低思故乡夜":
-            record = records[glyph]
-            self.assertEqual(record["sequence_status"], "primary_feature_transcribed")
-            self.assertEqual(len(record["sequence_codes"]), record["stroke_count"])
-        unresolved = [glyph for glyph in "疑霜望" if records[glyph]["sequence_codes"] is None]
-        self.assertEqual(unresolved, list("疑霜望"))
-        score_chars = [
-            character
-            for line in self.score["systems"]
-            for character in line["characters"]
-        ]
-        for character in score_chars:
-            record = records[character["glyph"]]
-            if record["sequence_codes"] is None:
-                self.assertTrue(all(
-                    stroke["verification_status"] == "untranscribed"
-                    for stroke in character["stroke_plan"]["stroke_events"]
-                ))
-            else:
-                self.assertEqual(
-                    character["stroke_plan"]["stroke_feature_sequence_codes"],
-                    record["sequence_codes"],
-                )
-                for stroke, code in zip(
-                    character["stroke_plan"]["stroke_events"], record["sequence_codes"]
-                ):
-                    self.assertEqual(stroke["stroke_feature_code"], code)
-                    self.assertEqual(stroke["verification_status"], "primary_feature_transcribed")
-                    self.assertIn("unverified", stroke["notation_symbols"])
+        self.assertFalse(knowledge_path.exists())
+        source_text = json.dumps(self.score, ensure_ascii=False)
+        self.assertNotIn("moe_gf0023_2020", source_text)
+        self.assertNotIn("primary_feature_transcribed", source_text)
 
     def test_machine_score_validates_against_json_schema(self):
         try:
@@ -268,9 +241,9 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
         events = build_event_stream(self.score)
         line = next(event for event in events if event["kind"] == "LINE_BEGIN")
         character = next(event for event in events if event["kind"] == "CHARACTER_BEGIN")
-        self.assertIn("6/4", line["rhythm_notation"])
+        self.assertIn("4/4", line["rhythm_notation"])
         self.assertIn("♩=60", line["rhythm_notation"])
-        self.assertIn("×6", line["rhythm_notation"])
+        self.assertIn("×4", line["rhythm_notation"])
         self.assertIn("×1", character["rhythm_notation"])
         self.assertIn("@1", character["rhythm_notation"])
         self.assertIn("mp", character["performance_notation"])

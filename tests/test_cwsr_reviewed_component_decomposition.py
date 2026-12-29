@@ -1,50 +1,59 @@
-"""Regression tests for recursive reviewed character decomposition.
-
-Copyright (c) 2025-2026 Lican Huang
-SPDX-License-Identifier: MIT
-See the LICENSE file in the project root for details.
-"""
+"""Without a rights-cleared exact-glyph source, decomposition stays unresolved."""
 from __future__ import annotations
 import unittest
+from pathlib import Path
+
 from layer1_intelligence.notation_authoring.general_cwsr_composer import AuthoringRequest, compose_score
+from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies
+
+ROOT = Path(__file__).resolve().parents[1]
+KNOWLEDGE = ROOT / "layer1_intelligence" / "knowledge"
+
+
+def synthetic_plans(text: str):
+    concepts = load_all_domain_taxonomies()["WORK"]["concepts"]
+    stroke_type = next(item["id"] for item in concepts if "stroke" in item.get("scope", []))
+    return {
+        glyph: {
+            "plan_status": "complete",
+            "authoring": {"author": "synthetic test fixture", "origin": "human_authored"},
+            "strokes": [{
+                "stroke_id": f"test-{ord(glyph):x}-stroke-1",
+                "stroke_index": 1,
+                "stroke_type_concept_id": stroke_type,
+                "rhythm": {},
+                "performance": {},
+            }],
+        }
+        for glyph in dict.fromkeys(text)
+    }
 
 
 class ReviewedComponentDecompositionTests(unittest.TestCase):
     def compose(self, text, **kwargs):
-        return compose_score(AuthoringRequest(text=text, script_profile="kaishu", **kwargs),
-                             allow_proposed=True, use_web_research=False)
+        kwargs.setdefault("stroke_plans", synthetic_plans(text))
+        return compose_score(
+            AuthoringRequest(text=text, script_profile="kaishu", **kwargs),
+            allow_proposed=True, use_web_research=False, knowledge_root=KNOWLEDGE,
+        )
 
-    def test_compound_recurses_and_keeps_unknown_child_unresolved(self):
+    def test_compound_glyph_is_not_given_unlicensed_exact_glyph_tree(self):
         score, report = self.compose("明")
-        tree = score["work"]["pages"][0]["lines"][0]["characters"][0]["component_tree"]
-        self.assertEqual(tree["character_form_type"], "compound")
-        root = tree["root"]
-        self.assertEqual(root["relation_operator"], "⿰")
-        self.assertEqual(root["operand_order"], [1, 2])
-        self.assertEqual([x["position"] for x in root["children"]], ["left", "right"])
-        self.assertEqual([x["glyph"] for x in root["children"]], ["日", "月"])
-        self.assertEqual(root["children"][0]["decomposition_status"], "unresolved")
-        self.assertEqual(root["children"][1]["decomposition_status"], "verified_exact_glyph")
-        self.assertEqual(report["component_trees"]["reviewed_auto_decomposition"]["compound_characters"], 1)
-
-    def test_independent_character_is_classified(self):
-        score, _ = self.compose("月")
-        tree = score["work"]["pages"][0]["lines"][0]["characters"][0]["component_tree"]
-        self.assertEqual(tree["character_form_type"], "independent")
-        self.assertNotIn("children", tree["root"])
-
-    def test_candidate_without_supported_operator_stays_unverified(self):
-        score, report = self.compose("床")
         character = score["work"]["pages"][0]["lines"][0]["characters"][0]
-        # Reviewed calligraphy decomposition cannot promote the legacy candidate,
-        # but the separate multi-source IDS path may attach a sourced graphic tree.
-        self.assertEqual(character["component_tree"]["root"]["decomposition_status"], "candidate")
-        self.assertEqual(character["component_tree"]["source_profile"],
-                         "multi-source IDS comparison; source trust used only for preferred representation")
-        self.assertNotEqual(character["component_tree"]["root"]["decomposition_status"],
-                            "verified_exact_glyph")
-        unresolved = report["component_trees"]["reviewed_auto_decomposition"]["unresolved_or_candidate"]
-        self.assertTrue(any(x["glyph"] == "床" and x["status"] == "compound_position_unresolved" for x in unresolved))
+        self.assertNotIn("component_tree", character)
+        self.assertEqual([], report["reviewed_component_evidence"]["applied_glyphs"])
+
+    def test_independent_character_membership_remains_provisional_without_GF0013(self):
+        score, _ = self.compose("月")
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        evidence = character["character_form_evidence"]
+        self.assertEqual("provisional", evidence["evidence_status"])
+        self.assertTrue(evidence["review_required"])
+
+    def test_candidate_without_supported_operator_is_not_promoted(self):
+        score, _ = self.compose("床")
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        self.assertNotIn("component_tree", character)
 
     def test_auto_decomposition_can_be_disabled(self):
         score, report = self.compose("明", auto_decompose_components=False)
