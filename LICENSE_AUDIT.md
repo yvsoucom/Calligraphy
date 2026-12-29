@@ -24,7 +24,7 @@ This is a repository hygiene decision, not a legal opinion. Where the exact asse
 ## Retained
 
 - The Met Open Access/Public Domain image for 顏家廟碑 and the Met Open Access/Public Domain Duobao Pagoda image. The Met identifies Open Access images as CC0/unrestricted use; exact object-level Open Access labels are recorded in the work metadata.
-- Project-authored CWSR schemas, taxonomy JSON, score instances, source metadata, source registries, and project-authored analysis/policy documents.
+- Project-authored CWSR schemas, taxonomy JSON, synthetic scenario fixtures, source metadata, source registries, and project-authored analysis/policy documents. No source-grounded Li Bai or Yan score is currently published in Layer 2.
 - `character_decomposition_cjk_decomp_mit_2026.json`, whose metadata records the selected MIT option and exact upstream revision of CJK Decomposition Data.
 - Bibliographic metadata and links for GPL, APL, LGPL, CC BY-SA, Taiwan OGDL, and other non-MIT sources where no underlying third-party dataset is copied into the repository. These records are source leads, not bundled copies.
 
@@ -46,3 +46,8 @@ The exact-glyph GF-derived component records and CNS/GF-specific findings were r
 SQLite audit/reconciliation, SQLite resource-import, and automatic Li Bai score-generation workflows were removed because they operated on the retired database or regenerated artifacts from uncleared data. The v1.0 renderer test now uses a synthetic project-authored fixture rather than a source-derived Li Bai score.
 
 CI on the first cleanup commit failed as expected because old tests and workflows still required the removed data. The follow-up changes above are intended to make the suite validate the new rights boundary; final CI status is recorded after rerun.
+
+
+## Derived score artifacts removed
+
+The active Li Bai score and coverage report, Yan Family Temple score, legacy Li Bai v0.8/v1.0 JSON/PDF outputs, and five-script exemplar JSON drafts were removed because they embedded or depended on source-derived stroke/transcription data from GF standards, CNS11643, Hanzi Writer/Arphic, mixed IDS sources, or NPM/Palace Museum transcriptions. Their removal avoids leaving non-MIT derivatives after deleting the source datasets. The source request text, public-domain Met image references, and MIT CJK decomposition snapshot remain available for future rights-cleared re-authoring.

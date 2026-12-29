@@ -504,51 +504,6 @@ class GeneralComposerTests(unittest.TestCase):
                 request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
             )
 
-    def test_committed_yan_family_temple_excerpt_is_a_valid_layer2_instance(self):
-        from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
-
-        path = (
-            ROOT / "layer2_notation" / "notation_instance" / "instances"
-            / "yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json"
-        )
-        score = json.loads(path.read_text(encoding="utf-8"))
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(list(Draft202012Validator(schema).iter_errors(score)), [])
-        self.assertEqual(validate_score(score, allow_proposed=True), [])
-        self.assertEqual(score["schema_version"], "1.2.1")
-        self.assertEqual(score["work"]["information"]["epistemic_status"], "sourced")
-        self.assertEqual(
-            score["work"]["information"]["source_refs"],
-            ["npm_yan_family_temple_stele_p1996_transcription"],
-        )
-        self.assertIn("met_yan_family_temple_stele_64029", score["metadata"]["source_refs"])
-        self.assertNotIn("rhythm", score["work"])
-        self.assertNotIn("performance", score["work"])
-        characters = [
-            character
-            for page in score["work"]["pages"]
-            for line in page["lines"]
-            for character in line["characters"]
-        ]
-        self.assertEqual(len(characters), 32)
-        self.assertEqual(len({character["glyph"] for character in characters}), 29)
-        self.assertTrue(all(
-            character["stroke_plan"]["plan_status"] == "complete"
-            and character["stroke_plan"]["detail_level"] == "primary_feature"
-            for character in characters
-        ))
-        self.assertEqual(sum(
-            len(character["stroke_plan"]["strokes"]) for character in characters
-        ), 300)
-        self.assertTrue(all(
-            stroke["rhythm"] == {} and stroke["performance"] == {}
-            for character in characters for stroke in character["stroke_plan"]["strokes"]
-        ))
-        self.assertIn(
-            "prov-npm-yf-p1996-text",
-            score["work"]["information"]["provenance_refs"],
-        )
-
     def test_invalid_script_is_rejected(self):
         with self.assertRaises(ValueError):
             compose_score(
@@ -653,7 +608,7 @@ class ReviewedCalligraphyEvidenceIntegrationTests(unittest.TestCase):
             } for index in range(1, count + 1)],
         }
 
-    def test_reviewed_exact_glyph_component_map_assigns_both_sequence_scopes(self):
+    def test_unlicensed_exact_glyph_component_map_is_not_applied(self):
         request = AuthoringRequest(
             text="明", script_profile="kaishu", language="zh-Hans",
             stroke_plans={"明": self._plan(8)},
@@ -664,29 +619,12 @@ class ReviewedCalligraphyEvidenceIntegrationTests(unittest.TestCase):
             use_web_research=False,
         )
         character = score["work"]["pages"][0]["lines"][0]["characters"][0]
-        self.assertEqual(
-            ["日", "月"], [component["glyph"] for component in character["components"]]
-        )
-        strokes = character["stroke_plan"]["strokes"]
-        self.assertEqual(8, report["component_membership"]["strokes_with_component_assignment"])
-        self.assertEqual(
-            [1, 2, 3, 4, 1, 2, 3, 4],
-            [stroke["component_membership"]["component_sequence_index"] for stroke in strokes],
-        )
-        self.assertEqual(list(range(1, 9)), [
-            stroke["component_membership"]["character_sequence_index"] for stroke in strokes
-        ])
+        self.assertEqual(0, report["component_membership"]["strokes_with_component_assignment"])
+        self.assertEqual([], report["reviewed_component_evidence"]["applied_glyphs"])
         self.assertTrue(all(
-            stroke["component_membership"]["status"] == "ASSIGNED"
-            and not stroke["component_membership"]["review_required"]
-            for stroke in strokes
+            stroke.get("component_membership", {}).get("status") != "ASSIGNED"
+            for stroke in character["stroke_plan"]["strokes"]
         ))
-        self.assertEqual(
-            ["明"], report["reviewed_component_evidence"]["applied_glyphs"]
-        )
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        self.assertEqual([], list(Draft202012Validator(schema).iter_errors(score)))
-
     def test_candidate_component_partition_never_assigns_membership(self):
         request = AuthoringRequest(
             text="床", script_profile="kaishu", language="zh-Hans",

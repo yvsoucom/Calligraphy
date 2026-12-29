@@ -109,11 +109,11 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                         classification = {k:v for k,v in classification.items() if v is not None}
                         compound_strokes += 1
                         stroke_status = "PARTIALLY_RESOLVED"
-                    elif primary_name:
-                        classification = {"level": "PRIMARY_FEATURE", "status": "SOURCED",
+                    elif primary_name and attributes.get("source_id"):
+                        classification = {"level": "PRIMARY_FEATURE", "status": attributes.get("evidence_status", "SOURCED"),
                             "name_zh": primary_name, "concept_id": stroke.get("stroke_type_concept_id"),
-                            "source_id": "moe-gf0023-2020", "source_locator": attributes.get("source_locator"),
-                            "confidence": attributes.get("confidence", "high_for_primary_feature_sequence")}
+                            "source_id": attributes.get("source_id"), "source_locator": attributes.get("source_locator"),
+                            "confidence": attributes.get("confidence")}
                         classification = {k:v for k,v in classification.items() if v is not None}
                         primary_feature_strokes += 1
                         stroke_status = "PARTIALLY_RESOLVED"

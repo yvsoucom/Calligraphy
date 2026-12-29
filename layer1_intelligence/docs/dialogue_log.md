@@ -9205,3 +9205,8 @@ This is a conservative repository distribution decision, not a legal opinion. Hi
 - Replaced source-dependent tests with tests for absent uncleared datasets, provisional character-form status, and fail-closed score composition when no licensed or human-authored stroke plan is present.
 - Removed SQLite audit/reconciliation and resource-import workflows, plus the automatic Li Bai score-generation workflow. They are incompatible with the retired tracked database and removed source datasets.
 - CI on the initial resource-removal commit failed because these old tests and workflows still referenced removed inputs. This follow-up records the corrective work; the final run must be checked before calling the cleanup validated.
+
+
+### 2026-12-29 — Synthetic CRS tests after score-data removal
+
+The previous CRS v0.4.0 tests and review workflow depended on the removed Li Bai score, including 153 stroke records and 42 geometry entries derived from non-MIT or uncleared datasets. The dedicated Li Bai review workflow was removed. CRS contract tests now compile a small synthetic, human-authored CWSR score and assert traceability, unresolved-stroke blocking, deterministic output, and no inferred geometry. This keeps Layer-3 contract coverage without redistributing third-party stroke data.
