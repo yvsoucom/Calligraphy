@@ -23,8 +23,7 @@
       "properties": {
         "sources": {
           "type": "array",
-          "minItems": 3,
-          "maxItems": 3,
+          "minItems": 1,
           "items": {
             "type": "object",
             "required": [
@@ -34,11 +33,8 @@
             ],
             "properties": {
               "source_id": {
-                "enum": [
-                  "unihan",
-                  "cjkvi_ids",
-                  "chise_ids"
-                ]
+                "type": "string",
+                "minLength": 1
               },
               "sha256": {
                 "type": "string",
