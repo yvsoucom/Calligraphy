@@ -27,6 +27,27 @@ def _inside_root(path_text: str) -> Path:
         raise ValueError(f"Path escapes taxonomy root: {path_text}")
     return path
 
+def build_portable_concept_reference(
+    domain: str, concept: dict[str, Any], taxonomy_version: str
+) -> dict[str, Any]:
+    """Build a self-describing reference without treating a local ID as meaning."""
+    if domain not in {"WORK", "RHYTHM", "PERFORMANCE"}:
+        raise ValueError(f"Unknown CWSR domain: {domain}")
+    semantic_definition = concept.get("semantic_definition")
+    ontology = concept.get("ontology")
+    name = concept.get("name")
+    if not isinstance(name, dict) or not isinstance(semantic_definition, dict) or not isinstance(ontology, dict):
+        raise ValueError(f"Concept lacks portable semantic fields: {concept.get('id')}")
+    return {
+        "domain": domain,
+        "concept_id": concept["id"],
+        "taxonomy_version": taxonomy_version,
+        "labels": name,
+        "semantic_definition": semantic_definition,
+        "ontology": ontology,
+    }
+
+
 def load_taxonomy_manifest() -> dict[str, Any]:
     data = _read(TAXONOMY_ROOT / "taxonomy_manifest.json")
     if set(data.get("domains", {})) != {"WORK", "RHYTHM", "PERFORMANCE"}:
@@ -63,6 +84,24 @@ def load_domain_taxonomy(domain: str) -> dict[str, Any]:
                 raise ValueError(f"Missing or duplicate concept ID: {cid}")
             if concept.get("domain") != domain or not cid.startswith(f"cwsr.{domain.lower()}."):
                 raise ValueError(f"Concept domain/ID mismatch: {cid}")
+            semantic_definition = concept.get("semantic_definition")
+            ontology = concept.get("ontology")
+            semantic_review = concept.get("semantic_review")
+            if (not isinstance(semantic_definition, dict) or not semantic_definition
+                    or any(not isinstance(v, str) or not v.strip() for v in semantic_definition.values())):
+                raise ValueError(f"Concept has no valid portable semantic_definition: {cid}")
+            if (not isinstance(ontology, dict) or ontology.get("kind") not in {
+                    "class", "relation", "attribute", "process", "event", "role",
+                    "artifact", "method", "model", "other", "unresolved"}
+                    or not isinstance(ontology.get("subject_area"), dict)
+                    or set(ontology.get("scope", [])) != set(concept.get("scope", []))):
+                raise ValueError(f"Concept has invalid or mismatched ontology: {cid}")
+            if (not isinstance(semantic_review, dict)
+                    or not isinstance(semantic_review.get("review_required"), bool)
+                    or semantic_review.get("status") not in {
+                        "UNRESOLVED", "CANDIDATE", "PENDING_DOMAIN_REVIEW",
+                        "REVIEWED", "APPROVED", "REJECTED"}):
+                raise ValueError(f"Concept has invalid semantic review status: {cid}")
             seen.add(cid)
             concepts.append(concept)
     if len(concepts) != manifest.get("concept_count"):
