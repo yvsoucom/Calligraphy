@@ -14,13 +14,14 @@ The forward-only taxonomy draft is manifest-driven:
 
 A concept owns its canonical domain-qualified ID and optional embedded symbol object. Score instances reference concept IDs; renderers resolve glyph metadata from the concept. There is no standalone canonical symbol registry, duplicate symbol inventory, legacy alias table or runtime legacy-ID resolver in the target model.
 
-The modular draft taxonomy contains 119 WORK, 37 RHYTHM and 31 PERFORMANCE concepts. All remain PROPOSED; this packaging update does not imply expert approval or completion of score migration.
+The modular draft taxonomy contains 182 WORK, 37 RHYTHM and 31 PERFORMANCE concepts. The WORK count includes two new controlled-vocabulary partitions for character-analysis models and recursive decomposition node types. All concepts remain PROPOSED; this does not approve any character-level assertion. All remain PROPOSED; this packaging update does not imply expert approval or completion of score migration.
 
 ## CWSR score schema versions
 
 - `schemas/cwsr-score-v1.2.1.schema.json` is the active forward-only hierarchical score contract. Its semantic checks are implemented in `validation/score_semantic_validator.py`.
 - `schemas/cwsr-domain-taxonomy.schema.json` remains active for the modular taxonomy.
 - `schemas/cwsr-character-notation-record.schema.json` remains a separate active character-record contract; it is not the whole-work score schema.
+- The JSON-native interchange contracts for character identity/forms, scoped structure assessments, component entities/forms, recursive character decompositions, source references and evidence references are listed in `schemas/README.md`.
 - Superseded CWSR score/performance/character-composition schemas are archived under `schemas/legacy/`. They are historical references only and are not active validation targets.
 
 The legacy directory contains the former `cwsr-score.schema.json`, score v1.0.0 and v1.1.0, performance-example schemas 0.2.0 and 0.3.0, and the standalone character-composition schema v1.0. These files were moved without changing their contents. New score instances must target v1.2.1; v1.2.0 is retired from active authoring and validation. Do not add compatibility aliases or runtime legacy-ID resolution.
