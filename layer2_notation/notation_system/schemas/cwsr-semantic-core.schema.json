@@ -1,0 +1,580 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json",
+  "title": "CWSR Reusable Semantic Core",
+  "description": "Domain-neutral reusable contracts for portable semantic concepts, entity identity, names and representations, structural scopes, occurrences, typed relations and Layer-2-to-Layer-3 bindings. Local IDs are reference keys and never definitions.",
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "semanticRelation": {
+      "type": "object",
+      "required": [
+        "predicate",
+        "target"
+      ],
+      "properties": {
+        "predicate": {
+          "type": "object",
+          "required": [
+            "term",
+            "definition"
+          ],
+          "properties": {
+            "term": {
+              "type": "string",
+              "minLength": 1
+            },
+            "definition": {
+              "$ref": "#/$defs/localizedText"
+            },
+            "uri": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false
+        },
+        "target": {
+          "type": "object",
+          "required": [
+            "labels",
+            "semantic_definition"
+          ],
+          "properties": {
+            "labels": {
+              "$ref": "#/$defs/localizedText"
+            },
+            "semantic_definition": {
+              "$ref": "#/$defs/localizedText"
+            },
+            "uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "entity_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "concept_domain": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "local_target_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualifiers": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ontologyAttribute": {
+      "type": "object",
+      "required": [
+        "key",
+        "value_type",
+        "definition"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value_type": {
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "date",
+            "datetime",
+            "uri",
+            "entity_reference",
+            "concept_reference",
+            "object",
+            "array"
+          ]
+        },
+        "definition": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "statement"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "required",
+                  "optional",
+                  "range",
+                  "pattern",
+                  "enumeration",
+                  "exclusion",
+                  "other"
+                ]
+              },
+              "statement": {
+                "$ref": "#/$defs/localizedText"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ontologyConstraint": {
+      "type": "object",
+      "required": [
+        "kind",
+        "statement"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "inclusion",
+            "exclusion",
+            "range",
+            "cardinality",
+            "context",
+            "epistemic",
+            "other"
+          ]
+        },
+        "statement": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "applies_to": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ontology": {
+      "type": "object",
+      "required": [
+        "kind",
+        "subject_area",
+        "scope"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "class",
+            "relation",
+            "attribute",
+            "process",
+            "event",
+            "role",
+            "artifact",
+            "method",
+            "model",
+            "other",
+            "unresolved"
+          ]
+        },
+        "vocabulary_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "term_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "subject_area": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ontologyAttribute"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ontologyConstraint"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/semanticRelation"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "semanticConcept": {
+      "type": "object",
+      "required": [
+        "semantic_definition",
+        "ontology"
+      ],
+      "properties": {
+        "semantic_definition": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "ontology": {
+          "$ref": "#/$defs/ontology"
+        }
+      },
+      "additionalProperties": true
+    },
+    "nameRepresentation": {
+      "type": "object",
+      "required": [
+        "value",
+        "representation_kind"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "representation_kind": {
+          "enum": [
+            "preferred_name",
+            "alias",
+            "transliteration",
+            "glyph_form",
+            "symbol",
+            "external_identifier",
+            "title",
+            "other"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2
+        },
+        "script": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scheme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "preferred": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "entityIdentity": {
+      "type": "object",
+      "required": [
+        "entity_id",
+        "entity_type",
+        "identity_definition",
+        "names",
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity_definition": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nameRepresentation"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/semanticRelation"
+          }
+        },
+        "status": {
+          "enum": [
+            "PROPOSED",
+            "PROVISIONAL",
+            "SOURCE_SUPPORTED",
+            "REVIEWED",
+            "VALIDATED",
+            "REJECTED",
+            "UNRESOLVED"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source_ref",
+              "evidence_role"
+            ],
+            "properties": {
+              "source_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locator": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "structuralScope": {
+      "type": "object",
+      "required": [
+        "id",
+        "level",
+        "name",
+        "semantic_definition",
+        "scope",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "stroke",
+            "character",
+            "line",
+            "page",
+            "whole_work"
+          ]
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "name": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "semantic_definition": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "parent_scope": {
+          "enum": [
+            "stroke",
+            "character",
+            "line",
+            "page",
+            "whole_work"
+          ]
+        },
+        "child_scope": {
+          "enum": [
+            "stroke",
+            "character",
+            "line",
+            "page",
+            "whole_work"
+          ]
+        },
+        "applies_to_domains": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "WORK",
+              "RHYTHM",
+              "PERFORMANCE"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "PROPOSED",
+            "PROVISIONAL",
+            "SOURCE_SUPPORTED",
+            "REVIEWED",
+            "VALIDATED",
+            "UNRESOLVED"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "occurrenceReference": {
+      "type": "object",
+      "required": [
+        "occurrence_id",
+        "occurrence_type",
+        "scope"
+      ],
+      "properties": {
+        "occurrence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrence_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "stroke",
+            "character",
+            "line",
+            "page",
+            "whole_work"
+          ]
+        },
+        "entity_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "concept_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "context": {
+          "type": "object"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "entity_ref"
+          ]
+        },
+        {
+          "required": [
+            "concept_ref"
+          ]
+        }
+      ],
+      "additionalProperties": true
+    },
+    "implementationBinding": {
+      "type": "object",
+      "required": [
+        "taxonomy_domain",
+        "concept_id",
+        "taxonomy_version",
+        "mapping_rule_id",
+        "mapping_rule_version",
+        "mapping_rule_definition"
+      ],
+      "properties": {
+        "taxonomy_domain": {
+          "enum": [
+            "WORK",
+            "RHYTHM",
+            "PERFORMANCE"
+          ]
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "taxonomy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapping_rule_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapping_rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapping_rule_definition": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "source_score_event_id": {
+          "type": "string"
+        },
+        "source_field_pointer": {
+          "type": "string"
+        },
+        "source_scope": {
+          "type": "string"
+        },
+        "provenance_ref": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
