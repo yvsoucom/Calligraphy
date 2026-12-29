@@ -116,13 +116,13 @@ search-result candidates. Search hits remain unreviewed and are never
 automatically promoted into Layer 2. The schema includes sources, source
 documents, characters, components, character-form assessments, decompositions,
 decomposition evidence, research runs/candidates, claims/evidence, review
-decisions and revision history. The tracked database is the shared project copy; commit reviewed updates to keep it synchronized.
-The Li Bai GitHub Actions regeneration workflow also checkpoints and validates this tracked database after research ingestion, then commits the database binary together with its generated score and coverage report. It stages only those declared outputs and fails closed if any unrelated workspace file is modified; SQLite WAL/SHM sidecars are never published.
+decisions and revision history. Historically the tracked database served as the shared project copy. Under the JSON-native architecture decision, it is now a legacy transition artifact that must be preserved and audited, not treated as the canonical representation for new knowledge.
+The existing Li Bai GitHub Actions regeneration workflow still checkpoints and validates this tracked database after research ingestion and commits the database binary with its generated score and coverage report. This is legacy runtime behavior that must be refactored to consume canonical JSON records before SQLite can be retired; this architecture note does not silently change that workflow. It stages only its declared outputs and never publishes SQLite WAL/SHM sidecars.
 
 
-## Composer retrieval order: shared SQLite first
+## Legacy composer retrieval behavior (SQLite-first; migration pending)
 
-The general CWSR composer queries `data/layer1_intelligence/knowledge.sqlite3` before file-based Layer-1 character knowledge and before generating external research requests. The SQLite read is strictly read-only and exact-glyph/script scoped. Its report separates approved claims and decompositions from unreviewed claims and candidate decompositions, retaining evidence/source locators.
+The current general CWSR composer still queries `data/layer1_intelligence/knowledge.sqlite3` before file-based Layer-1 character knowledge and before generating external research requests. This is a legacy implementation detail, not the target architecture. The SQLite read is strictly read-only and exact-glyph/script scoped. Its report separates approved claims and decompositions from unreviewed claims and candidate decompositions, retaining evidence/source locators. A future JSON-first retrieval path must preserve these distinctions and provenance.
 
 SQLite retrieval is context for subsequent knowledge-gap analysis; it does not automatically mutate a score, approve a claim, infer unsupported stroke plans, or export anything to Layer 2. File-based reviewed knowledge and existing exact-scope resolver rules remain in force. External research is planned only after the reviewed local-knowledge coverage analysis identifies remaining WORK, RHYTHM or PERFORMANCE gaps. External hits and excerpts remain unreviewed.
 
@@ -131,7 +131,7 @@ The composer accepts an optional `knowledge_database_path` for isolated tests or
 
 ### Gap-driven research order
 
-Approved SQLite claims with supporting source evidence are added to local coverage analysis as **partial evidence only**. The database stores individual claims, not a declaration that an entire task/domain is complete; therefore a single approved claim cannot close a WORK, RHYTHM or PERFORMANCE gap or be applied to the score. Unreviewed claims and candidate decompositions remain separate retrieval context. Character-form web research runs only after this coverage analysis and is restricted to exact glyphs that still have uncovered WORK/character tasks. If no such gaps remain, the character-form search is skipped.
+Claims currently retrieved from SQLite, when approved and supported by source evidence, are added to local coverage analysis as **partial evidence only**. The database stores individual claims, not a declaration that an entire task/domain is complete; therefore a single approved claim cannot close a WORK, RHYTHM or PERFORMANCE gap or be applied to the score. Unreviewed claims and candidate decompositions remain separate retrieval context. Character-form web research runs only after this coverage analysis and is restricted to exact glyphs that still have uncovered WORK/character tasks. If no such gaps remain, the character-form search is skipped.
 
 
 ## Trusted-data package import
@@ -196,7 +196,7 @@ Example shape (illustrative only; not a real source or factual claim):
 
 The source trust assessment means the source has been assessed as reliable **within its declared scope**; it does not mean every claim extracted from it is automatically true. All imported claims are inserted with status `unreviewed`. A separate claim-level review with rationale and reviewer is required before approval. Rights clearance is independent of trust: do not infer reuse permission from institutional authority or a trusted-source label. The importer does not create or modify Layer-2 taxonomy or score instances.
 
-Imports are transactional and content-hash idempotent. Repeating an identical package returns `already_imported`; a reused batch ID with changed content is rejected. The additive SQLite migration creates source-assessment and import-batch/record tables. The shared database binary is updated only when the importer or database initializer is actually run against that checkout's tracked database; this code change alone does not fabricate or insert source records.
+Imports are transactional and content-hash idempotent. Repeating an identical package returns `already_imported`; a reused batch ID with changed content is rejected. The additive SQLite migration creates source-assessment and import-batch/record tables. The legacy database binary is updated only when the importer or database initializer is actually run against that checkout's tracked database; this code change alone does not fabricate or insert source records. This import path must be replaced by a JSON-native, lossless and provenance-preserving workflow before SQLite retirement.
 
 
 ### First imported trusted-source package
