@@ -2,34 +2,111 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Calligraphy work/source-witness record",
   "type": "object",
-  "required": ["id", "title_zh", "calligrapher_id"],
+  "required": [
+    "id",
+    "title_zh",
+    "calligrapher_id"
+  ],
   "properties": {
-    "id": {"type":"string","pattern":"^[a-z0-9_]+$"},
-    "title_zh": {"type":"string","minLength":1},
-    "title_en": {"type":"string"},
-    "calligrapher_id": {"type":"string"},
-    "script": {"type":"string"},
-    "date": {"type":"string"},
-    "inscription_date": {"type":"string"},
-    "source_witness_date": {"type":"string"},
-    "source_object_type": {"type":"string"},
-    "object_type": {"type":"string"},
-    "institution": {"type":"string"},
-    "accession": {"type":"string"},
-    "object_number": {"type":"string"},
-    "source_page": {"type":"string","format":"uri"},
-    "download_url": {"type":"string","format":"uri"},
-    "api_url": {"type":"string","format":"uri"},
-    "license": {"type":"string"},
-    "license_status": {"type":"string"},
-    "download_allowed": {"type":"boolean"},
-    "attribution": {"type":"string"},
-    "historical_authenticity_status": {"type":"string"},
-    "permitted_claim_scope": {"type":"string"},
-    "asset_status": {"type":"string"},
-    "existing_asset": {"type":"string"},
-    "rights_note": {"type":"string"},
-    "limitations": {"type":"string"}
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "title_zh": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title_en": {
+      "type": "string"
+    },
+    "calligrapher_id": {
+      "type": "string"
+    },
+    "script": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "inscription_date": {
+      "type": "string"
+    },
+    "source_witness_date": {
+      "type": "string"
+    },
+    "source_object_type": {
+      "type": "string"
+    },
+    "object_type": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "accession": {
+      "type": "string"
+    },
+    "object_number": {
+      "type": "string"
+    },
+    "source_page": {
+      "type": "string",
+      "format": "uri"
+    },
+    "download_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "api_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "license": {
+      "type": "string"
+    },
+    "license_status": {
+      "type": "string"
+    },
+    "download_allowed": {
+      "type": "boolean"
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "historical_authenticity_status": {
+      "type": "string"
+    },
+    "permitted_claim_scope": {
+      "type": "string"
+    },
+    "asset_status": {
+      "type": "string"
+    },
+    "existing_asset": {
+      "type": "string"
+    },
+    "rights_note": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string"
+    },
+    "entity_semantics": {
+      "$ref": "../../../../layer2_notation/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/entityIdentity"
+    },
+    "title_representations": {
+      "type": "array",
+      "items": {
+        "$ref": "../../../../layer2_notation/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+      }
+    },
+    "creator_entity_ref": {
+      "$ref": "../../../../layer2_notation/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
+      "description": "Typed reference to the calligrapher entity; legacy calligrapher_id remains during migration."
+    },
+    "script_concept_ref": {
+      "$ref": "../../../../layer2_notation/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference"
+    }
   },
   "additionalProperties": true
 }
