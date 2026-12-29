@@ -9253,3 +9253,13 @@ Runtime activation clarification (2026-12-29): The v1.2.2 compositional schema f
 - Updated composer, relation and component-tree tests to validate current composer output against v1.2.2 using the local registry. Added v1.2.2 PDF renderer and schema-loader regression tests; the original v1.2.1 PDF regression test remains.
 - Updated Layer-2 schema and notation documentation to distinguish the active v1.2.2 authoring target from historical v1.2.1 compatibility.
 - **Validation status at log time:** Code and test changes have been committed to the research branch, but the Python test suite and GitHub Actions results have not yet been verified. Do not claim runtime integration is validated until the tests and CI run successfully. A schema loader's local-reference resolution, the composer, hierarchical analysis, semantic validator, PDF dispatcher and v1.2.2 PDF output all require executable verification.
+
+
+### 2026-12-29 — CWSR v1.2.2 runtime integration verification
+
+- Extended the Layer-3 CRS v0.4.0 compiler to accept both CWSR v1.2.1 and v1.2.2. Bumped the compiler revision from 0.4.1 to 0.4.2 and retained a historical v1.2.1 compatibility test. CRS still hashes the exact source score and does not infer stroke geometry or trajectories.
+- Updated the taxonomy count assertions to the current manifest-backed WORK count of 179 (RHYTHM 37; PERFORMANCE 32). No taxonomy records or concept IDs were changed by this test maintenance.
+- Updated the composer integration expectation to schema version 1.2.2. Renamed the current relation and component-tree regression tests to `test_cwsr_v1_2_2_*.py`; the v1.2.1 PDF renderer regression test remains under its historical versioned filename.
+- The first complete-suite run exposed the CRS compiler's strict v1.2.1-only gate, a stale composer-version assertion, and stale WORK concept-count assertions. These were corrected as above; the initial run is not treated as a passing validation.
+- **Verified GitHub Actions run:** workflow run 2712, commit `b0ca33062aaf7cce4564426285d386a1b4ea260c`, passed the CWSR schema/semantic conformance step and the complete unittest suite. Reported test groups: 24 validation tests, 107 Layer-1 notation-authoring tests, and 270 repository tests; all three groups passed. A subsequent path-only test rename and documentation update will receive a final rerun before this integration is closed.
+- **Version and branch safety check:** the v1.2.1 score schema blob remains `550947cb2af7c1866fd84b0d961135769e57eb0a` on both `master` and `research/three-layer-agi`. The v1.2.2 score schema exists on `research/three-layer-agi` and is absent from `master`. No changes were made to `master`.
