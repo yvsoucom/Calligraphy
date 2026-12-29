@@ -45,3 +45,33 @@ Keep `master` untouched. Do not merge branches or create a pull request targetin
 ### Starting state
 
 The read-only schema audit is documented in `layer1_intelligence/docs/research_decisions/2026-12-30-repository-wide-schema-entity-ontology-audit.md`. The reusable semantic ontology design and 248-record migration map are already committed. This approval supersedes the earlier statement that implementation still required separate approval.
+
+
+## 2026-12-30 — Implementation progress: reusable semantic core and first taxonomy migration phase
+
+Following the user's explicit approval, Phase 1 was implemented on `research/three-layer-agi`.
+
+### Files/contracts added or updated
+
+- Added `layer2_notation/notation_system/schemas/cwsr-semantic-core.schema.json`: shared reusable schema definitions for localized text, semantic concept/ontology, ontology attributes and constraints, portable typed semantic relations, entity identity, multilingual name/representation, structural scope, occurrence reference and Layer-2-to-Layer-3 implementation binding.
+- Added `layer2_notation/notation_system/schemas/cwsr-shared-structural-scopes.schema.json`.
+- Updated `layer2_notation/notation_system/taxonomy/shared/scopes.json` to v1.1.0. The five shared scopes (stroke, character, line, page, whole_work) now have multilingual labels, standalone definitions, parent-scope links, applicability to all three CWSR domains, provisional review status and a transparent repository-model evidence note.
+- Updated `layer2_notation/notation_system/schemas/cwsr-domain-taxonomy.schema.json` to require `semantic_definition`, `ontology` and `semantic_review`; reference the reusable semantic core and structural scope schemas; and validate relations with typed portable relation structures. The old `definition` field is optional and explicitly deprecated while consumers are migrated.
+- Migrated all 248 records in the 12 existing WORK/RHYTHM/PERFORMANCE taxonomy files. Existing IDs, domain/family/scope, evidence, status and symbols were retained. The record-level migration map now records per-concept results.
+
+### Migration counts and epistemic status
+
+- Total structurally migrated: 248.
+- Existing definitions retained as candidates only: 147.
+- Generic/short/placeholder definitions not promoted and explicitly marked unresolved: 101.
+- Ontology kind still unresolved pending evidence/domain review: 248.
+- Expert-reviewed/approved concepts: 0.
+- Every record remains review-required. No concept meaning or ontology kind was guessed from its ID, name, family or symbol. The structural migration does not constitute semantic completion.
+
+### Validation status
+
+All affected JSON documents were fetched from the branch and parsed as JSON; all 248 records were checked for presence of `semantic_definition`, `ontology` and `semantic_review`. A full JSON Schema validation pass, external-reference resolution test, loader/consumer integration, Python tests and CI have not yet been completed. The deprecated legacy `definition` remains temporarily to avoid breaking consumers before they are updated. No tests/CI pass is claimed.
+
+### Remaining approved work
+
+Continue by composing entity/name/occurrence contracts into active character, component, calligrapher, work and resource schemas; type score concept references; integrate the CRS implementation binding; migrate consumers/loaders/validators; perform evidence-based semantic review and ontology authoring for all 248 concepts; add conformance/reference-integrity tests; and run full CI. Frozen and legacy schemas remain unchanged. Keep changes on `research/three-layer-agi`; do not merge to `master`.
