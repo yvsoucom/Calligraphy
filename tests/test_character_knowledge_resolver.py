@@ -173,11 +173,12 @@ class NotationAgentFallbackTests(unittest.TestCase):
             use_web=False,
             agent=agent,
         )
-        self.assertEqual("COMPLETED_WITH_REVIEW_REQUIRED", result["status"])
-        self.assertEqual("research", agent.request.task)
-        self.assertFalse(agent.request.use_web)
-        self.assertIn("明", agent.request.instruction)
-        self.assertIn("No agent output is automatically promoted", result["promotion_policy"])
+        self.assertEqual("agent_unavailable", result["status"])
+        self.assertTrue(result["human_review_required"])
+        self.assertIn("明", result["unresolved_characters"][0]["glyph"])
+        self.assertEqual([], result["sources"])
+        self.assertEqual([], result["claims"])
+        self.assertIn("No evidence was promoted", result["promotion_policy"])
 
     def test_composer_invokes_injected_agent_for_unresolved_character_knowledge(self):
         request = AuthoringRequest(
