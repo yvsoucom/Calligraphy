@@ -59,6 +59,11 @@ def validate_score(
         errors.append("$.schema_version: must be a supported version (1.2.1 or 1.2.2)")
     taxonomy = taxonomy if taxonomy is not None else load_all_domain_taxonomies()
     manifest = manifest if manifest is not None else load_taxonomy_manifest()
+    scope_definitions = {
+        item.get("id"): item
+        for item in taxonomy.get("WORK", {}).get("scope_axis", [])
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
 
     pins = score.get("taxonomy_versions")
     if not isinstance(pins, dict):
@@ -233,6 +238,16 @@ def validate_score(
 
     def process_scope(node: dict[str, Any], kind: str, path: str) -> None:
         scope = SCOPE_BY_NODE[kind]
+        declared_scope = node.get("scope_id")
+        if declared_scope is not None and declared_scope != scope:
+            errors.append(f"{path}.scope_id: expected canonical scope {scope!r}, got {declared_scope!r}")
+        scope_ref = node.get("scope_class_ref")
+        if scope_ref is not None:
+            canonical_scope = scope_definitions.get(scope)
+            if not isinstance(scope_ref, dict):
+                errors.append(f"{path}.scope_class_ref: must be an object")
+            elif canonical_scope is None or scope_ref != canonical_scope:
+                errors.append(f"{path}.scope_class_ref: does not match the canonical shared scope definition for {scope!r}")
         id_key = {"work": "work_id", "page": "page_id", "line": "line_id",
                   "character": "character_id", "stroke": "stroke_id"}[kind]
         register(node.get(id_key), f"{path}.{id_key}", structural=True)
