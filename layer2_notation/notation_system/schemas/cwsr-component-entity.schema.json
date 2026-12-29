@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-component-entity.schema.json",
+  "title": "CWSR Component Entity",
+  "description": "A reusable identity for a graphic component concept. Equal glyph strings do not imply equal component identity: source-specific and script-specific entities may remain distinct until reviewed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "component_entity_id",
+    "canonical_label",
+    "component_type",
+    "identity_status"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.component_entity"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "component_entity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical_label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "component_type": {
+      "enum": [
+        "graphic_component",
+        "radical_index",
+        "semantic_component",
+        "phonetic_component",
+        "subcomponent",
+        "unresolved_component",
+        "other"
+      ]
+    },
+    "taxonomy_concept_id": {
+      "type": "string",
+      "pattern": "^cwsr\\.work\\."
+    },
+    "identity_status": {
+      "enum": [
+        "candidate",
+        "reviewed",
+        "approved",
+        "rejected",
+        "legacy_unreviewed"
+      ]
+    },
+    "identity_scope": {
+      "type": "object",
+      "properties": {
+        "script_profile": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "source_document_ref": {
+          "type": "string"
+        },
+        "analysis_model": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+      },
+      "uniqueItems": true
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
