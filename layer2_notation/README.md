@@ -24,6 +24,12 @@ notation_instance/
     └── shu_dao_score/
 ```
 
+## JSON-native representation
+
+Layer 2 uses JSON Schema contracts plus versioned JSON taxonomy manifests/partitions and JSON notation instances as its canonical interchange representation. Taxonomies contain reusable semantic concepts, not one entry per character. Character identities, script-specific forms, component entities/forms and decomposition trees are instances validated by the schemas. Source acquisition, source/document identity, rights, claims, evidence payloads and review decisions remain Layer-1 responsibilities; Layer-2 records link to them through stable references. SQLite may be used as a disposable cache/index during migration, but is not the canonical knowledge representation.
+
+The mapping of all 25 tables in the existing Layer-1 SQLite schema-v6 to their JSON-native owners/contracts is documented in `notation_system/ontology/sqlite-v6-to-json-contract-map.json`.
+
 ## Source references and provenance
 
 Layer 2 does not maintain duplicated per-instance reference-image folders. Original source images, manuscripts, rubbings, acquisition records and rights metadata belong in Layer 1's shared knowledge/reference corpus. A Layer-2 score instance links to those sources through provenance metadata (stable source ID, role, repository-relative path or public URL, rights/license, retrieval date, and checksum when available).
