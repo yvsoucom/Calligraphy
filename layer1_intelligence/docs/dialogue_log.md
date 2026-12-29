@@ -9240,3 +9240,16 @@ Reusable-schema file layout follow-up (2026-12-29): Added standalone v1.2.2 wrap
 CWSR v1.2.2 reference verification correction (2026-12-29): Corrected four external JSON Pointer references in the score contract to use the required `#/$defs/...` fragment separator. Follow-up inspection confirms that all internal references in the shared library, all 14 standalone wrapper references, and the character-decomposition wrapper reference resolve to existing schema definitions. Both v1.2.2 core files and all wrapper files parse as JSON. These checks do not substitute for a Draft 2020-12 validator or application-level tests; those remain outstanding.
 
 Runtime activation clarification (2026-12-29): The v1.2.2 compositional schema files are implemented, but the runtime authoring target has not yet switched. The composer, semantic validator, PDF renderer, local external-reference registry and application tests still require coordinated integration. Until those changes pass validation, v1.2.1 remains the active runtime authoring/rendering contract. This distinction is documented in both Layer-2 schema READMEs to prevent the new schema files from being mistaken for a completed runtime migration.
+
+
+### 2026-12-29 — CWSR v1.2.2 runtime integration (implementation in progress)
+
+- **User approval:** Proceed with runtime integration and save this discussion. Keep the work on `research/three-layer-agi`; leave `master` untouched.
+- Added `layer2_notation/notation_system/validation/cwsr_schema_loader.py`. It loads versioned schemas from the repository and registers all v1.2.2 schema resources by their declared `$id`, resolving external references locally without network retrieval. It supports v1.2.1 and v1.2.2 and an analysis-only option that relaxes only the required character stroke-plan carrier on a copied schema bundle.
+- Switched `general_cwsr_composer.py` to emit schema version 1.2.2, use the v1.2.2 root schema, and validate through the local schema loader at both compose and save gates.
+- Updated hierarchical knowledge analysis to select validation by the score's declared schema version and use the analysis-only unresolved-stroke-plan mode through the shared loader.
+- Updated the semantic validator to accept both 1.2.1 and 1.2.2 while retaining its existing taxonomy and semantic checks.
+- Preserved the v1.2.1 PDF renderer. Added `cwsr_score_renderer_v1_2_2.py`, including JSON Schema and semantic validation, and updated the dispatcher to route v1.2.2 scores to it.
+- Updated composer, relation and component-tree tests to validate current composer output against v1.2.2 using the local registry. Added v1.2.2 PDF renderer and schema-loader regression tests; the original v1.2.1 PDF regression test remains.
+- Updated Layer-2 schema and notation documentation to distinguish the active v1.2.2 authoring target from historical v1.2.1 compatibility.
+- **Validation status at log time:** Code and test changes have been committed to the research branch, but the Python test suite and GitHub Actions results have not yet been verified. Do not claim runtime integration is validated until the tests and CI run successfully. A schema loader's local-reference resolution, the composer, hierarchical analysis, semantic validator, PDF dispatcher and v1.2.2 PDF output all require executable verification.
