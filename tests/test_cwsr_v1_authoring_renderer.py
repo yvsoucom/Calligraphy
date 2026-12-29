@@ -23,18 +23,28 @@ from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATE = (
-    ROOT / "layer2_notation/notation_instance/legacy/obsolete_score_drafts/"
-    "libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
-)
 SCHEMA = ROOT / "layer2_notation/notation_system/schemas/legacy/cwsr-score-v1.0.0.schema.json"
 
 
 class CWSRV1AuthoringRendererTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.score = load_json(CANDIDATE)
+        cls.draft = {
+            "score_id": "minimal-cwsr-test",
+            "score_version": "1.0.0-draft",
+            "work": {"title": "测试作品", "text": "永"},
+            "systems": [{"text": "永", "characters": [{"glyph": "永"}]}],
+        }
+        cls.score = build_score_instance(cls.draft)
         cls.concepts = build_concept_index()
+
+    @staticmethod
+    def _write_synthetic_candidate(path):
+        path.write_text(
+            json.dumps(CWSRV1AuthoringRendererTests.setUpClass and CWSRV1AuthoringRendererTests.draft,
+                       ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
 
     def test_migration_candidate_validates_against_forward_only_schema_and_manifests(self):
         report = validate_score_instance(self.score)
@@ -94,7 +104,9 @@ class CWSRV1AuthoringRendererTests(unittest.TestCase):
     def test_authoring_handoff_preserves_authored_and_unresolved_content(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "validated-score.json"
-            report = author_instance(CANDIDATE, output)
+            candidate = Path(directory) / "synthetic-score.json"
+            self._write_synthetic_candidate(candidate)
+            report = author_instance(candidate, output)
             self.assertTrue(output.is_file())
             self.assertEqual(report["status"], "VALIDATED_STRUCTURALLY_NOT_HUMAN_APPROVED")
             written = load_json(output)
@@ -111,7 +123,9 @@ class CWSRV1AuthoringRendererTests(unittest.TestCase):
             self.skipTest("ReportLab is not installed.")
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "libai-jingyesi-v1.pdf"
-            render_pdf(CANDIDATE, output)
+            candidate = Path(directory) / "synthetic-score.json"
+            self._write_synthetic_candidate(candidate)
+            render_pdf(candidate, output)
             self.assertTrue(output.is_file())
             self.assertGreater(output.stat().st_size, 1000)
             self.assertEqual(output.read_bytes()[:5], b"%PDF-")

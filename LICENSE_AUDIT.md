@@ -35,3 +35,14 @@ This is a repository hygiene decision, not a legal opinion. Where the exact asse
 - CC BY, CC BY-SA, GPL, LGPL, APL, Taiwan OGDL, and unknown-rights sources are not silently relabeled MIT. This branch currently bundles no raw data from the removed sources above.
 - The review does not certify every short factual observation in project-authored research notes as independently copyright-clear; those notes retain source references and should be revisited before any broader redistribution or commercial corpus packaging.
 - Historical Git commits may still contain the removed blobs. This change removes them from the current branch tree; it does not rewrite repository history.
+
+
+## Follow-up: derived Layer-2 score data and automation
+
+A second-stage lineage check found that the active Li Bai score, its 2.25 MB coverage report, the Yan Zhenqing score, legacy Li Bai v0.8/v1.0 JSON/PDF drafts, and five script-exemplar JSON drafts still embedded or directly depended on source-derived stroke/transcription data from GF standards, CNS11643, Hanzi Writer/Arphic, CHISE/CJKVI/BabelStone, or NPM/Palace Museum records. These derived score artifacts were removed as well; they must not be restored from Git history as MIT material. The independently MIT-licensed CJK decomposition snapshot remains available for future structure-only instances.
+
+The exact-glyph GF-derived component records and CNS/GF-specific findings were removed from the project evidence corpus. Bibliographic source assessments and limited project-authored analytical notes remain, without copied standard tables or per-character stroke sequences. The composer now defaults CNS11643 retrieval off. The tests were changed to assert fail-closed behavior when no license-cleared stroke plan exists.
+
+SQLite audit/reconciliation, SQLite resource-import, and automatic Li Bai score-generation workflows were removed because they operated on the retired database or regenerated artifacts from uncleared data. The v1.0 renderer test now uses a synthetic project-authored fixture rather than a source-derived Li Bai score.
+
+CI on the first cleanup commit failed as expected because old tests and workflows still required the removed data. The follow-up changes above are intended to make the suite validate the new rights boundary; final CI status is recorded after rerun.

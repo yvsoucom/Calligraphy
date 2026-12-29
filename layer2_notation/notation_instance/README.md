@@ -6,9 +6,8 @@ This directory is the active Layer-2 home for concrete notation instances and re
 
 ## Active structure
 
-- `instances/` — active, provenance-reviewed notation instances. The current source-grounded canonical example is Yan Zhenqing's 顏氏家廟碑 opening excerpt.
-- `libai_jingyesi_kaishu_v1.2.1.json` remains at its historical path as a protected comparison baseline, not an active canonical reference. It retains the earlier 42-stroke source geometry and must not be used as the new Layer-2 geometry policy.
-- `libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json` is a separate general-composer research candidate. It preserves the 153 stroke identities/order while excluding execution-level paths, medians and coordinates. It is not authoritative until separately reviewed.
+- `instances/` — active location for rights-cleared, provenance-reviewed notation instances. No source-grounded Li Bai or Yan Zhenqing score is currently published here; prior score instances containing non-MIT or uncleared source-derived stroke data were removed in the 2026-12-29 license audit.
+- The MIT-selected CJK decomposition source snapshot remains in Layer 1 as an eligible source for future structure-only character instances. Stroke plans must be authored from MIT/public-domain sources or explicitly supplied and attributed by a human; missing licensed data must remain unresolved rather than inferred.
 - `performance_scenarios/` — reusable performance-context scenario fixtures used by the scenario tests and authoring workflow.
 
 ## Legacy archive

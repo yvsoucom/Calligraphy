@@ -9194,3 +9194,14 @@ The user requested a resource-license audit and directed that resources not comp
 **Retained:** The Met Open Access/Public Domain images for 顏家廟碑 and 多宝塔碑; project-authored CWSR schemas, taxonomies, scores, source metadata and analysis notes; the explicitly MIT-selected CJK decomposition snapshot; and metadata-only source registries/URLs. The full rationale and paths are recorded in root `LICENSE_AUDIT.md`.
 
 This is a conservative repository distribution decision, not a legal opinion. Historical Git commits still contain removed blobs; the current branch tree no longer includes them. No attempt was made to rewrite Git history. The database was removed as a mixed-source binary, not exported or represented as a complete lossless JSON corpus. Tests and workflows must be checked for any remaining dependency on removed assets or the database.
+
+
+### 2026-12-29 — Derived-score license cleanup
+
+- A second lineage audit found that the active Li Bai score and coverage report still embedded GF 0023, GF 0013/0014, Hanzi Writer/Arphic, and mixed IDS-source data; the Yan Family Temple score embedded CNS11643 and GF 0023 sequences; legacy Li Bai v0.8/v1.0 scores and the five-script exemplar drafts embedded non-MIT or uncleared transcriptions/data.
+- Removed those active and legacy derived score artifacts rather than leaving copied data after deleting their source files. The CJK Decomposition Data snapshot selected under MIT remains available as an independent Layer-1 source for future character-structure instances.
+- Removed the six GF-derived exact-glyph component records and CNS/GF-specific findings from the project-authored reviewed evidence file; source bibliographic assessments and two limited literature-based findings remain.
+- Changed the composer default so CNS11643 is not consulted implicitly. Its external provider code remains available for separately licensed research only when explicitly enabled; results must not be represented as MIT data.
+- Replaced source-dependent tests with tests for absent uncleared datasets, provisional character-form status, and fail-closed score composition when no licensed or human-authored stroke plan is present.
+- Removed SQLite audit/reconciliation and resource-import workflows, plus the automatic Li Bai score-generation workflow. They are incompatible with the retired tracked database and removed source datasets.
+- CI on the initial resource-removal commit failed because these old tests and workflows still referenced removed inputs. This follow-up records the corrective work; the final run must be checked before calling the cleanup validated.
