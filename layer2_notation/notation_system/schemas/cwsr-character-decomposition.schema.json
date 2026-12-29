@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-character-decomposition.schema.json",
+  "title": "CWSR Character Decomposition",
+  "description": "A recursive, ordered, source- and model-scoped character structure instance. Keep alternative source assertions as separate records. IDS topology is not etymology, stroke order, brush trajectory or quantitative geometry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "decomposition_id",
+    "character_ref",
+    "script_scope",
+    "analysis_model",
+    "method",
+    "tree",
+    "status"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.character_decomposition"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "decomposition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "character_ref": {
+      "type": "object",
+      "required": [
+        "record_id",
+        "glyph"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "script_scope": {
+      "type": "object",
+      "required": [
+        "script_profile"
+      ],
+      "properties": {
+        "script_profile": {
+          "type": "string"
+        },
+        "style": {
+          "type": "string"
+        },
+        "source_convention": {
+          "type": "string"
+        },
+        "region_or_jurisdiction": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "analysis_model": {
+      "enum": [
+        "pedagogical_component",
+        "dictionary_radical",
+        "structural_analysis",
+        "model_specific",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "raw_expression": {
+      "type": "string"
+    },
+    "parser": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "grammar": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tree": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/treeNode"
+      }
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "source_supported",
+        "reviewed",
+        "validated",
+        "rejected",
+        "needs_review"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-evidence-reference.schema.json"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+      },
+      "uniqueItems": true
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decision": {
+          "enum": [
+            "approve",
+            "reject",
+            "needs_review"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "treeNode": {
+      "type": "object",
+      "required": [
+        "node_id",
+        "sequence",
+        "node_type"
+      ],
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "node_type": {
+          "enum": [
+            "component",
+            "operator",
+            "unknown"
+          ]
+        },
+        "taxonomy_concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.work\\."
+        },
+        "component_entity_id": {
+          "type": "string"
+        },
+        "component_form_id": {
+          "type": "string"
+        },
+        "source_registry_entry_id": {
+          "type": "string"
+        },
+        "glyph": {
+          "type": "string"
+        },
+        "operator_glyph": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string"
+        },
+        "raw_token": {
+          "type": "string"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/treeNode"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-evidence-reference.schema.json"
+          }
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "node_type": {
+                "const": "component"
+              }
+            },
+            "required": [
+              "node_type"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "glyph"
+                ]
+              },
+              {
+                "required": [
+                  "component_entity_id"
+                ]
+              },
+              {
+                "required": [
+                  "raw_token"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "node_type": {
+                "const": "operator"
+              }
+            },
+            "required": [
+              "node_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "operator_glyph"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "node_type": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "node_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "raw_token"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}
