@@ -238,13 +238,13 @@
       }
     },
     "canonical_entity_ref": {
-      "$ref": "../../../layer2_notation/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
       "description": "Optional link from this Layer-1 evidence/claim record to the reviewed Layer-2 canonical character entity. Layer 1 retains claims and evidence; it does not duplicate canonical identity ownership."
     },
     "name_representations": {
       "type": "array",
       "items": {
-        "$ref": "../../../layer2_notation/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
       }
     }
   },
