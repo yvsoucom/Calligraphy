@@ -722,6 +722,12 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         )
         return render_v1_2_score(score, output_path)
 
+    if score.get("schema_version") == "1.2.2":
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_2 import (
+            render_score as render_v1_2_2_score,
+        )
+        return render_v1_2_2_score(score, output_path)
+
     if score.get("schema_version") == "1.0.0":
         # Forward-only v1 instances use concept-owned symbols and never load
         # the legacy standalone registry below.
