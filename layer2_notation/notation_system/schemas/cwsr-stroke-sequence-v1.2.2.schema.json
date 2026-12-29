@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-stroke-sequence-v1.2.2.schema.json",
+  "title": "CWSR Stroke Sequence",
+  "description": "Reusable ordered stroke plan schema.",
+  "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/strokeSequence"
+}
