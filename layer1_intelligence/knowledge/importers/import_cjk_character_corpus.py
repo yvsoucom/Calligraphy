@@ -177,9 +177,14 @@ def parse_ids_tree(expression: str, record_id: str) -> dict[str, Any]:
                 "node_id": node_id, "sequence": sequence, "node_type": "operator",
                 "operator_glyph": token, "children": children,
             }
+        if token.startswith("&") or len(token) != 1:
+            return {
+                "node_id": node_id, "sequence": sequence, "node_type": "unknown",
+                "raw_token": token,
+            }
         return {
-            "node_id": node_id, "sequence": sequence, "node_type": "unknown",
-            "raw_token": token,
+            "node_id": node_id, "sequence": sequence, "node_type": "component",
+            "glyph": token,
         }
 
     try:
