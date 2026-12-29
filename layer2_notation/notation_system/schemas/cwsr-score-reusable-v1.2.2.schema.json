@@ -2266,7 +2266,6 @@
     },
     "structureClassification": {
       "type": "object",
-      "additionalProperties": false,
       "required": [
         "character_form_type",
         "character_form_evidence"
