@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-character-form.schema.json",
+  "title": "CWSR Character Form",
+  "description": "A script- and witness-scoped realization of a character identity. This is a form record, not a claim that a particular component decomposition or stroke order is correct.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "form_id",
+    "character_ref",
+    "glyph",
+    "script_profile",
+    "form_kind",
+    "status"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.character_form"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "form_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "character_ref": {
+      "type": "object",
+      "required": [
+        "record_id"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "glyph": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "glyph": {
+      "type": "string",
+      "minLength": 1
+    },
+    "script_profile": {
+      "enum": [
+        "kaishu",
+        "xingshu",
+        "caoshu",
+        "lishu",
+        "zhuanshu",
+        "other",
+        "unknown"
+      ]
+    },
+    "style": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "form_kind": {
+      "enum": [
+        "standard_form",
+        "exemplar_form",
+        "historical_allograph",
+        "positional_allograph",
+        "regional_variant",
+        "simplified_variant",
+        "traditional_variant",
+        "source_attested_variant",
+        "unknown"
+      ]
+    },
+    "witness": {
+      "type": "object",
+      "properties": {
+        "work_or_standard": {
+          "type": "string"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "folio_or_page": {
+          "type": "string"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "object_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "concept_id"
+        ],
+        "properties": {
+          "concept_id": {
+            "type": "string",
+            "pattern": "^cwsr\\.work\\."
+          },
+          "description": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "array",
+              "null"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "status": {
+      "enum": [
+        "unknown",
+        "candidate",
+        "source_supported",
+        "reviewed",
+        "validated",
+        "rejected"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+      },
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
