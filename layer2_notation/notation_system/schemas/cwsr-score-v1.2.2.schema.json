@@ -34,13 +34,13 @@
       "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json/$defs/metadata"
     },
     "work": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/wholeWork"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-whole-work-v1.2.2.schema.json"
     },
     "rhythm": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/rhythmDimension"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-rhythm-dimension-v1.2.2.schema.json"
     },
     "performance": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/performanceDimension"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-performance-dimension-v1.2.2.schema.json"
     },
     "provenance": {
       "type": "array",
