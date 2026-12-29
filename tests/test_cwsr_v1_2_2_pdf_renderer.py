@@ -112,7 +112,7 @@ class CWSRV12PDFRendererTests(unittest.TestCase):
             self.assertGreater(output_path.stat().st_size, 500)
 
     def test_detail_view_builds_one_row_per_stroke_with_separate_domain_columns(self):
-        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_1 import _stroke_table_rows
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_2 import _stroke_table_rows
         score = minimal_score()
         rows = _stroke_table_rows(score)
         expected = sum(
@@ -126,7 +126,7 @@ class CWSRV12PDFRendererTests(unittest.TestCase):
         self.assertEqual(2, sum(row["glyph"] == "床" for row in rows))
 
     def test_stroke_rows_keep_evidence_compact_and_scope_labeled(self):
-        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_1 import _stroke_table_rows
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_2 import _stroke_table_rows
         score = minimal_score()
         rows = _stroke_table_rows(score)
         self.assertEqual(rows[0]["position"], "P1 / L1 / C1")
@@ -134,7 +134,7 @@ class CWSRV12PDFRendererTests(unittest.TestCase):
         self.assertLess(len(" | ".join(rows[0]["evidence"])), 100)
 
     def test_renderer_rejects_non_v12_schema(self):
-        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_1 import render_score
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_2 import render_score
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(ValueError, "only CWSR schema_version 1.2.2"):
                 render_score({"schema_version": "1.0.0"}, Path(directory) / "bad.pdf")
