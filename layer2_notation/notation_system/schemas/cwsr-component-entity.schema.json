@@ -96,6 +96,20 @@
       "items": {
         "$ref": "#/$defs/componentForm"
       }
+    },
+    "entity_semantics": {
+      "$ref": "cwsr-semantic-core.schema.json#/$defs/entityIdentity",
+      "description": "Portable component identity semantics; does not replace source-specific glyph forms or decomposition occurrences."
+    },
+    "name_representations": {
+      "type": "array",
+      "items": {
+        "$ref": "cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+      }
+    },
+    "taxonomy_concept_ref": {
+      "$ref": "cwsr-semantic-core.schema.json#/$defs/conceptReference",
+      "description": "Portable reference to a WORK concept describing the component category or role; distinct from this component entity's identity."
     }
   },
   "$defs": {
