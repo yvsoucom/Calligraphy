@@ -8,7 +8,9 @@ from __future__ import annotations
 import hashlib
 import json
 import unittest
-from pathlib import Path\nfrom jsonschema import Draft202012Validator\nfrom referencing import Registry, Resource
+from pathlib import Path
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
