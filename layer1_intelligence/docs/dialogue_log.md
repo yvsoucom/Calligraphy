@@ -662,3 +662,18 @@ Commits on `research/three-layer-agi`:
 - GF 0023 metadata clarification: `17b15f8a1da718292f77fff6d9b63127172bd3c6`
 
 No changes were made to `master`. CI/test status after these commits remains to be checked.
+
+
+## 2026-12-31 — GF 2001 importer safeguards and transcription audit
+
+User approved the follow-up implementation after the initial importer audit. Official Ministry of Education PDF text extraction was inspected at the table on printed page 6 (official PDF source URL retained in the staging record). The Chinese table names and table structure were cross-checked against the official PDF text extraction. Exact glyph shapes were **not visually verified** because the scanned PDF page could not be rendered in the available inspection environment. Therefore every row remains `NAME_VERIFIED_GLYPH_PENDING`, all glyphs and semantic suffixes remain null, and no row is eligible for Layer-2 import. No glyph has been guessed.
+
+Updated the staging transcription's full/short Chinese names where the official PDF extraction clarified differences, including entries 5.10–5.25. The supplemental `乚` / 卧钩 item remains separate from the 25 numbered entries. Redistribution permission remains unverified.
+
+Updated the importer to:
+- require source redistribution status `redistribution_permission_cleared` before verified rows can pass validation or be written;
+- refuse to replace an existing output unless `--overwrite` is supplied;
+- reject `--overwrite` unless `--write` is also supplied;
+- retain dry-run as the default and continue refusing empty catalogues.
+
+Added unit tests covering name-only/unverified row skipping, glyph/suffix requirements, rights gating, semantic-suffix IDs, overwrite protection, and argument validation. No Layer-2 catalogue was generated or written. The existing 32-entry Kaishu catalogue was inspected; no equivalence mapping or taxonomy merge was performed. Runtime tests still require CI or a repository checkout.
