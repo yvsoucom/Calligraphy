@@ -1,12 +1,13 @@
 # Copyright (c) 2025-2026 Lican Huang
 # Licensed under the MIT License.
 # See the LICENSE file in the project root for details.
-"""Import verified GF 2001—2001 turning-stroke entries into a CWSR WORK catalogue.
+"""Preview/import GF 2001—2001 visually verified turning-stroke entries.
 
-The importer deliberately does not treat provisional OCR text as canonical data.
-Each source row must be checked against the official PDF and supplied with a
-stable semantic concept_suffix before it can be emitted. The default is a
-read-only dry run; --write is required to create output, and --overwrite is additionally required to replace an existing file.
+The source table's representative glyphs are visual forms, not safely
+substitutable Unicode characters. The importer therefore preserves a source
+page/row reference and leaves symbol.glyph null until a faithful digital
+representation is prepared. Dry-run is the default. Writing Layer 2 data
+additionally requires verified redistribution permission.
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ DEFAULT_OUTPUT = (
 )
 ID_PREFIX = "cwsr.work.stroke.type.gf2001_2001."
 SUFFIX_RE = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")
+VISUALLY_VERIFIED_STATUS = "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED"
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -48,42 +50,56 @@ def validate_source(source: dict[str, Any]) -> list[str]:
     if not isinstance(entries, list) or len(entries) != 25:
         errors.append("entries must contain exactly 25 numbered table rows")
         return errors
+
     seen_numbers: set[str] = set()
     seen_suffixes: set[str] = set()
-    has_verified_rows = False
     for index, row in enumerate(entries):
         if not isinstance(row, dict):
             errors.append(f"entries[{index}] must be an object")
             continue
         number = row.get("source_entry_number")
-        if not isinstance(number, str) or not re.fullmatch(r"5\.(?:[1-9]|1[0-9]|2[0-5])", number):
+        if not isinstance(number, str) or not re.fullmatch(r"5\\.(?:[1-9]|1[0-9]|2[0-5])", number):
             errors.append(f"entries[{index}] has invalid source_entry_number")
         elif number in seen_numbers:
             errors.append(f"duplicate source entry number: {number}")
         else:
             seen_numbers.add(number)
+
         for field in ("full_name_zh", "transcription_status"):
             if not isinstance(row.get(field), str) or not row[field].strip():
                 errors.append(f"entries[{index}].{field} must be a non-empty string")
-        if row.get("transcription_status") == "VERIFIED_AGAINST_OFFICIAL_PDF":
-            has_verified_rows = True
-            glyph = row.get("glyph")
-            suffix = row.get("concept_suffix")
-            if not isinstance(glyph, str) or not glyph.strip():
-                errors.append(f"verified entry {number} requires an exact glyph")
-            if not isinstance(suffix, str) or not SUFFIX_RE.fullmatch(suffix):
-                errors.append(f"verified entry {number} requires a valid concept_suffix")
-            elif suffix in seen_suffixes:
-                errors.append(f"duplicate concept_suffix: {suffix}")
-            else:
-                seen_suffixes.add(suffix)
-            locator = row.get("source_locator")
-            if not isinstance(locator, dict) or not locator.get("printed_page") or not locator.get("row"):
-                errors.append(f"verified entry {number} requires a printed page and row locator")
-    if seen_numbers and seen_numbers != {f"5.{n}" for n in range(1, 26)}:
+
+        if row.get("transcription_status") != VISUALLY_VERIFIED_STATUS:
+            continue
+
+        suffix = row.get("concept_suffix")
+        if not isinstance(suffix, str) or not SUFFIX_RE.fullmatch(suffix):
+            errors.append(f"visually verified entry {number} requires a valid concept_suffix")
+        elif suffix in seen_suffixes:
+            errors.append(f"duplicate concept_suffix: {suffix}")
+        else:
+            seen_suffixes.add(suffix)
+
+        short_name = row.get("short_name_zh")
+        if short_name is not None and not isinstance(short_name, str):
+            errors.append(f"entry {number} short_name_zh must be a string or null")
+
+        verification = row.get("glyph_verification")
+        if not isinstance(verification, dict) or verification.get("status") != "VISUALLY_CHECKED_NOT_DIGITIZED":
+            errors.append(f"visually verified entry {number} requires glyph_verification status")
+        if row.get("glyph") is not None:
+            errors.append(f"entry {number} must not use an approximate glyph substitution")
+
+        locator = row.get("source_locator")
+        if (
+            not isinstance(locator, dict)
+            or not locator.get("printed_page")
+            or locator.get("row") != number
+        ):
+            errors.append(f"visually verified entry {number} requires an exact printed-page/row locator")
+
+    if seen_numbers != {f"5.{n}" for n in range(1, 26)}:
         errors.append("source entry numbers must cover 5.1 through 5.25 exactly")
-    if has_verified_rows and source.get("rights_status") != "redistribution_permission_cleared":
-        errors.append("verified rows cannot be exported until source redistribution permission is cleared")
     return errors
 
 
@@ -92,14 +108,15 @@ def build_catalogue(source: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     skipped: list[str] = []
     for row in source["entries"]:
         number = row["source_entry_number"]
-        if row.get("transcription_status") != "VERIFIED_AGAINST_OFFICIAL_PDF":
+        if row.get("transcription_status") != VISUALLY_VERIFIED_STATUS:
             skipped.append(number)
             continue
+
         suffix = row["concept_suffix"]
-        identifier = ID_PREFIX + suffix
         name_zh = row["full_name_zh"]
+        locator = row["source_locator"]
         concepts.append({
-            "id": identifier,
+            "id": ID_PREFIX + suffix,
             "domain": "WORK",
             "source_standard": "GF 2001—2001",
             "source_entry_number": number,
@@ -109,10 +126,17 @@ def build_catalogue(source: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
                 "short_name_zh": row.get("short_name_zh")
             },
             "symbol": {
-                "glyph": row["glyph"],
+                "glyph": None,
                 "scheme": "gf2001_2001_official_turning_stroke_table",
-                "status": "SOURCE_TRANSCRIBED",
-                "note": "Exact source glyph transcribed from the verified official table; rendering and semantic interpretation remain subject to review."
+                "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+                "source_visual_reference": {
+                    "official_pdf_path": source.get("official_pdf_path"),
+                    "official_source_url": source.get("official_source_url"),
+                    "printed_page": locator["printed_page"],
+                    "table": locator.get("table"),
+                    "row": number
+                },
+                "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
             },
             "scope": ["stroke"],
             "status": "PROPOSED",
@@ -134,22 +158,25 @@ def build_catalogue(source: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
             "evidence": {
                 "source_ids": ["gf2001_2001"],
                 "source_entry_number": number,
-                "source_locator": row["source_locator"],
-                "source_status": "VERIFIED_AGAINST_OFFICIAL_PDF",
+                "source_locator": locator,
+                "source_status": VISUALLY_VERIFIED_STATUS,
                 "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
                 "review_required": True
             },
             "semantic_review": {
                 "status": "UNRESOLVED",
                 "review_required": True,
+                "concept_suffix_status": row.get("concept_suffix_status", "PROPOSED_SEMANTIC_ID"),
                 "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
-                "note": "Source transcription does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+                "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
             },
             "relations": []
         })
+
     ids = [item["id"] for item in concepts]
     if len(ids) != len(set(ids)):
         raise ValueError("generated canonical IDs are not unique")
+
     catalogue = {
         "format": "CWSR GF 2001—2001 source-specific WORK stroke-type catalogue",
         "format_version": "1.0.0",
@@ -162,14 +189,18 @@ def build_catalogue(source: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
         "status": "PROPOSED",
         "concept_count": len(concepts),
         "source_entry_count": 25,
+        "source_rights_status": source.get("rights_status"),
         "concepts": concepts,
         "import_notes": [
-            "Only rows explicitly verified against the official PDF are emitted.",
+            "Only rows visually checked against the scanned official PDF are included in the preview.",
             "Original GF entry numbers are retained as source metadata, not appended to canonical IDs.",
-            "Canonical IDs use the prefix cwsr.work.stroke.type.gf2001_2001. plus a semantic suffix.",
+            "Canonical IDs use the prefix cwsr.work.stroke.type.gf2001_2001. plus a proposed semantic suffix.",
+            "Representative glyphs are referenced by official PDF page and row; no approximate Unicode glyph is substituted.",
+            "The catalogue remains PROPOSED and ontology/semantic review is unresolved.",
             "No automatic equivalence with the separate Kaishu catalogue is asserted.",
             "The supplemental 卧钩 mention is not part of the 25 numbered entries.",
-            "GF 2001 describes printed stroke forms, not brush movement, pressure, speed, angle or trajectory."
+            "GF 2001 describes printed stroke forms, not brush movement, pressure, speed, angle or trajectory.",
+            "Writing this source-derived catalogue requires redistribution permission to be cleared."
         ]
     }
     return catalogue, skipped
@@ -196,16 +227,22 @@ def main(argv: list[str] | None = None) -> int:
 
     catalogue, skipped = build_catalogue(source)
     print(f"GF 2001—2001 rows: {catalogue['source_entry_count']}")
-    print(f"Verified concepts ready: {catalogue['concept_count']}")
+    print(f"Visually verified concepts ready for preview: {catalogue['concept_count']}")
     print(f"Unverified rows skipped: {len(skipped)}")
     if skipped:
         print("Skipped source entries: " + ", ".join(skipped))
     print(f"Target: {args.output}")
+
     if not args.write:
-        print("DRY RUN: no files written. Pass --write to persist the generated catalogue.")
+        print("DRY RUN: no files written.")
+        if source.get("rights_status") != "redistribution_permission_cleared":
+            print("WRITE BLOCKED: source redistribution permission is not cleared.")
+        else:
+            print("WRITE ELIGIBLE: pass --write to persist the proposed catalogue.")
         return 0
+
     if not catalogue["concepts"]:
-        print("ERROR: refusing to write an empty catalogue; verify source rows first.", file=sys.stderr)
+        print("ERROR: refusing to write an empty catalogue.", file=sys.stderr)
         return 2
     if source.get("rights_status") != "redistribution_permission_cleared":
         print("ERROR: refusing export until source redistribution permission is cleared.", file=sys.stderr)
@@ -213,8 +250,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.output.exists() and not args.overwrite:
         print("ERROR: output already exists; pass --overwrite to replace it.", file=sys.stderr)
         return 2
+
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     print(f"WROTE: {args.output}")
     return 0
 
