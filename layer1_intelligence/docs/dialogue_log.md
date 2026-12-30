@@ -638,3 +638,27 @@ The importer has been committed, but it has **not been executed or tested** in a
 ### Git activity
 
 All changes were made on `research/three-layer-agi`; `master` was not modified. The source transcription and importer were added in separate commits, followed by small importer corrections. This log entry records the implementation state and the remaining PDF-verification/testing work; it does not imply that the 25 entries have been approved or promoted.
+
+
+## 2026-12-31 — Remove uncleared GF 0023 / GF 0013 local transcriptions
+
+User approved retrieving the existing source-derived records, then removing the two files from the tracked repository because redistribution permission had not been verified.
+
+Retrieved and inspected before removal:
+- GF 0023-2020 local transcription: 19 character records; Git blob SHA-1 `8ef2b70ec30ff2ba0ebcc22f0b6aa3b98b935a91`. It encoded five primary stroke-feature codes (横、竖、撇、点、折), not detailed stroke subtypes. The record set was a curated project subset, not the full 8,105-character standard.
+- GF 0013—2009 local transcription: 256 unique listed characters; Git blob SHA-1 `aea5f82b6a9a45e142b5a55277044e933da863e0`. The local transcription noted OCR normalization and pending page-image identity checks; its project MIT header did not establish redistribution rights to the underlying standard-derived list.
+
+Removed from `research/three-layer-agi`:
+- `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json`
+- `layer1_intelligence/knowledge/sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json`
+
+Retained official source URLs and source-level metadata. Updated `layer1_intelligence/knowledge/sources/calligraphy/source_registry/gf0023_2020_dataset_metadata.json` to state explicitly that no local transcription is retained and that the prior 19-character subset was removed pending verified redistribution permission. GF 0013 source registry bibliographic metadata and official URL remain; the removed local 256-character transcription is not retained elsewhere as a substitute.
+
+Consumers were inspected: the composer and character-form research loader treat the missing GF 0013 file as unavailable; the CRS adapter treats the missing GF 0023 file as an empty optional source. These paths should therefore fall back rather than load the removed records. No replacement transcription, inferred dataset, score data, or claim of MIT ownership over the standards was created.
+
+Commits on `research/three-layer-agi`:
+- GF 0023 removal: `f504513e1c3bf882f093ddbf3f29bb3d5c715d0a`
+- GF 0013 removal: `af79aa5e4cca795e0ed7aa2a5b98e2883cfabf9e`
+- GF 0023 metadata clarification: `17b15f8a1da718292f77fff6d9b63127172bd3c6`
+
+No changes were made to `master`. CI/test status after these commits remains to be checked.
