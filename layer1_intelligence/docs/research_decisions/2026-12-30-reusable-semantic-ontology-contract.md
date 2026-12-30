@@ -207,3 +207,35 @@ The user approved implementation of the reusable semantic/entity/scope/name/rela
 All affected JSON files were fetched from the branch and parsed successfully as JSON; all 248 concept records were checked for the new semantic fields. This is not yet a full JSON Schema validation run: external-reference resolution, all taxonomy loaders/validators and downstream consumers still need integration testing. The legacy `definition` field is intentionally retained temporarily; consumers must be migrated before it can be removed. No semantic meanings were invented to satisfy required fields.
 
 The remaining approved work includes composing entity/name/occurrence contracts into the active character, component, calligrapher, work, score and resource schemas; typing score concept references; integrating the CRS implementation binding; updating loaders/validators/consumers/tests; evidence-based review and completion of all 248 ontology entries; and full CI. Frozen/legacy schemas remain untouched. No tests or CI pass are claimed at this stage.
+
+
+## 11. Entity ontology integration and validation — 2026-12-30
+
+### Implemented beyond Phase 1
+
+- The shared semantic core now requires an ontology object for entity identities, entity references and structural-scope classes. Ontology kind `individual` distinguishes a particular entity from a reusable `class`.
+- Shared structural scopes v1.2.0 define five classes with multilingual definitions, ontology, applicability to all three CWSR domains and typed parent-scope relations.
+- Canonical CJK character records emitted by the Layer-1 Unihan importer now contain an ontology-backed identity record, glyph representation, Unicode-codepoint attribute, source evidence and explicit separation of identity from language-specific reading/meaning/glyph variants.
+- Component entity schema requires ontology-backed identity semantics.
+- Six calligrapher records and nine work/source-witness records now have entity identity, names, ontology, evidence and review status. Work records include typed creator references and a qualified catalogue-attribution relation.
+- Calligrapher and work schemas require entity semantics; catalogue names and work titles are typed multilingual representations.
+- CWSR score schema, composer and semantic validator support portable concept references, shared scope definitions and entity references.
+- CRS implementation vocabulary has its own schema and local/offline validation path; tests compare schema vocabularies with Python enums.
+
+### Verified validation
+
+GitHub Actions run 52645609082 passed:
+- 28 CWSR schema and semantic conformance tests;
+- 107 Layer-1 notation-authoring tests;
+- 285 full-suite tests, 2 skipped;
+- overall workflow conclusion: success.
+
+Run: https://github.com/yvsoucom/Calligraphy/actions/runs/52645609082
+
+### Important remaining work
+
+This implementation has not yet semantically completed the 248 existing CWSR concepts. 147 existing definitions remain candidate-only, 101 definitions are explicitly unresolved, all 248 ontology kinds remain unresolved pending evidence-based domain review, and zero are expert-approved. The required fields and validation contracts are in place; semantic authorship and evidence review remain a distinct task.
+
+The user also approved the level-first 5 × 3 CWSR schema architecture documented in `2026-12-30-cwsr-five-level-three-domain-schema-layout.md`: whole/page/line/character/stroke each own separate WORK/RHYTHM/PERFORMANCE schemas; shared contains only invariant primitives. The current `cwsr-semantic-core.schema.json` is an interim aggregation. It must be split into dedicated shared schemas for semantic core, structural scope, entity identity, name representation, typed relation, occurrence reference and evidence/provenance as part of a coordinated directory migration.
+
+Before moving active schema files, complete the transitive `$ref` and consumer audit (schema IDs, loaders, validators, Composer, renderer, tests and CI), then update references atomically and provide crosswalks. Frozen/legacy schemas remain untouched. The repository-wide schema integration and all 15 level/domain schema families are not yet complete.
