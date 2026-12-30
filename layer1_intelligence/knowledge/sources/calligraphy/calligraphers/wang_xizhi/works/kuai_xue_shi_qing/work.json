@@ -24,5 +24,23 @@
     "git_blob_sha1": "f74edead8e49d53a1ae6c74174438068378bd81c",
     "size_bytes": 4805699,
     "reason": "Exact local image provenance and reuse license were not verified; removed from MIT-only repository."
+  },
+  "title_representations": [
+    {
+      "value": "快雪時晴帖",
+      "representation_kind": "title",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/wang_xizhi/works/kuai_xue_shi_qing/work.json"
+      ]
+    }
+  ],
+  "creator_entity_ref": {
+    "entity_id": "wang_xizhi",
+    "entity_type": "calligrapher",
+    "identity_definition": {
+      "en": "The individual represented by the linked calligrapher catalogue record. This reference identifies the catalogue entity and does not independently establish the authenticity or authorship of this work.",
+      "zh": "由所链接书法家目录记录表示的个人实体。此引用用于标识目录人物实体，并不独立证明本作品的真伪或作者归属。"
+    }
   }
 }
