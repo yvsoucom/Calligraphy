@@ -87,7 +87,15 @@
       "type": "string"
     },
     "existing_asset": {
-      "type": "string"
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Optional existing local asset path; null means no local asset is currently available."
     },
     "rights_note": {
       "type": "string"
