@@ -314,6 +314,30 @@ def build_records(unihan: dict[int, dict[str, str]],
                     "language": "und",
                     "source_refs": [f"unihan:{unihan_ref['locator']}"]
                 }],
+                "ontology": {
+                    "kind": "individual",
+                    "subject_area": {
+                        "en": "CJK graphemic character entity",
+                        "zh": "CJK 字符文字实体"
+                    },
+                    "scope": ["character"],
+                    "attributes": [{
+                        "key": "unicode_codepoints",
+                        "value_type": "array",
+                        "definition": {
+                            "en": "The Unicode code point sequence identifying this encoded character.",
+                            "zh": "用于标识该编码字符的 Unicode 码位序列。"
+                        }
+                    }],
+                    "constraints": [{
+                        "kind": "context",
+                        "statement": {
+                            "en": "Language-specific readings and lexical meanings, glyph forms, historical variants and calligraphic realizations must be modeled separately.",
+                            "zh": "语言特定的读音与词义、字形形式、历史异体及书法实现必须分别建模。"
+                        }
+                    }],
+                    "relations": []
+                },
                 "status": "SOURCE_SUPPORTED",
                 "evidence": [{
                     "source_ref": f"unihan:{unihan_ref['locator']}",
