@@ -1,0 +1,788 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "core_concepts",
+  "concepts": [
+    {
+      "id": "cwsr.work.alignment",
+      "domain": "WORK",
+      "family": "alignment",
+      "name": {
+        "zh": "对齐",
+        "en": "Alignment"
+      },
+      "definition": {
+        "en": "Spatial/layout relation.",
+        "zh": "对齐；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "≡",
+        "rendering": "inline",
+        "meaning_zh": "对齐",
+        "meaning_en": "alignment or shared compositional axis"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.balance",
+      "domain": "WORK",
+      "family": "balance",
+      "name": {
+        "zh": "平衡",
+        "en": "Balance"
+      },
+      "definition": {
+        "en": "Perceived compositional balance.",
+        "zh": "平衡；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "⚖",
+        "rendering": "inline",
+        "meaning_zh": "平衡",
+        "meaning_en": "perceived structural or compositional balance"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.center_axis",
+      "domain": "WORK",
+      "family": "center_axis",
+      "name": {
+        "zh": "中轴",
+        "en": "Center axis"
+      },
+      "definition": {
+        "en": "Spatial/compositional relation.",
+        "zh": "中轴；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↕",
+        "rendering": "inline",
+        "meaning_zh": "中轴",
+        "meaning_en": "central axis, shift, or axis relation"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.cluster",
+      "domain": "WORK",
+      "family": "cluster",
+      "name": {
+        "zh": "聚合",
+        "en": "Cluster"
+      },
+      "definition": {
+        "en": "Compositional grouping, not syntax container.",
+        "zh": "聚合；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "⌒",
+        "rendering": "inline",
+        "meaning_zh": "聚合",
+        "meaning_en": "grouping or clustering of characters or components"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.compress",
+      "domain": "WORK",
+      "family": "compress",
+      "name": {
+        "zh": "收束",
+        "en": "Compression"
+      },
+      "definition": {
+        "en": "Spatial compression.",
+        "zh": "收束；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "⇄",
+        "rendering": "inline",
+        "meaning_zh": "收束",
+        "meaning_en": "compression or gathering of spatial arrangement"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.contrast",
+      "domain": "WORK",
+      "family": "contrast",
+      "name": {
+        "zh": "对比",
+        "en": "Contrast"
+      },
+      "definition": {
+        "en": "Compositional comparison.",
+        "zh": "对比；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "≠",
+        "rendering": "inline",
+        "meaning_zh": "对比",
+        "meaning_en": "contrast between adjacent or grouped units"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.density",
+      "domain": "WORK",
+      "family": "density",
+      "name": {
+        "zh": "疏密",
+        "en": "Visual density"
+      },
+      "definition": {
+        "en": "Visual density/openness, not temporal event density.",
+        "zh": "疏密；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "▦",
+        "rendering": "inline",
+        "meaning_zh": "疏密",
+        "meaning_en": "relative visual density or openness"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.line_boundary",
+      "domain": "WORK",
+      "family": "line_boundary",
+      "name": {
+        "zh": "行界标记",
+        "en": "Line boundary"
+      },
+      "definition": {
+        "en": "Editorial/authored segmentation; not proof of historical lineation.",
+        "zh": "行界标记；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "/",
+        "rendering": "inline",
+        "meaning_zh": "行界标记",
+        "meaning_en": "line boundary in an editorial or symbolic score"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.proportion",
+      "domain": "WORK",
+      "family": "proportion",
+      "name": {
+        "zh": "比例",
+        "en": "Proportion"
+      },
+      "definition": {
+        "en": "Relative proportion among work units.",
+        "zh": "比例；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "∶",
+        "rendering": "inline",
+        "meaning_zh": "比例",
+        "meaning_en": "relative proportion between components or units"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.section_boundary",
+      "domain": "WORK",
+      "family": "section_boundary",
+      "name": {
+        "zh": "篇章分界",
+        "en": "Section boundary"
+      },
+      "definition": {
+        "en": "Authored work segmentation.",
+        "zh": "篇章分界；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "//",
+        "rendering": "inline",
+        "meaning_zh": "篇章分段界标",
+        "meaning_en": "section boundary in a score"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.spread",
+      "domain": "WORK",
+      "family": "spread",
+      "name": {
+        "zh": "舒展",
+        "en": "Spread"
+      },
+      "definition": {
+        "en": "Spatial expansion.",
+        "zh": "舒展；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "⇔",
+        "rendering": "inline",
+        "meaning_zh": "舒展",
+        "meaning_en": "expansion or spreading of spatial arrangement"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.visual_flow",
+      "domain": "WORK",
+      "family": "visual_flow",
+      "name": {
+        "zh": "视觉流向",
+        "en": "Visual flow"
+      },
+      "definition": {
+        "en": "Visual reading path, not physical brush trajectory.",
+        "zh": "视觉流向；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "⤴",
+        "rendering": "inline",
+        "meaning_zh": "视觉流向",
+        "meaning_en": "directional visual movement across a composition"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.white_space",
+      "domain": "WORK",
+      "family": "white_space",
+      "name": {
+        "zh": "留白",
+        "en": "White space"
+      },
+      "definition": {
+        "en": "Observable negative-space organization.",
+        "zh": "留白；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "□",
+        "rendering": "inline",
+        "meaning_zh": "留白",
+        "meaning_en": "intentional blank or negative space"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

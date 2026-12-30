@@ -1,0 +1,982 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "page_composition",
+  "concepts": [
+    {
+      "id": "cwsr.work.page.feature.column_order",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "行列次序",
+        "en": "column_order"
+      },
+      "definition": {
+        "zh": "行列次序",
+        "en": "Arrangement and reading order of columns or lines."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "行列次序",
+        "en": "Arrangement and reading order of columns or lines."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.feature.column_shape",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "行列形态",
+        "en": "column_shape"
+      },
+      "definition": {
+        "zh": "行列形态",
+        "en": "Relative length, curvature, inclination, and spacing of columns."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "行列形态",
+        "en": "Relative length, curvature, inclination, and spacing of columns."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.feature.density_map",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "疏密布局",
+        "en": "density_map"
+      },
+      "definition": {
+        "zh": "疏密布局",
+        "en": "Distribution of visual density across the page."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "疏密布局",
+        "en": "Distribution of visual density across the page."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.feature.margin_frame",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "边界与留白",
+        "en": "margin_frame"
+      },
+      "definition": {
+        "zh": "边界与留白",
+        "en": "Margins, edges, and intentional open areas."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "边界与留白",
+        "en": "Margins, edges, and intentional open areas."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.feature.overall_balance",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "整体平衡",
+        "en": "overall_balance"
+      },
+      "definition": {
+        "zh": "整体平衡",
+        "en": "Tension, counterweight, and compositional balance across the sheet."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "整体平衡",
+        "en": "Tension, counterweight, and compositional balance across the sheet."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.feature.seal_inscription_placement",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "题款钤印位置",
+        "en": "seal_inscription_placement"
+      },
+      "definition": {
+        "zh": "题款钤印位置",
+        "en": "Placement and scale relations of inscription, signature, and seals."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "题款钤印位置",
+        "en": "Placement and scale relations of inscription, signature, and seals."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.feature.visual_center",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "视觉重心",
+        "en": "visual_center"
+      },
+      "definition": {
+        "zh": "视觉重心",
+        "en": "Page-level center of gravity and its displacement."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "视觉重心",
+        "en": "Page-level center of gravity and its displacement."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.feature.white_space_network",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "虚实关系",
+        "en": "white_space_network"
+      },
+      "definition": {
+        "zh": "虚实关系",
+        "en": "Relationships among written areas and blank spaces."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "虚实关系",
+        "en": "Relationships among written areas and blank spaces."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.relation.blank_space",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "blank_space",
+        "en": "blank space"
+      },
+      "definition": {
+        "zh": "blank_space",
+        "en": "A blank space relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.relation.column_alignment",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "column_alignment",
+        "en": "column alignment"
+      },
+      "definition": {
+        "zh": "column_alignment",
+        "en": "A column alignment relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.relation.column_length_variation",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "column_length_variation",
+        "en": "column length variation"
+      },
+      "definition": {
+        "zh": "column_length_variation",
+        "en": "A column length variation relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.relation.column_spacing",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "column_spacing",
+        "en": "column spacing"
+      },
+      "definition": {
+        "zh": "column_spacing",
+        "en": "A column spacing relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.relation.density",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "density",
+        "en": "density"
+      },
+      "definition": {
+        "zh": "density",
+        "en": "A density relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.relation.directional_flow",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "directional_flow",
+        "en": "directional flow"
+      },
+      "definition": {
+        "zh": "directional_flow",
+        "en": "A directional flow relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.relation.margin",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "margin",
+        "en": "margin"
+      },
+      "definition": {
+        "zh": "margin",
+        "en": "A margin relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.relation.open_area",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "open_area",
+        "en": "open area"
+      },
+      "definition": {
+        "zh": "open_area",
+        "en": "A open area relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.relation.visual_anchor",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "visual_anchor",
+        "en": "visual anchor"
+      },
+      "definition": {
+        "zh": "visual_anchor",
+        "en": "A visual anchor relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.relation.visual_balance",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "visual_balance",
+        "en": "visual balance"
+      },
+      "definition": {
+        "zh": "visual_balance",
+        "en": "A visual balance relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.feature.page_format",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "页面规格",
+        "en": "Page format"
+      },
+      "definition": {
+        "zh": "Declared page format or normalized page frame; does not assert historical dimensions.",
+        "en": "Page format"
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR v1.2.1 layout and component schema extension",
+        "review_required": true,
+        "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.page.feature.margin_layout",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "页边布局",
+        "en": "Page margins"
+      },
+      "definition": {
+        "zh": "Declared relative or measured page margins with units and provenance.",
+        "en": "Page margins"
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR v1.2.1 layout and component schema extension",
+        "review_required": true,
+        "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

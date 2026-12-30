@@ -10,13 +10,133 @@
   "main_text_characters": 24,
   "recipient_inscription": "山陰張侯",
   "recipient_inscription_character_count": 4,
-  "local_asset": "images/晉王羲之快雪時晴帖.png",
+  "local_asset": null,
   "asset_sha256": null,
-  "asset_rights_status": "VERIFY_FOR_EXACT_LOCAL_FILE",
+  "asset_rights_status": "NOT_CLEARED_LOCAL_IMAGE_REMOVED",
   "transcription_status": "NOT_TRANSCRIBED",
   "notes": [
     "The repository image was moved from the former comparative reference collection without changing its Git blob.",
     "Exact asset SHA-256 and reuse-rights match remain unverified.",
     "The institutional script classification is 行書; selected connected groups may be described differently by specialist sources."
-  ]
+  ],
+  "removed_asset_audit": {
+    "former_path": "images/晉王羲之快雪時晴帖.png",
+    "git_blob_sha1": "f74edead8e49d53a1ae6c74174438068378bd81c",
+    "size_bytes": 4805699,
+    "reason": "Exact local image provenance and reuse license were not verified; removed from MIT-only repository."
+  },
+  "title_representations": [
+    {
+      "value": "快雪時晴帖",
+      "representation_kind": "title",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/wang_xizhi/works/kuai_xue_shi_qing/work.json"
+      ]
+    }
+  ],
+  "creator_entity_ref": {
+    "entity_id": "wang_xizhi",
+    "entity_type": "calligrapher",
+    "identity_definition": {
+      "en": "The individual represented by the linked calligrapher catalogue record. This reference identifies the catalogue entity and does not independently establish the authenticity or authorship of this work.",
+      "zh": "由所链接书法家目录记录表示的个人实体。此引用用于标识目录人物实体，并不独立证明本作品的真伪或作者归属。"
+    },
+    "labels": {
+      "zh": "王羲之",
+      "en": "Wang Xizhi"
+    },
+    "ontology": {
+      "kind": "individual",
+      "subject_area": {
+        "en": "Human calligrapher person entity",
+        "zh": "书法家人物实体"
+      },
+      "scope": [
+        "calligrapher"
+      ],
+      "attributes": [],
+      "constraints": [
+        {
+          "kind": "epistemic",
+          "statement": {
+            "en": "The catalogue identity does not independently establish authorship or authenticity of an attributed work.",
+            "zh": "目录身份本身不能独立证明归属作品的作者身份或真伪。"
+          }
+        }
+      ],
+      "relations": []
+    },
+    "status": "PROVISIONAL"
+  },
+  "entity_semantics": {
+    "entity_id": "kuai_xue_shi_qing",
+    "entity_type": "CALLIGRAPHY_WORK_SOURCE_WITNESS",
+    "identity_definition": {
+      "en": "A catalogued calligraphy work or source-witness entity represented by this record. Abstract work identity and physical source witness are distinguished by the record's metadata; authenticity and authorship are not implied.",
+      "zh": "由此记录表示的书法作品或来源见证实体。抽象作品身份与物理来源见证依据记录元数据加以区分；本实体定义不暗示作品真伪或作者身份。"
+    },
+    "names": [
+      {
+        "value": "快雪時晴帖",
+        "representation_kind": "title",
+        "language": "zh",
+        "source_refs": [
+          "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/wang_xizhi/works/kuai_xue_shi_qing/work.json"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "predicate": {
+          "term": "catalogued_attribution_to",
+          "definition": {
+            "en": "The catalogue record attributes this work or source witness to the referenced calligrapher. This records the catalogue attribution and is not an independent authenticity or authorship determination.",
+            "zh": "目录记录将该作品或来源见证归属于所引用的书法家。此关系记录目录中的归属主张，并非独立的真伪或作者身份鉴定。"
+          }
+        },
+        "target": {
+          "labels": {
+            "zh": "王羲之",
+            "en": "Wang Xizhi"
+          },
+          "semantic_definition": {
+            "en": "The individual represented by the linked calligrapher catalogue record. This reference identifies the catalogue entity and does not independently establish the authenticity or authorship of this work.",
+            "zh": "由所链接书法家目录记录表示的个人实体。此引用用于标识目录人物实体，并不独立证明本作品的真伪或作者归属。"
+          },
+          "entity_type": "CALLIGRAPHER_PERSON"
+        },
+        "local_target_id": "wang_xizhi"
+      }
+    ],
+    "ontology": {
+      "kind": "individual",
+      "subject_area": {
+        "en": "Calligraphy work or source-witness entity",
+        "zh": "书法作品或来源见证实体"
+      },
+      "scope": [
+        "work"
+      ],
+      "attributes": [],
+      "constraints": [
+        {
+          "kind": "context",
+          "statement": {
+            "en": "Distinguish the abstract work from any particular physical or digital source witness; record authenticity and attribution as evidence-qualified claims.",
+            "zh": "区分抽象作品与具体物理或数字来源见证；真伪及作者归属应作为受证据约束的主张记录。"
+          }
+        }
+      ],
+      "relations": []
+    },
+    "status": "PROVISIONAL",
+    "evidence": [
+      {
+        "source_ref": "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/wang_xizhi/works/kuai_xue_shi_qing/work.json",
+        "evidence_role": "catalogued_work_identity_record",
+        "notes": "Repository catalogue record identifies this work/source-witness entity; it does not independently establish authenticity."
+      }
+    ]
+  }
 }

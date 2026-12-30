@@ -1,0 +1,158 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "spatial_geometry_and_grids",
+  "concepts": [
+    {
+      "id": "cwsr.work.character.geometry.relative_position",
+      "domain": "WORK",
+      "family": "spatial_geometry",
+      "name": {
+        "zh": "相对位置",
+        "en": "Relative position"
+      },
+      "definition": {
+        "zh": "描述笔画或部件相对于字框、网格线、部件或其他标记的上下左右位置。",
+        "en": "Describes stroke or component placement relative to a character frame, grid line, component, or landmark."
+      },
+      "scope": [
+        "character",
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述笔画或部件相对于字框、网格线、部件或其他标记的上下左右位置。",
+        "en": "Describes stroke or component placement relative to a character frame, grid line, component, or landmark."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.character.geometry.relative_distance",
+      "domain": "WORK",
+      "family": "spatial_geometry",
+      "name": {
+        "zh": "相对距离与比例",
+        "en": "Relative distance and proportion"
+      },
+      "definition": {
+        "zh": "描述笔画、部件或标记之间的距离、间隔及相对于字宽字高的比例。",
+        "en": "Describes distances, intervals, and proportions between strokes, components, or landmarks relative to character dimensions."
+      },
+      "scope": [
+        "character",
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述笔画、部件或标记之间的距离、间隔及相对于字宽字高的比例。",
+        "en": "Describes distances, intervals, and proportions between strokes, components, or landmarks relative to character dimensions."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.character.geometry.relative_direction",
+      "domain": "WORK",
+      "family": "spatial_geometry",
+      "name": {
+        "zh": "相对方向",
+        "en": "Relative direction"
+      },
+      "definition": {
+        "zh": "描述起点、终点或标记之间的上下左右及斜向关系，不要求在 Layer 2 写入绝对像素坐标。",
+        "en": "Describes upward, downward, leftward, rightward, and diagonal relations without requiring absolute pixel coordinates in Layer 2."
+      },
+      "scope": [
+        "character",
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述起点、终点或标记之间的上下左右及斜向关系，不要求在 Layer 2 写入绝对像素坐标。",
+        "en": "Describes upward, downward, leftward, rightward, and diagonal relations without requiring absolute pixel coordinates in Layer 2."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

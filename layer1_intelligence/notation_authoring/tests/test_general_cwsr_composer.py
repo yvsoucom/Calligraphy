@@ -1,4 +1,4 @@
-"""Tests for the general-purpose CWSR v1.2.1 authoring composer."""
+"""Tests for the general-purpose CWSR v1.2.2 authoring composer."""
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
 
 from layer1_intelligence.knowledge.knowledge_discovery import (
     retrieve_sqlite_knowledge, sqlite_claims_as_partial_knowledge,
@@ -35,7 +35,7 @@ from layer2_notation.notation_system.validation.taxonomy_loader import load_taxo
 
 
 ROOT = Path(__file__).resolve().parents[3]
-SCHEMA_PATH = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+SCHEMA_PATH = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.2.schema.json"
 
 def synthetic_stroke_plans(text: str) -> dict[str, dict]:
     """Explicit synthetic test plans; these are not presented as calligraphy facts."""
@@ -95,8 +95,7 @@ class GeneralComposerTests(unittest.TestCase):
             request, allow_proposed=True,
             knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
         )
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        errors = list(Draft202012Validator(schema).iter_errors(score))
+        errors = list(build_score_validator("1.2.2").iter_errors(score))
         self.assertEqual(errors, [])
         self.assertEqual(score["taxonomy_versions"]["taxonomy_manifest_version"],
                          load_taxonomy_manifest()["taxonomy_manifest_version"])
@@ -310,84 +309,6 @@ class GeneralComposerTests(unittest.TestCase):
             self.assertEqual(partial[0]["applies_to"], ["char-yong"])
             self.assertFalse(partial[0]["coverage_complete"])
 
-    def test_sqlite_candidate_decomposition_is_attached_before_file_candidates(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            database_path = Path(tmp) / "knowledge.sqlite3"
-            db = open_knowledge_database(database_path)
-            try:
-                upsert_character(db, glyph="床", script_profile="kaishu", language="zh-Hans")
-                upsert_source(
-                    db, source_id="sqlite-candidate-source", title="Candidate component evidence",
-                    url="https://example.org/sqlite-candidate", source_type="test",
-                )
-                decomposition_id = add_decomposition_candidate(
-                    db, glyph="床", script_profile="kaishu",
-                    parts=[
-                        {"glyph": "广", "role": "structural_component", "position": "enclosing"},
-                        {"glyph": "木", "role": "structural_component", "position": "enclosed"},
-                    ],
-                    source_ids=["sqlite-candidate-source"],
-                    method="reviewable_database_candidate",
-                    notes="Candidate entered for composer integration test.",
-                    created_by="test",
-                )
-                add_decomposition_evidence(
-                    db, decomposition_id=decomposition_id,
-                    source_id="sqlite-candidate-source",
-                    evidence_text="Synthetic test evidence for candidate attachment.",
-                    locator="test fixture, decomposition record",
-                )
-                db.commit()
-            finally:
-                db.close()
-
-            score, report = compose_score(
-                AuthoringRequest(text="床", script_profile="kaishu", language="zh-Hans"),
-                knowledge_root=ROOT / "layer1_intelligence" / "knowledge",
-                knowledge_database_path=database_path,
-                use_web_research=False,
-                persist_research_reports=False,
-            )
-
-        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
-        structure = character["information"]["attributes"]["character_component_structure"]
-        self.assertEqual(structure["status"], "SQLITE_DECOMPOSITION_CANDIDATE")
-        self.assertTrue(structure["review_required"])
-        self.assertEqual(
-            [item["glyph"] for item in character["components"]],
-            ["广", "木"],
-        )
-        self.assertTrue(all(
-            item["decomposition_status"] == "candidate"
-            and item["origin"] == "sourced"
-            and item["source_refs"] == ["sqlite-candidate-source"]
-            for item in character["components"]
-        ))
-        self.assertEqual(
-            structure["candidate_decompositions"][0]["decomposition_id"],
-            decomposition_id,
-        )
-        self.assertEqual(
-            structure["candidate_decompositions"][0]["evidence"][0]["locator"],
-            "test fixture, decomposition record",
-        )
-        self.assertEqual(
-            report["sqlite_component_decompositions"]["candidate_occurrences_attached"],
-            1,
-        )
-        self.assertEqual(
-            report["sqlite_component_decompositions"]["components_attached"],
-            2,
-        )
-        # The file-based MIT candidate for 床 must not replace the DB candidate.
-        self.assertEqual(structure["status"], "SQLITE_DECOMPOSITION_CANDIDATE")
-        self.assertIn(
-            f"prov-layer1-sqlite-decomposition-{decomposition_id}",
-            structure["provenance_refs"],
-        )
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        self.assertEqual([], list(Draft202012Validator(schema).iter_errors(score)))
-
     def test_sqlite_retrieval_is_fail_soft_when_database_is_missing(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = retrieve_sqlite_knowledge(Path(tmp) / "missing.sqlite3",
@@ -582,126 +503,6 @@ class GeneralComposerTests(unittest.TestCase):
                 request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
             )
 
-    def test_source_transcription_composes_real_yan_family_temple_excerpt(self):
-        text = "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒\n太子少保顏君廟碑銘并序"
-        request = AuthoringRequest(
-            text=text,
-            title="顏家廟碑 — opening transcription excerpt",
-            creator="Yan Zhenqing (institutional attribution; historical transmission debated)",
-            language="zh-Hant",
-            script_profile="kaishu",
-            scenario="source_transcription",
-            style="Yan Zhenqing-attributed Kaishu; source-witness study",
-            exemplar="Met object 64029 (visual reference only; distinct from NPM P1996 text witness)",
-            score_id="cwsr-yan-family-temple-stele-opening-excerpt-kaishu-source-transcription-v1-2-1",
-            authoring_intent="Create a source-grounded transcription excerpt without inventing historical performance, rhythm, geometry, or brush execution.",
-            evidence_constraints="Text from NPM P1996; visual reference from Met 1977.375.14a-d is a separate witness. Line breaks are editorial. The NPM transcription's full stops after 祭酒 and 序 are omitted from stroke-character nodes and retained in work attributes. Stroke order is conventional CNS11643/GF 0023 data, not Yan Zhenqing's historical brush-event sequence.",
-            work_attributes={
-                "original_transcription_with_punctuation": "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒。太子少保顏君廟碑銘并序。",
-                "transcription_editorial_punctuation_omitted": ["。"],
-                "transcription_layout_note": "Two editorial transcription lines; not a reproduction of the physical columns or page layout of either witness.",
-                "stroke_sequence_evidence_note": "CNS11643 and GF 0023 provide conventional primary-feature stroke order, not the historical brush-event sequence of this rubbing or of Yan Zhenqing.",
-            },
-            source_refs=[
-                "npm_yan_family_temple_stele_p1996_transcription",
-                "met_yan_family_temple_stele_64029",
-                "cns11643_full_character_library",
-                "moe_gf0023_2020",
-            ],
-            text_source_refs=["npm_yan_family_temple_stele_p1996_transcription"],
-            text_provenance={
-                "provenance_id": "prov-npm-yf-p1996-text",
-                "epistemic_status": "sourced",
-                "source": "National Palace Museum, 顏氏家廟碑（一）冊, P1996",
-                "description": "Opening inscription text transcribed from the NPM P1996 collection record. This is a distinct album witness from the Met 1977.375.14a-d rubbing.",
-            },
-            additional_provenance=[{
-                "provenance_id": "prov-met-yf-64029-image",
-                "epistemic_status": "sourced",
-                "source": "The Metropolitan Museum of Art, object 64029",
-                "description": "Visual reference image for the 20th-century rubbing of the stele dated 780; used as a separate visual witness, not as the source of the NPM text transcription.",
-                "sha256": "cddd29cfe88163bb2c4e57b95632cf8d013c5b687418f08fdb891248063941fd",
-            }],
-        )
-        score, report = compose_score(
-            request, allow_proposed=True,
-            use_web_research=False, persist_research_reports=False,
-        )
-        self.assertEqual(score["work"]["text"], text)
-        self.assertEqual(
-            score["work"]["information"]["attributes"]["original_transcription_with_punctuation"],
-            "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒。太子少保顏君廟碑銘并序。",
-        )
-        self.assertEqual(report["scenario"], "source_transcription")
-        self.assertNotIn("rhythm", score["work"])
-        self.assertNotIn("performance", score["work"])
-        characters = [
-            character
-            for page in score["work"]["pages"]
-            for line in page["lines"]
-            for character in line["characters"]
-        ]
-        self.assertEqual(len(characters), len(text.replace("\n", "")))
-        self.assertTrue(all(character["stroke_plan"]["plan_status"] == "complete" for character in characters))
-        self.assertTrue(all(character["stroke_plan"]["strokes"] for character in characters))
-        self.assertTrue(all(
-            isinstance(stroke.get("rhythm"), dict) and isinstance(stroke.get("performance"), dict)
-            for character in characters for stroke in character["stroke_plan"]["strokes"]
-        ))
-        self.assertEqual(score["work"]["information"]["epistemic_status"], "sourced")
-        self.assertEqual(score["work"]["information"]["source_refs"], [
-            "npm_yan_family_temple_stele_p1996_transcription"
-        ])
-        self.assertEqual(score["provenance"][0]["provenance_id"], "prov-npm-yf-p1996-text")
-        with tempfile.TemporaryDirectory() as tmp:
-            saved = save_score_instance(score, Path(tmp) / "yan_family_excerpt.json", allow_proposed=True)
-            self.assertTrue(saved.is_file())
-
-    def test_committed_yan_family_temple_excerpt_is_a_valid_layer2_instance(self):
-        from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
-
-        path = (
-            ROOT / "layer2_notation" / "notation_instance" / "instances"
-            / "yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json"
-        )
-        score = json.loads(path.read_text(encoding="utf-8"))
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(list(Draft202012Validator(schema).iter_errors(score)), [])
-        self.assertEqual(validate_score(score, allow_proposed=True), [])
-        self.assertEqual(score["schema_version"], "1.2.1")
-        self.assertEqual(score["work"]["information"]["epistemic_status"], "sourced")
-        self.assertEqual(
-            score["work"]["information"]["source_refs"],
-            ["npm_yan_family_temple_stele_p1996_transcription"],
-        )
-        self.assertIn("met_yan_family_temple_stele_64029", score["metadata"]["source_refs"])
-        self.assertNotIn("rhythm", score["work"])
-        self.assertNotIn("performance", score["work"])
-        characters = [
-            character
-            for page in score["work"]["pages"]
-            for line in page["lines"]
-            for character in line["characters"]
-        ]
-        self.assertEqual(len(characters), 32)
-        self.assertEqual(len({character["glyph"] for character in characters}), 29)
-        self.assertTrue(all(
-            character["stroke_plan"]["plan_status"] == "complete"
-            and character["stroke_plan"]["detail_level"] == "primary_feature"
-            for character in characters
-        ))
-        self.assertEqual(sum(
-            len(character["stroke_plan"]["strokes"]) for character in characters
-        ), 300)
-        self.assertTrue(all(
-            stroke["rhythm"] == {} and stroke["performance"] == {}
-            for character in characters for stroke in character["stroke_plan"]["strokes"]
-        ))
-        self.assertIn(
-            "prov-npm-yf-p1996-text",
-            score["work"]["information"]["provenance_refs"],
-        )
-
     def test_invalid_script_is_rejected(self):
         with self.assertRaises(ValueError):
             compose_score(
@@ -745,8 +546,7 @@ class GeneralComposerTests(unittest.TestCase):
             character["stroke_plan"]["authoring"]["origin"],
             "source_derived",
         )
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(list(Draft202012Validator(schema).iter_errors(score)), [])
+        self.assertEqual(list(build_score_validator("1.2.2").iter_errors(score)), [])
         from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
         self.assertEqual(validate_score(score, allow_proposed=True), [])
 
@@ -806,7 +606,7 @@ class ReviewedCalligraphyEvidenceIntegrationTests(unittest.TestCase):
             } for index in range(1, count + 1)],
         }
 
-    def test_reviewed_exact_glyph_component_map_assigns_both_sequence_scopes(self):
+    def test_unlicensed_exact_glyph_component_map_is_not_applied(self):
         request = AuthoringRequest(
             text="明", script_profile="kaishu", language="zh-Hans",
             stroke_plans={"明": self._plan(8)},
@@ -817,29 +617,12 @@ class ReviewedCalligraphyEvidenceIntegrationTests(unittest.TestCase):
             use_web_research=False,
         )
         character = score["work"]["pages"][0]["lines"][0]["characters"][0]
-        self.assertEqual(
-            ["日", "月"], [component["glyph"] for component in character["components"]]
-        )
-        strokes = character["stroke_plan"]["strokes"]
-        self.assertEqual(8, report["component_membership"]["strokes_with_component_assignment"])
-        self.assertEqual(
-            [1, 2, 3, 4, 1, 2, 3, 4],
-            [stroke["component_membership"]["component_sequence_index"] for stroke in strokes],
-        )
-        self.assertEqual(list(range(1, 9)), [
-            stroke["component_membership"]["character_sequence_index"] for stroke in strokes
-        ])
+        self.assertEqual(0, report["component_membership"]["strokes_with_component_assignment"])
+        self.assertEqual([], report["reviewed_component_evidence"]["applied_glyphs"])
         self.assertTrue(all(
-            stroke["component_membership"]["status"] == "ASSIGNED"
-            and not stroke["component_membership"]["review_required"]
-            for stroke in strokes
+            stroke.get("component_membership", {}).get("status") != "ASSIGNED"
+            for stroke in character["stroke_plan"]["strokes"]
         ))
-        self.assertEqual(
-            ["明"], report["reviewed_component_evidence"]["applied_glyphs"]
-        )
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        self.assertEqual([], list(Draft202012Validator(schema).iter_errors(score)))
-
     def test_candidate_component_partition_never_assigns_membership(self):
         request = AuthoringRequest(
             text="床", script_profile="kaishu", language="zh-Hans",

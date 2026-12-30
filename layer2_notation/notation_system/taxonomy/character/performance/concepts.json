@@ -1,0 +1,152 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "PERFORMANCE",
+  "role": "all_performance_concepts",
+  "concepts": [
+    {
+      "id": "cwsr.performance.character.performance.brush_gesture",
+      "domain": "PERFORMANCE",
+      "family": "character_performance",
+      "name": {
+        "zh": "笔势",
+        "en": "brush_gesture"
+      },
+      "definition": {
+        "zh": "笔势",
+        "en": "Intended gesture and directional energy across strokes."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "笔势",
+        "en": "Intended gesture and directional energy across strokes."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.performance.character.performance.expressive_tension",
+      "domain": "PERFORMANCE",
+      "family": "character_performance",
+      "name": {
+        "zh": "势态",
+        "en": "expressive_tension"
+      },
+      "definition": {
+        "zh": "势态",
+        "en": "Tension, ease, restraint, and vitality."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "势态",
+        "en": "Tension, ease, restraint, and vitality."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.performance.character.performance.ink_effect",
+      "domain": "PERFORMANCE",
+      "family": "character_performance",
+      "name": {
+        "zh": "墨韵",
+        "en": "ink_effect"
+      },
+      "definition": {
+        "zh": "墨韵",
+        "en": "Qualitative ink and moisture effects within the character."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "墨韵",
+        "en": "Qualitative ink and moisture effects within the character."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

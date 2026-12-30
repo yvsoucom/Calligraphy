@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/taxonomy/character/rhythm/cwsr-character-rhythm-taxonomy-concept.schema.json",
+  "title": "CWSR character RHYTHM Taxonomy Concept",
+  "description": "Level/domain-specific view of the shared CWSR concept contract. The concept must belong to RHYTHM and declare character in its scope. Cross-level concepts may validate against multiple level/domain modules; the canonical concept record is stored only once.",
+  "allOf": [
+    {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/taxonomy/shared/cwsr-taxonomy-concept.schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "domain",
+        "scope"
+      ],
+      "properties": {
+        "domain": {
+          "const": "RHYTHM"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^cwsr\\.rhythm\\."
+        },
+        "scope": {
+          "type": "array",
+          "contains": {
+            "const": "character"
+          },
+          "minContains": 1
+        }
+      }
+    }
+  ]
+}

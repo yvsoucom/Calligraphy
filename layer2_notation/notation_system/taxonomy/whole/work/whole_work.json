@@ -1,0 +1,298 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "whole_work",
+  "concepts": [
+    {
+      "id": "cwsr.work.whole_work.feature.inscription_relationship",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "题跋关系",
+        "en": "inscription_relationship"
+      },
+      "definition": {
+        "zh": "题跋关系",
+        "en": "Relationship of main text, inscription, signature, and seals."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "题跋关系",
+        "en": "Relationship of main text, inscription, signature, and seals."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.section_sequence",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "段落布局",
+        "en": "section_sequence"
+      },
+      "definition": {
+        "zh": "段落布局",
+        "en": "Organization and relation of sections or compositional units."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "段落布局",
+        "en": "Organization and relation of sections or compositional units."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.textual_architecture",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "文本结构",
+        "en": "textual_architecture"
+      },
+      "definition": {
+        "zh": "文本结构",
+        "en": "Textual divisions and their relation to visual composition."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "文本结构",
+        "en": "Textual divisions and their relation to visual composition."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.work_coherence",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "全篇统一",
+        "en": "work_coherence"
+      },
+      "definition": {
+        "zh": "全篇统一",
+        "en": "Coherence and variation across the complete work."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "全篇统一",
+        "en": "Coherence and variation across the complete work."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.work_format",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "幅式",
+        "en": "work_format"
+      },
+      "definition": {
+        "zh": "幅式",
+        "en": "Scroll, album leaf, hanging format, handscroll, or other documented format."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "幅式",
+        "en": "Scroll, album leaf, hanging format, handscroll, or other documented format."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.writing_mode",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "书写模式",
+        "en": "Writing mode"
+      },
+      "definition": {
+        "zh": "Overall vertical or horizontal organization of the authored work.",
+        "en": "Writing mode"
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR v1.2.1 layout and component schema extension",
+        "review_required": true,
+        "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

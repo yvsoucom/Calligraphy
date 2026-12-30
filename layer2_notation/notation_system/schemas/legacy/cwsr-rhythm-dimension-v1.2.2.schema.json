@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-rhythm-dimension-v1.2.2.schema.json",
+  "title": "CWSR RHYTHM Dimension",
+  "description": "Reusable RHYTHM structure, including annotations, temporal relations and events.",
+  "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/rhythmDimension"
+}

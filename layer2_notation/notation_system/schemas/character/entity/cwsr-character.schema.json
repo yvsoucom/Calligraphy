@@ -1,0 +1,842 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-character.schema.json",
+  "title": "CWSR Character",
+  "description": "Primary Layer-2 character knowledge record. It is the entry point for stable graphemic identity, glyph forms, language-specific profiles, aliases, relationships and references to reusable component and calligraphic-notation records. Each glyph form may carry its own structural classification and zero or more alternative, source- and model-scoped decompositions. Unicode is a lookup key, not the essence of identity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "record_id",
+    "identity",
+    "epistemic_status",
+    "entity_semantics"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.character"
+    },
+    "schema_version": {
+      "const": "1.2.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "glyph"
+      ],
+      "properties": {
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unicode_codepoints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{4,6}$"
+          }
+        },
+        "unicode_normalization": {
+          "enum": [
+            "NFC",
+            "NFD",
+            "NFKC",
+            "NFKD",
+            "not_applied",
+            "unknown"
+          ]
+        },
+        "language_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "character_family": {
+          "type": "string"
+        },
+        "identity_kind": {
+          "enum": [
+            "encoded_character",
+            "variation_sequence",
+            "private_use",
+            "unencoded_component",
+            "source_token",
+            "unknown"
+          ]
+        },
+        "source_preserved_token": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "script_profiles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "kaishu",
+          "xingshu",
+          "caoshu",
+          "lishu",
+          "zhuanshu",
+          "other",
+          "unknown"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "epistemic_status": {
+      "enum": [
+        "unknown",
+        "candidate",
+        "source_supported",
+        "reviewed",
+        "validated",
+        "rejected"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+      },
+      "uniqueItems": true
+    },
+    "notes": {
+      "type": "string"
+    },
+    "forms": {
+      "type": "array",
+      "description": "Glyph realizations associated with this character. Each form owns its form-specific structural classification and optional decomposition analyses.",
+      "items": {
+        "$ref": "#/$defs/glyphForm"
+      }
+    },
+    "language_profiles": {
+      "type": "array",
+      "description": "Language-specific usage and readings; language profiles are not inferred from Unicode identity.",
+      "items": {
+        "$ref": "#/$defs/languageProfile"
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Deprecated untyped alias strings; use entity_semantics.names with language/script-aware name representations."
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/characterRelationship"
+      }
+    },
+    "component_refs": {
+      "type": "array",
+      "description": "References to reusable component entity records associated with this character.",
+      "items": {
+        "$ref": "#/$defs/componentReference"
+      }
+    },
+    "notation_record_refs": {
+      "type": "array",
+      "description": "References to CWSR calligraphic character-notation records.",
+      "items": {
+        "$ref": "#/$defs/recordReference"
+      }
+    },
+    "source_properties": {
+      "type": "object",
+      "description": "Verbatim Unicode Unihan property values keyed by their original Unihan property identifiers. Preserve raw values; interpret them only through property-specific rules and retain the Unihan source reference.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "entity_semantics": {
+      "$ref": "cwsr-semantic-core.schema.json#/$defs/entityIdentity",
+      "description": "Required portable identity semantics for this canonical character entity. Keep graphemic identity distinct from glyph forms, language-specific readings, decomposition analyses and score occurrences."
+    },
+    "typed_relations": {
+      "type": "array",
+      "items": {
+        "$ref": "cwsr-semantic-core.schema.json#/$defs/semanticRelation"
+      },
+      "description": "Portable typed semantic relationships; legacy relationship objects remain for migration."
+    }
+  },
+  "$defs": {
+    "glyphForm": {
+      "type": "object",
+      "required": [
+        "form_id",
+        "glyph",
+        "form_kind",
+        "status"
+      ],
+      "properties": {
+        "form_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "script_profile": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Open vocabulary; supports CJK scripts, historical scripts and other writing systems."
+        },
+        "style": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "form_kind": {
+          "enum": [
+            "standard_form",
+            "exemplar_form",
+            "historical_allograph",
+            "positional_allograph",
+            "regional_variant",
+            "simplified_variant",
+            "traditional_variant",
+            "source_attested_variant",
+            "unknown"
+          ]
+        },
+        "witness": {
+          "type": "object",
+          "properties": {
+            "work_or_standard": {
+              "type": "string"
+            },
+            "edition": {
+              "type": "string"
+            },
+            "folio_or_page": {
+              "type": "string"
+            },
+            "repository": {
+              "type": "string"
+            },
+            "object_id": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "concept_id"
+            ],
+            "properties": {
+              "concept_id": {
+                "type": "string",
+                "pattern": "^cwsr\\.work\\."
+              },
+              "description": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "object",
+                  "array",
+                  "null"
+                ]
+              },
+              "source_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+                },
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "candidate",
+            "source_supported",
+            "reviewed",
+            "validated",
+            "rejected"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+          },
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "structure_classification": {
+          "type": "object",
+          "description": "Optional classification of this exact glyph form as 独体字 (independent) or 合体字 (compound). Do not infer it from character identity or stroke count; preserve the applicable convention, evidence and uncertainty.",
+          "required": [
+            "value",
+            "basis",
+            "status"
+          ],
+          "properties": {
+            "value": {
+              "enum": [
+                "independent",
+                "compound",
+                "undetermined"
+              ]
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The declared structural convention or analysis basis."
+            },
+            "status": {
+              "enum": [
+                "unknown",
+                "candidate",
+                "source_supported",
+                "reviewed",
+                "validated",
+                "disputed",
+                "rejected"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+              },
+              "uniqueItems": true
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-evidence-reference.schema.json"
+              },
+              "uniqueItems": true
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "decompositions": {
+          "type": "array",
+          "description": "Optional alternative decompositions for this exact glyph form. Each analysis retains its own model, method, status and provenance.",
+          "items": {
+            "$ref": "#/$defs/decomposition"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "languageProfile": {
+      "type": "object",
+      "required": [
+        "language_tag"
+      ],
+      "properties": {
+        "language_tag": {
+          "type": "string",
+          "minLength": 1,
+          "description": "BCP 47 language tag where available; do not infer language from script alone."
+        },
+        "script_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "readings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reading_type": {
+                "type": "string"
+              },
+              "romanization": {
+                "type": "string"
+              },
+              "region_or_dialect": {
+                "type": "string"
+              },
+              "usage_context": {
+                "type": "string"
+              },
+              "source_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+                },
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "usage_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "characterRelationship": {
+      "type": "object",
+      "required": [
+        "relation",
+        "target_record_id"
+      ],
+      "properties": {
+        "relation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_glyph": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "recordReference": {
+      "type": "object",
+      "required": [
+        "record_id"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "componentReference": {
+      "type": "object",
+      "required": [
+        "component_entity_id"
+      ],
+      "properties": {
+        "component_entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "decomposition": {
+      "type": "object",
+      "description": "A recursive ordered decomposition analysis scoped by its containing glyph form. One record contains exactly one root tree; alternative interpretations are separate array items.",
+      "required": [
+        "analysis_model",
+        "method",
+        "tree",
+        "status"
+      ],
+      "properties": {
+        "decomposition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "analysis_model": {
+          "enum": [
+            "pedagogical_component",
+            "dictionary_radical",
+            "structural_analysis",
+            "model_specific",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_expression": {
+          "type": "string"
+        },
+        "parser": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "grammar": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "tree": {
+          "$ref": "#/$defs/treeNode"
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "source_supported",
+            "reviewed",
+            "validated",
+            "rejected",
+            "needs_review",
+            "approved"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-evidence-reference.schema.json"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+          },
+          "uniqueItems": true
+        },
+        "review": {
+          "type": "object",
+          "properties": {
+            "reviewer": {
+              "type": "string"
+            },
+            "reviewed_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "decision": {
+              "enum": [
+                "approve",
+                "reject",
+                "needs_review"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "treeNode": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "node_id",
+            "sequence",
+            "node_type"
+          ],
+          "properties": {
+            "node_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sequence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "node_type": {
+              "const": "component"
+            },
+            "taxonomy_concept_id": {
+              "type": "string",
+              "pattern": "^cwsr\\.work\\."
+            },
+            "component_entity_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "component_form_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_registry_entry_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "glyph": {
+              "type": "string",
+              "minLength": 1
+            },
+            "role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "position": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-evidence-reference.schema.json"
+              }
+            },
+            "metadata": {
+              "type": "object"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "glyph"
+              ]
+            },
+            {
+              "required": [
+                "component_entity_id"
+              ]
+            },
+            {
+              "required": [
+                "source_registry_entry_id"
+              ]
+            }
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "node_id",
+            "sequence",
+            "node_type",
+            "operator_glyph",
+            "children"
+          ],
+          "properties": {
+            "node_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sequence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "node_type": {
+              "const": "operator"
+            },
+            "operator_glyph": {
+              "enum": [
+                "⿰",
+                "⿱",
+                "⿲",
+                "⿳",
+                "⿴",
+                "⿵",
+                "⿶",
+                "⿷",
+                "⿸",
+                "⿹",
+                "⿺",
+                "⿻"
+              ]
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/treeNode"
+              }
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-evidence-reference.schema.json"
+              }
+            },
+            "metadata": {
+              "type": "object"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "operator_glyph": {
+                    "enum": [
+                      "⿲",
+                      "⿳"
+                    ]
+                  }
+                },
+                "required": [
+                  "operator_glyph"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "children": {
+                    "minItems": 3,
+                    "maxItems": 3
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "children": {
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              }
+            }
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "node_id",
+            "sequence",
+            "node_type",
+            "raw_token"
+          ],
+          "properties": {
+            "node_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sequence": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "node_type": {
+              "const": "unknown"
+            },
+            "raw_token": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-evidence-reference.schema.json"
+              }
+            },
+            "metadata": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

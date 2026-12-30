@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/taxonomy/shared/cwsr-taxonomy-concept.schema.json",
+  "title": "CWSR Taxonomy Concept",
+  "description": "Shared portable concept-record contract used by all five structural levels and all three semantic domains. A concept may apply to multiple structural levels; it is not duplicated when validated through multiple level/domain views.",
+  "$ref": "#/$defs/concept",
+  "$defs": {
+    "concept": {
+      "type": "object",
+      "required": [
+        "id",
+        "domain",
+        "family",
+        "name",
+        "scope",
+        "status",
+        "evidence",
+        "relations",
+        "semantic_definition",
+        "ontology",
+        "semantic_review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^cwsr\\.(work|rhythm|performance)\\.[a-z0-9]+(?:[._][a-z0-9]+)*$"
+        },
+        "domain": {
+          "enum": [
+            "WORK",
+            "RHYTHM",
+            "PERFORMANCE"
+          ]
+        },
+        "family": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/localizedText"
+        },
+        "definition": {
+          "type": "object",
+          "description": "Deprecated legacy field retained temporarily for consumer migration. semantic_definition is the only authoritative semantic definition.",
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "zh": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "stroke",
+              "character",
+              "line",
+              "page",
+              "whole_work"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "PROPOSED",
+            "SOURCE_SUPPORTED",
+            "EXPERT_REVIEWED",
+            "VALIDATED",
+            "REJECTED"
+          ]
+        },
+        "evidence": {
+          "type": "object"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/semanticRelation"
+          }
+        },
+        "symbol": {
+          "type": "object",
+          "required": [
+            "glyph"
+          ],
+          "properties": {
+            "glyph": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rendering": {
+              "type": "string"
+            },
+            "meaning_zh": {
+              "type": "string"
+            },
+            "meaning_en": {
+              "type": "string"
+            },
+            "parameters": {
+              "type": "object"
+            },
+            "scheme": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Presentation or symbol encoding scheme identifier."
+            },
+            "status": {
+              "enum": [
+                "PROVISIONAL",
+                "REVIEWED",
+                "CANONICAL",
+                "DEPRECATED",
+                "UNRESOLVED"
+              ],
+              "description": "Review state of the presentation symbol; does not assert semantic validity of the concept."
+            },
+            "note": {
+              "type": "string",
+              "description": "Evidence or review note about the symbol representation."
+            }
+          },
+          "additionalProperties": false
+        },
+        "script": {
+          "type": "string"
+        },
+        "type_kind": {
+          "type": "string"
+        },
+        "broader_concept_id": {
+          "type": "string",
+          "description": "Deprecated local-only relation shortcut; migrate to a typed portable ontology relation."
+        },
+        "review_status": {
+          "type": "string"
+        },
+        "composition": {
+          "type": [
+            "object",
+            "array",
+            "string"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {}
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "semantic_definition": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/localizedText"
+        },
+        "ontology": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/ontology"
+        },
+        "semantic_review": {
+          "type": "object",
+          "required": [
+            "status",
+            "review_required",
+            "source_definition_status",
+            "note"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "UNRESOLVED",
+                "CANDIDATE",
+                "PENDING_DOMAIN_REVIEW",
+                "REVIEWED",
+                "APPROVED",
+                "REJECTED"
+              ]
+            },
+            "review_required": {
+              "type": "boolean"
+            },
+            "source_definition_status": {
+              "enum": [
+                "NOT_PROMOTED",
+                "CANDIDATE_ONLY",
+                "REVIEWED_AND_PROMOTED"
+              ]
+            },
+            "review_flags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reviewer": {
+              "type": "string"
+            },
+            "reviewed_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

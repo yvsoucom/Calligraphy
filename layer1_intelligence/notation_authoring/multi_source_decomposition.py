@@ -1,8 +1,9 @@
-"""Resolve exact-glyph IDS structures from multiple attributed source snapshots.
+"""Resolve exact-glyph IDS structures from explicitly license-cleared snapshots.
 
-Source trust selects a preferred description only after exact glyph and regional
-scope matching. All alternatives remain attached to the component tree. This
-module does not infer calligraphic stroke ownership or character-form class.
+Only exact-glyph entries from MIT, CC0 or Public-Domain source datasets can enter
+MIT-distributed score instances. Source trust selects a preferred description
+only after exact glyph and regional scope matching. This module does not infer
+calligraphic stroke ownership or character-form class.
 """
 from __future__ import annotations
 
@@ -147,7 +148,40 @@ def apply_multi_source_decomposition(
     snapshot = _read_json(snapshot_path)
     registry = _read_json(registry_path)
     ratings = _source_ratings(registry)
-    entries = snapshot.get("entries", [])
+    def cleared_license(value: Any) -> bool:
+        text = str(value or "").casefold()
+        if "public domain" in text or "cc0" in text or "cc-zero" in text:
+            return True
+        if "mit" not in text:
+            return False
+        return not any(term in text for term in (
+            "gpl", "lgpl", "agpl", "cc by", "cc-by", "sharealike", "unknown",
+            "inspect and preserve", "select and preserve", "separate terms", "data license",
+        ))
+    licensed_source_ids = {
+        item.get("id") for item in registry.get("sources", [])
+        if isinstance(item, dict) and item.get("id") and cleared_license(item.get("license"))
+    }
+    entries = []
+    excluded_source_ids = set()
+    for raw_entry in snapshot.get("entries", []):
+        if not isinstance(raw_entry, dict):
+            continue
+        entry = dict(raw_entry)
+        eligible = []
+        for source_item in raw_entry.get("sources", []):
+            if not isinstance(source_item, dict):
+                continue
+            source_id = source_item.get("source_id")
+            if source_id in licensed_source_ids:
+                eligible.append(source_item)
+            elif source_id:
+                excluded_source_ids.add(source_id)
+        entry["sources"] = eligible
+        if eligible:
+            entries.append(entry)
+    report["license_policy"] = "Only explicit MIT, CC0 or Public-Domain source datasets may contribute records to an MIT-distributed score."
+    report["excluded_non_mit_source_ids"] = sorted(excluded_source_ids)
     index = {item.get("glyph"): item for item in entries if isinstance(item, dict)}
     region = _target_region(language)
     provenance = score.setdefault("provenance", [])

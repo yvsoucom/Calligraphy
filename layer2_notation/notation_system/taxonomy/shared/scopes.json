@@ -1,6 +1,6 @@
 {
   "resource": "CWSR shared scope axis",
-  "version": "1.0.0-draft",
+  "version": "1.2.0",
   "scope_axis": [
     {
       "id": "stroke",
@@ -14,7 +14,68 @@
         "contour and path geometry",
         "start and terminal appearance",
         "width and ink appearance"
-      ]
+      ],
+      "name": {
+        "zh": "笔画",
+        "en": "Stroke"
+      },
+      "semantic_definition": {
+        "en": "The lowest structural scope in the CWSR hierarchy, used for a stroke or explicitly segmented stroke unit within a character. The exact segmentation and visible-form interpretation are specific to the score and its evidence.",
+        "zh": "CWSR 层级中的最低结构范围，用于描述字内的笔画或明确分段的笔画单元。具体分段方式及其可见形态解释须依据具体作品记谱与证据确定。"
+      },
+      "parent_scope": "character",
+      "applies_to_domains": [
+        "WORK",
+        "RHYTHM",
+        "PERFORMANCE"
+      ],
+      "status": "PROVISIONAL",
+      "evidence": [
+        "CWSR five-level structural hierarchy documented in the repository; domain review pending."
+      ],
+      "ontology": {
+        "kind": "class",
+        "subject_area": {
+          "en": "CWSR shared structural scope class",
+          "zh": "CWSR 共享结构范围类"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [
+          {
+            "kind": "context",
+            "statement": {
+              "en": "This is a reusable structural class, not an individual occurrence and not a fourth CWSR semantic domain.",
+              "zh": "这是可复用的结构类别，不是单个出现实例，也不是第四个 CWSR 语义领域。"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "predicate": {
+              "term": "part_of",
+              "definition": {
+                "en": "The child structural scope is nested within the declared parent scope in the CWSR whole-to-part hierarchy.",
+                "zh": "该子结构范围在 CWSR 整体到部分的层级中隶属于所声明的父级范围。"
+              }
+            },
+            "target": {
+              "labels": {
+                "zh": "字法",
+                "en": "Character"
+              },
+              "semantic_definition": {
+                "en": "A graphemic unit represented in a written work, with its identity and glyph form kept distinct from its particular occurrence, component analysis, and calligraphic realization.",
+                "zh": "书写作品中的字形单位；其文字身份、具体字形、部件分析及在作品中的具体出现和书写实现应分别建模。"
+              },
+              "entity_type": "structural_scope_class"
+            },
+            "local_target_id": "character"
+          }
+        ]
+      }
     },
     {
       "id": "character",
@@ -29,7 +90,68 @@
         "balance",
         "spacing",
         "enclosure"
-      ]
+      ],
+      "name": {
+        "zh": "字法",
+        "en": "Character"
+      },
+      "semantic_definition": {
+        "en": "A graphemic unit represented in a written work, with its identity and glyph form kept distinct from its particular occurrence, component analysis, and calligraphic realization.",
+        "zh": "书写作品中的字形单位；其文字身份、具体字形、部件分析及在作品中的具体出现和书写实现应分别建模。"
+      },
+      "parent_scope": "line",
+      "applies_to_domains": [
+        "WORK",
+        "RHYTHM",
+        "PERFORMANCE"
+      ],
+      "status": "PROVISIONAL",
+      "evidence": [
+        "CWSR five-level structural hierarchy documented in the repository; domain review pending."
+      ],
+      "ontology": {
+        "kind": "class",
+        "subject_area": {
+          "en": "CWSR shared structural scope class",
+          "zh": "CWSR 共享结构范围类"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [
+          {
+            "kind": "context",
+            "statement": {
+              "en": "This is a reusable structural class, not an individual occurrence and not a fourth CWSR semantic domain.",
+              "zh": "这是可复用的结构类别，不是单个出现实例，也不是第四个 CWSR 语义领域。"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "predicate": {
+              "term": "part_of",
+              "definition": {
+                "en": "The child structural scope is nested within the declared parent scope in the CWSR whole-to-part hierarchy.",
+                "zh": "该子结构范围在 CWSR 整体到部分的层级中隶属于所声明的父级范围。"
+              }
+            },
+            "target": {
+              "labels": {
+                "zh": "行气",
+                "en": "Line"
+              },
+              "semantic_definition": {
+                "en": "An ordered structural grouping of character occurrences within a written work, including their sequence and inter-character relationships.",
+                "zh": "书写作品中由多个字的出现按顺序构成的结构层级，包括字序及字间关系。"
+              },
+              "entity_type": "structural_scope_class"
+            },
+            "local_target_id": "line"
+          }
+        ]
+      }
     },
     {
       "id": "line",
@@ -41,7 +163,68 @@
         "visible continuity and connection",
         "spacing",
         "size and orientation variation"
-      ]
+      ],
+      "name": {
+        "zh": "行气",
+        "en": "Line"
+      },
+      "semantic_definition": {
+        "en": "An ordered structural grouping of character occurrences within a written work, including their sequence and inter-character relationships.",
+        "zh": "书写作品中由多个字的出现按顺序构成的结构层级，包括字序及字间关系。"
+      },
+      "parent_scope": "page",
+      "applies_to_domains": [
+        "WORK",
+        "RHYTHM",
+        "PERFORMANCE"
+      ],
+      "status": "PROVISIONAL",
+      "evidence": [
+        "CWSR five-level structural hierarchy documented in the repository; domain review pending."
+      ],
+      "ontology": {
+        "kind": "class",
+        "subject_area": {
+          "en": "CWSR shared structural scope class",
+          "zh": "CWSR 共享结构范围类"
+        },
+        "scope": [
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [
+          {
+            "kind": "context",
+            "statement": {
+              "en": "This is a reusable structural class, not an individual occurrence and not a fourth CWSR semantic domain.",
+              "zh": "这是可复用的结构类别，不是单个出现实例，也不是第四个 CWSR 语义领域。"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "predicate": {
+              "term": "part_of",
+              "definition": {
+                "en": "The child structural scope is nested within the declared parent scope in the CWSR whole-to-part hierarchy.",
+                "zh": "该子结构范围在 CWSR 整体到部分的层级中隶属于所声明的父级范围。"
+              }
+            },
+            "target": {
+              "labels": {
+                "zh": "章法",
+                "en": "Page"
+              },
+              "semantic_definition": {
+                "en": "A structural grouping that organizes one or more lines and their spatial arrangement on a page or equivalent writing surface.",
+                "zh": "组织一行或多行及其在页面或等效书写载体上空间布局的结构层级。"
+              },
+              "entity_type": "structural_scope_class"
+            },
+            "local_target_id": "page"
+          }
+        ]
+      }
     },
     {
       "id": "page",
@@ -55,7 +238,68 @@
         "blank space",
         "visual movement",
         "page balance"
-      ]
+      ],
+      "name": {
+        "zh": "章法",
+        "en": "Page"
+      },
+      "semantic_definition": {
+        "en": "A structural grouping that organizes one or more lines and their spatial arrangement on a page or equivalent writing surface.",
+        "zh": "组织一行或多行及其在页面或等效书写载体上空间布局的结构层级。"
+      },
+      "parent_scope": "whole_work",
+      "applies_to_domains": [
+        "WORK",
+        "RHYTHM",
+        "PERFORMANCE"
+      ],
+      "status": "PROVISIONAL",
+      "evidence": [
+        "CWSR five-level structural hierarchy documented in the repository; domain review pending."
+      ],
+      "ontology": {
+        "kind": "class",
+        "subject_area": {
+          "en": "CWSR shared structural scope class",
+          "zh": "CWSR 共享结构范围类"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [
+          {
+            "kind": "context",
+            "statement": {
+              "en": "This is a reusable structural class, not an individual occurrence and not a fourth CWSR semantic domain.",
+              "zh": "这是可复用的结构类别，不是单个出现实例，也不是第四个 CWSR 语义领域。"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "predicate": {
+              "term": "part_of",
+              "definition": {
+                "en": "The child structural scope is nested within the declared parent scope in the CWSR whole-to-part hierarchy.",
+                "zh": "该子结构范围在 CWSR 整体到部分的层级中隶属于所声明的父级范围。"
+              }
+            },
+            "target": {
+              "labels": {
+                "zh": "全篇章法",
+                "en": "Whole work"
+              },
+              "semantic_definition": {
+                "en": "The complete work-level structure that groups its pages or equivalent divisions and describes their overall organization and coherence.",
+                "zh": "统摄作品全部页面或等效分部的整体结构层级，用于描述作品的总体组织与连贯性。"
+              },
+              "entity_type": "structural_scope_class"
+            },
+            "local_target_id": "whole_work"
+          }
+        ]
+      }
     },
     {
       "id": "whole_work",
@@ -71,7 +315,45 @@
         "signature",
         "seals",
         "work-wide coherence"
-      ]
+      ],
+      "name": {
+        "zh": "全篇章法",
+        "en": "Whole work"
+      },
+      "semantic_definition": {
+        "en": "The complete work-level structure that groups its pages or equivalent divisions and describes their overall organization and coherence.",
+        "zh": "统摄作品全部页面或等效分部的整体结构层级，用于描述作品的总体组织与连贯性。"
+      },
+      "applies_to_domains": [
+        "WORK",
+        "RHYTHM",
+        "PERFORMANCE"
+      ],
+      "status": "PROVISIONAL",
+      "evidence": [
+        "CWSR five-level structural hierarchy documented in the repository; domain review pending."
+      ],
+      "ontology": {
+        "kind": "class",
+        "subject_area": {
+          "en": "CWSR shared structural scope class",
+          "zh": "CWSR 共享结构范围类"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [
+          {
+            "kind": "context",
+            "statement": {
+              "en": "This is a reusable structural class, not an individual occurrence and not a fourth CWSR semantic domain.",
+              "zh": "这是可复用的结构类别，不是单个出现实例，也不是第四个 CWSR 语义领域。"
+            }
+          }
+        ],
+        "relations": []
+      }
     }
   ]
 }

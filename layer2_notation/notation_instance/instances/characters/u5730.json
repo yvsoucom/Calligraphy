@@ -1,0 +1,114 @@
+{
+  "schema_id": "cwsr.character",
+  "schema_version": "1.2.0",
+  "record_id": "cwsr.character.5730.zh-Hans.standard",
+  "identity": {
+    "glyph": "地",
+    "unicode_codepoints": [
+      "5730"
+    ],
+    "unicode_normalization": "not_applied",
+    "language_tags": [
+      "zh-Hans"
+    ],
+    "identity_kind": "encoded_character",
+    "notes": "Identity is keyed by the exact source glyph; script/form scope is carried by the glyph form."
+  },
+  "script_profiles": [
+    "kaishu"
+  ],
+  "epistemic_status": "candidate",
+  "source_refs": [
+    {
+      "schema_id": "cwsr.source_reference",
+      "schema_version": "1.0.0",
+      "source_ref_id": "source-ref-cjk-decomp-c29b391fd626",
+      "source_id": "cjk-decomp-c29b391fd626",
+      "external_record_id": "cjk-decomp.txt",
+      "role": "other",
+      "source_url": "https://github.com/amake/cjk-decomp",
+      "content_sha256": "033bae00db490df65db72fd4d13d7ad2f3ca950119e00570efa27d6acc048d1e",
+      "notes": "Original compiler: Gavin Grover. Source revision: c29b391fd6267e7a3541387e03a3dd60b1cd34d1. License selected for this snapshot: MIT (selected from the six alternative licenses offered by the source repository). Source policy: Pictorial decomposition, not semantic decomposition; Mainland Chinese contribution used where typeface variants exist; one configuration selected where alternatives exist."
+    }
+  ],
+  "notes": "Structure-only candidate imported from the MIT-selected CJK Decomposition Data snapshot. No stroke sequence, calligraphic exemplar, RHYTHM or PERFORMANCE data is asserted.",
+  "forms": [
+    {
+      "form_id": "form-5730-zh-hans-standard",
+      "glyph": "地",
+      "script_profile": "kaishu",
+      "form_kind": "standard_form",
+      "status": "candidate",
+      "source_refs": [
+        {
+          "schema_id": "cwsr.source_reference",
+          "schema_version": "1.0.0",
+          "source_ref_id": "source-ref-cjk-decomp-c29b391fd626",
+          "source_id": "cjk-decomp-c29b391fd626",
+          "external_record_id": "cjk-decomp.txt",
+          "role": "other",
+          "source_url": "https://github.com/amake/cjk-decomp",
+          "content_sha256": "033bae00db490df65db72fd4d13d7ad2f3ca950119e00570efa27d6acc048d1e",
+          "notes": "Original compiler: Gavin Grover. Source revision: c29b391fd6267e7a3541387e03a3dd60b1cd34d1. License selected for this snapshot: MIT (selected from the six alternative licenses offered by the source repository). Source policy: Pictorial decomposition, not semantic decomposition; Mainland Chinese contribution used where typeface variants exist; one configuration selected where alternatives exist."
+        }
+      ],
+      "decompositions": [
+        {
+          "decomposition_id": "decomp-cjk-c29b391fd626-5730",
+          "analysis_model": "model_specific",
+          "method": "CJK Decomposition Data source expression; source operator preserved verbatim and not mapped to an IDS operator",
+          "raw_expression": "地:a(土,也)",
+          "parser": {
+            "name": "cwsr-character-instance-importer",
+            "version": "0.1.0",
+            "grammar": "source-native CJK decomposition record; no operator normalization"
+          },
+          "tree": {
+            "node_id": "source-expression-0008",
+            "sequence": 1,
+            "node_type": "unknown",
+            "raw_token": "地:a(土,也)",
+            "metadata": {
+              "source_operator": "a",
+              "source_components": [
+                {
+                  "glyph": "土"
+                },
+                {
+                  "glyph": "也"
+                }
+              ],
+              "source_record_status": "SOURCED_CANDIDATE",
+              "review_required": true,
+              "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1"
+            }
+          },
+          "status": "candidate",
+          "source_refs": [
+            {
+              "schema_id": "cwsr.source_reference",
+              "schema_version": "1.0.0",
+              "source_ref_id": "source-ref-cjk-decomp-c29b391fd626",
+              "source_id": "cjk-decomp-c29b391fd626",
+              "external_record_id": "cjk-decomp.txt",
+              "role": "other",
+              "source_url": "https://github.com/amake/cjk-decomp",
+              "content_sha256": "033bae00db490df65db72fd4d13d7ad2f3ca950119e00570efa27d6acc048d1e",
+              "notes": "Original compiler: Gavin Grover. Source revision: c29b391fd6267e7a3541387e03a3dd60b1cd34d1. License selected for this snapshot: MIT (selected from the six alternative licenses offered by the source repository). Source policy: Pictorial decomposition, not semantic decomposition; Mainland Chinese contribution used where typeface variants exist; one configuration selected where alternatives exist."
+            }
+          ],
+          "limitations": [
+            "This is structural decomposition data, not a calligraphic exemplar.",
+            "A source decomposition is not automatically a verified brush component segmentation.",
+            "Do not infer stroke order, compound stroke names, pressure, speed or brush trajectories from IDS/decomposition structure.",
+            "Intermediate non-Unicode component tokens have been expanded only where their source records are available.",
+            "Upstream README notes that the dataset needs further quality checking and correction. Treat as a sourced decomposition candidate pending exact-glyph review.",
+            "The source operator has not been mapped to a standard IDS operator.",
+            "This decomposition does not establish calligraphic component boundaries or stroke order."
+          ],
+          "notes": "Imported without semantic reinterpretation. Review the exact glyph form and source decomposition before promotion."
+        }
+      ]
+    }
+  ]
+}

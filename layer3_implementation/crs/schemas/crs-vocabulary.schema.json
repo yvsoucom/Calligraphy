@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/crs/schemas/crs-vocabulary.schema.json",
+  "title": "Character Realization System Controlled Vocabulary",
+  "description": "Human-readable meanings for Layer-3 realization-plan statuses, coordinate-frame kinds, geometric relation kinds, operand kinds and coordinate conventions. These are implementation vocabulary terms, not new CWSR semantic domains.",
+  "$defs": {
+    "planStatus": {
+      "oneOf": [
+        {
+          "const": "READY",
+          "title": "Ready",
+          "description": "All required realization constraints are resolved sufficiently for the declared implementation profile."
+        },
+        {
+          "const": "PARTIALLY_RESOLVED",
+          "title": "Partially resolved",
+          "description": "Some constraints are resolved, while others remain explicitly unresolved or require profile-specific handling."
+        },
+        {
+          "const": "UNRESOLVED",
+          "title": "Unresolved",
+          "description": "The plan cannot yet determine a supported realization for one or more required constraints."
+        },
+        {
+          "const": "UNSUPPORTED",
+          "title": "Unsupported",
+          "description": "The requested realization is outside the declared implementation capability or profile."
+        }
+      ]
+    },
+    "frameKind": {
+      "oneOf": [
+        {
+          "const": "PAGE",
+          "title": "Page frame",
+          "description": "Coordinate frame for a page or equivalent writing surface."
+        },
+        {
+          "const": "LAYOUT",
+          "title": "Layout frame",
+          "description": "Coordinate frame for an overall layout region that may contain multiple structural scopes."
+        },
+        {
+          "const": "LINE",
+          "title": "Line frame",
+          "description": "Coordinate frame for a line-level writing region."
+        },
+        {
+          "const": "CHARACTER",
+          "title": "Character frame",
+          "description": "Coordinate frame for an individual character glyph form."
+        },
+        {
+          "const": "COMPONENT",
+          "title": "Component frame",
+          "description": "Coordinate frame for a component region within a character form."
+        },
+        {
+          "const": "STROKE",
+          "title": "Stroke frame",
+          "description": "Coordinate frame for a stroke or explicitly segmented stroke unit."
+        },
+        {
+          "const": "GRID",
+          "title": "Grid frame",
+          "description": "Coordinate frame for a declared guide grid or construction grid."
+        }
+      ]
+    },
+    "relationKind": {
+      "oneOf": [
+        {
+          "const": "inside",
+          "title": "Inside",
+          "description": "The subject region is contained within the reference region."
+        },
+        {
+          "const": "contains",
+          "title": "Contains",
+          "description": "The subject region contains the reference region."
+        },
+        {
+          "const": "overlaps",
+          "title": "Overlaps",
+          "description": "The subject and reference regions share a non-empty spatial area."
+        },
+        {
+          "const": "near",
+          "title": "Near",
+          "description": "The subject is within a declared proximity tolerance of the reference; adjacency is not implied."
+        },
+        {
+          "const": "adjacent",
+          "title": "Adjacent",
+          "description": "The subject and reference are neighboring under the declared topology or layout rule."
+        },
+        {
+          "const": "touches",
+          "title": "Touches",
+          "description": "The boundaries or paths of the subject and reference make contact under the declared geometric model."
+        },
+        {
+          "const": "crosses",
+          "title": "Crosses",
+          "description": "The subject path or boundary intersects the reference path or boundary."
+        },
+        {
+          "const": "crosses_over",
+          "title": "Crosses over",
+          "description": "The subject crosses the reference with an explicitly declared over/under ordering."
+        },
+        {
+          "const": "crosses_under",
+          "title": "Crosses under",
+          "description": "The subject crosses the reference and is explicitly ordered beneath it."
+        },
+        {
+          "const": "spacing",
+          "title": "Spacing",
+          "description": "A measured or constrained spatial separation between declared operands."
+        },
+        {
+          "const": "proportion",
+          "title": "Proportion",
+          "description": "A ratio or comparative size relationship between declared operands."
+        },
+        {
+          "const": "negative_space",
+          "title": "Negative space",
+          "description": "A spatial region defined by the absence or enclosure between declared visible elements."
+        }
+      ]
+    },
+    "operandKind": {
+      "oneOf": [
+        {
+          "const": "FRAME",
+          "title": "Frame operand",
+          "description": "A reference to a coordinate frame."
+        },
+        {
+          "const": "REGION",
+          "title": "Region operand",
+          "description": "A bounded spatial region in a declared coordinate frame."
+        },
+        {
+          "const": "POINT",
+          "title": "Point operand",
+          "description": "A point location in a declared coordinate frame."
+        },
+        {
+          "const": "DISTANCE",
+          "title": "Distance operand",
+          "description": "A scalar spatial separation with an explicitly declared unit."
+        },
+        {
+          "const": "RATIO",
+          "title": "Ratio operand",
+          "description": "A dimensionless or unit-declared ratio between quantities."
+        },
+        {
+          "const": "AREA",
+          "title": "Area operand",
+          "description": "A two-dimensional spatial measure in a declared coordinate frame and unit."
+        },
+        {
+          "const": "PATH",
+          "title": "Path operand",
+          "description": "An ordered geometric path or trajectory representation."
+        },
+        {
+          "const": "INTERVAL",
+          "title": "Interval operand",
+          "description": "A bounded numeric interval with declared endpoint inclusivity."
+        }
+      ]
+    },
+    "frameOrigin": {
+      "oneOf": [
+        {
+          "const": "upper_left",
+          "title": "Upper-left origin",
+          "description": "The coordinate origin is at the upper-left reference point of the declared frame."
+        },
+        {
+          "const": "lower_left",
+          "title": "Lower-left origin",
+          "description": "The coordinate origin is at the lower-left reference point of the declared frame."
+        },
+        {
+          "const": "center",
+          "title": "Center origin",
+          "description": "The coordinate origin is at the center of the declared frame."
+        },
+        {
+          "const": "declared",
+          "title": "Declared origin",
+          "description": "The coordinate origin is defined by an explicit profile or frame declaration."
+        }
+      ]
+    },
+    "xAxisDirection": {
+      "oneOf": [
+        {
+          "const": "right",
+          "title": "Rightward x-axis",
+          "description": "Positive x increases to the right."
+        },
+        {
+          "const": "left",
+          "title": "Leftward x-axis",
+          "description": "Positive x increases to the left."
+        },
+        {
+          "const": "declared",
+          "title": "Declared x-axis",
+          "description": "The x-axis direction is specified by the frame profile."
+        }
+      ]
+    },
+    "yAxisDirection": {
+      "oneOf": [
+        {
+          "const": "down",
+          "title": "Downward y-axis",
+          "description": "Positive y increases downward."
+        },
+        {
+          "const": "up",
+          "title": "Upward y-axis",
+          "description": "Positive y increases upward."
+        },
+        {
+          "const": "declared",
+          "title": "Declared y-axis",
+          "description": "The y-axis direction is specified by the frame profile."
+        }
+      ]
+    },
+    "epistemicStatus": {
+      "oneOf": [
+        {
+          "const": "AUTHORED",
+          "title": "Authored",
+          "description": "The constraint or assertion was directly authored for this realization plan."
+        },
+        {
+          "const": "REVIEWED",
+          "title": "Reviewed",
+          "description": "The assertion has been reviewed under the project's declared review process."
+        },
+        {
+          "const": "SOURCED",
+          "title": "Sourced",
+          "description": "The assertion is supported by a cited source or evidence record."
+        },
+        {
+          "const": "PROFILE_CONFIGURED",
+          "title": "Profile configured",
+          "description": "The value is supplied by a declared implementation profile."
+        },
+        {
+          "const": "ALGORITHM_INFERRED",
+          "title": "Algorithm inferred",
+          "description": "The value was inferred by an algorithm and must retain its method and provenance."
+        },
+        {
+          "const": "UNRESOLVED",
+          "title": "Unresolved",
+          "description": "The assertion cannot currently be determined from available evidence or constraints."
+        },
+        {
+          "const": "UNSUPPORTED",
+          "title": "Unsupported",
+          "description": "The assertion is not supported by the declared implementation capability."
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

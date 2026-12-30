@@ -1,7 +1,7 @@
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
-"""Compile CWSR v1.2.1 into the CRS v0.4.0 Character Realization Plan contract.
+"""Compile CWSR v1.2.1/v1.2.2 into the CRS v0.4.0 Character Realization Plan contract.
 
 This first implementation preserves source identity and semantic traceability. It
 intentionally does not infer stroke paths, brush trajectories, or executable
@@ -13,8 +13,8 @@ import json
 from typing import Any
 from .knowledge_adapter import load_repository_knowledge
 
-COMPILER_NAME = "cwsr-v1.2.1-to-crs-crp"
-COMPILER_VERSION = "0.4.1"
+COMPILER_NAME = "cwsr-v1.2.x-to-crs-crp"
+COMPILER_VERSION = "0.4.2"
 
 def canonical_json(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
@@ -32,8 +32,8 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
     knowledge = knowledge_bundle if knowledge_bundle is not None else load_repository_knowledge()
     if not isinstance(score, dict) or score.get("schema_id") != "cwsr.calligraphy_score":
         raise ValueError("expected a CWSR calligraphy score object")
-    if score.get("schema_version") != "1.2.1":
-        raise ValueError("only CWSR schema version 1.2.1 is supported")
+    if score.get("schema_version") not in {"1.2.1", "1.2.2"}:
+        raise ValueError("only CWSR schema versions 1.2.1 and 1.2.2 are supported")
     score_id = _id(score.get("score_id"), "score_id")
     score_hash = sha256_json(score)
     work = score.get("work")
@@ -109,11 +109,11 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                         classification = {k:v for k,v in classification.items() if v is not None}
                         compound_strokes += 1
                         stroke_status = "PARTIALLY_RESOLVED"
-                    elif primary_name:
-                        classification = {"level": "PRIMARY_FEATURE", "status": "SOURCED",
+                    elif primary_name and attributes.get("source_id"):
+                        classification = {"level": "PRIMARY_FEATURE", "status": attributes.get("evidence_status", "SOURCED"),
                             "name_zh": primary_name, "concept_id": stroke.get("stroke_type_concept_id"),
-                            "source_id": "moe-gf0023-2020", "source_locator": attributes.get("source_locator"),
-                            "confidence": attributes.get("confidence", "high_for_primary_feature_sequence")}
+                            "source_id": attributes.get("source_id"), "source_locator": attributes.get("source_locator"),
+                            "confidence": attributes.get("confidence")}
                         classification = {k:v for k,v in classification.items() if v is not None}
                         primary_feature_strokes += 1
                         stroke_status = "PARTIALLY_RESOLVED"

@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-domain-taxonomy.schema.json",
+  "title": "CWSR Domain Taxonomy",
+  "type": "object",
+  "required": [
+    "taxonomy_system",
+    "taxonomy_version",
+    "status",
+    "domain",
+    "domain_definition",
+    "scope_axis",
+    "concepts",
+    "governance"
+  ],
+  "properties": {
+    "taxonomy_system": {
+      "const": "CWSR"
+    },
+    "taxonomy_version": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "PROVISIONAL",
+        "ACTIVE"
+      ]
+    },
+    "notation_version": {
+      "type": "string"
+    },
+    "domain": {
+      "enum": [
+        "WORK",
+        "RHYTHM",
+        "PERFORMANCE"
+      ]
+    },
+    "domain_definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope_axis": {
+      "type": "array",
+      "items": {
+        "$ref": "cwsr-semantic-core.schema.json#/$defs/structuralScope"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "description": "Shared CWSR structural scopes, defined once and reused across all three semantic domains."
+    },
+    "script_profiles": {
+      "type": "object"
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/taxonomy/shared/cwsr-taxonomy-concept.schema.json"
+      },
+      "uniqueItems": true
+    },
+    "governance": {
+      "type": "object",
+      "required": [
+        "concept_owns_optional_symbol",
+        "standalone_symbol_registry",
+        "legacy_aliases",
+        "runtime_legacy_id_resolution",
+        "migration_policy",
+        "evidence_policy"
+      ],
+      "properties": {
+        "concept_owns_optional_symbol": {
+          "const": true
+        },
+        "standalone_symbol_registry": {
+          "const": false
+        },
+        "legacy_aliases": {
+          "const": false
+        },
+        "runtime_legacy_id_resolution": {
+          "const": false
+        },
+        "migration_policy": {
+          "type": "string"
+        },
+        "evidence_policy": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "semantic_contract_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "stroke_types": {
+      "type": "object",
+      "description": "Optional WORK-domain registry metadata for script-specific stroke-type concept partitions.",
+      "properties": {
+        "directory": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "catalogue_files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "WORK"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "concepts": {
+            "items": {
+              "properties": {
+                "domain": {
+                  "const": "WORK"
+                },
+                "id": {
+                  "pattern": "^cwsr\\.work\\."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "RHYTHM"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "concepts": {
+            "items": {
+              "properties": {
+                "domain": {
+                  "const": "RHYTHM"
+                },
+                "id": {
+                  "pattern": "^cwsr\\.rhythm\\."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "PERFORMANCE"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "concepts": {
+            "items": {
+              "properties": {
+                "domain": {
+                  "const": "PERFORMANCE"
+                },
+                "id": {
+                  "pattern": "^cwsr\\.performance\\."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "Domain-level CWSR taxonomy document contract. Concept records use the shared portable concept contract; level/domain modules provide narrower scope-specific validation views."
+}

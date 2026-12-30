@@ -2,7 +2,7 @@
   "taxonomy_system": "CWSR",
   "taxonomy_manifest_version": "1.0.0-draft",
   "status": "PROPOSED",
-  "description": "One canonical CWSR taxonomy composed of three domain manifests and shared resources. The WORK domain includes optional typed layout and character-scale/component concepts; Composer defaults remain provenance-labelled.",
+  "description": "One canonical CWSR taxonomy composed of three domain manifests and shared resources. Canonical concepts are partitioned by structural level and semantic domain; multi-level concepts are stored once under shared/{domain}/.",
   "domains": {
     "WORK": "work/manifest.json",
     "RHYTHM": "rhythm/manifest.json",
@@ -11,6 +11,6 @@
   "shared_resources": {
     "scope_axis": "shared/scopes.json"
   },
-  "schema": "../schemas/cwsr-domain-taxonomy.schema.json",
-  "loading_rule": "A domain is complete only after every concept file listed by its manifest has been loaded and validated."
+  "schema": "../schemas/taxonomy/shared/cwsr-domain-taxonomy.schema.json",
+  "loading_rule": "Each domain manifest lists taxonomy-root-relative concept files. Load every listed partition exactly once; single-scope concepts belong under their matching level/domain directory and multi-scope concepts belong under shared/{domain}/. The loader validates path containment, domain ownership, scope-to-path placement, unique IDs and declared counts."
 }

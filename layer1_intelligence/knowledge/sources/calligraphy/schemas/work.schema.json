@@ -2,34 +2,125 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Calligraphy work/source-witness record",
   "type": "object",
-  "required": ["id", "title_zh", "calligrapher_id"],
+  "required": [
+    "id",
+    "title_zh",
+    "calligrapher_id",
+    "title_representations",
+    "creator_entity_ref",
+    "entity_semantics"
+  ],
   "properties": {
-    "id": {"type":"string","pattern":"^[a-z0-9_]+$"},
-    "title_zh": {"type":"string","minLength":1},
-    "title_en": {"type":"string"},
-    "calligrapher_id": {"type":"string"},
-    "script": {"type":"string"},
-    "date": {"type":"string"},
-    "inscription_date": {"type":"string"},
-    "source_witness_date": {"type":"string"},
-    "source_object_type": {"type":"string"},
-    "object_type": {"type":"string"},
-    "institution": {"type":"string"},
-    "accession": {"type":"string"},
-    "object_number": {"type":"string"},
-    "source_page": {"type":"string","format":"uri"},
-    "download_url": {"type":"string","format":"uri"},
-    "api_url": {"type":"string","format":"uri"},
-    "license": {"type":"string"},
-    "license_status": {"type":"string"},
-    "download_allowed": {"type":"boolean"},
-    "attribution": {"type":"string"},
-    "historical_authenticity_status": {"type":"string"},
-    "permitted_claim_scope": {"type":"string"},
-    "asset_status": {"type":"string"},
-    "existing_asset": {"type":"string"},
-    "rights_note": {"type":"string"},
-    "limitations": {"type":"string"}
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "title_zh": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Deprecated legacy title string. title_representations is authoritative."
+    },
+    "title_en": {
+      "type": "string",
+      "description": "Deprecated legacy title string. title_representations is authoritative."
+    },
+    "calligrapher_id": {
+      "type": "string"
+    },
+    "script": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "inscription_date": {
+      "type": "string"
+    },
+    "source_witness_date": {
+      "type": "string"
+    },
+    "source_object_type": {
+      "type": "string"
+    },
+    "object_type": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "accession": {
+      "type": "string"
+    },
+    "object_number": {
+      "type": "string"
+    },
+    "source_page": {
+      "type": "string",
+      "format": "uri"
+    },
+    "download_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "api_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "license": {
+      "type": "string"
+    },
+    "license_status": {
+      "type": "string"
+    },
+    "download_allowed": {
+      "type": "boolean"
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "historical_authenticity_status": {
+      "type": "string"
+    },
+    "permitted_claim_scope": {
+      "type": "string"
+    },
+    "asset_status": {
+      "type": "string"
+    },
+    "existing_asset": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Optional existing local asset path; null means no local asset is currently available."
+    },
+    "rights_note": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string"
+    },
+    "entity_semantics": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityIdentity"
+    },
+    "title_representations": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+      },
+      "minItems": 1
+    },
+    "creator_entity_ref": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
+      "description": "Typed reference to the calligrapher entity; legacy calligrapher_id remains during migration."
+    },
+    "script_concept_ref": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference"
+    }
   },
   "additionalProperties": true
 }

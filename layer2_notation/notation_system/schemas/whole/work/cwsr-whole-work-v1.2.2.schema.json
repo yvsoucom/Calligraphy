@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/whole/work/cwsr-whole-work-v1.2.2.schema.json",
+  "title": "CWSR Whole-Work WORK Schema v1.2.2",
+  "description": "WORK semantics attached to the whole work structural occurrence. This module validates only the WORK-owned fields at this level; shared identity, containment and the other two domains are composed separately.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "work_concept_annotations": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+      }
+    },
+    "layout": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/layout"
+    }
+  },
+  "$comment": "Level=whole; domain=WORK. WORK concepts are referenced as reusable semantic concepts, while this schema owns only this level's WORK annotations and relations."
+}

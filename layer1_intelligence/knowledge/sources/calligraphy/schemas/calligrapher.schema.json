@@ -2,19 +2,73 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Calligrapher record",
   "type": "object",
-  "required": ["id", "name_zh", "name_latin", "identity_status", "works"],
+  "required": [
+    "id",
+    "name_zh",
+    "name_latin",
+    "identity_status",
+    "works",
+    "name_representations",
+    "entity_semantics"
+  ],
   "properties": {
-    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-    "name_zh": {"type": "string", "minLength": 1},
-    "name_latin": {"type": "string", "minLength": 1},
-    "dates": {"type": "string"},
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name_zh": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Deprecated legacy Chinese name string. name_representations is authoritative."
+    },
+    "name_latin": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Deprecated legacy Latin name string. name_representations is authoritative."
+    },
+    "dates": {
+      "type": "string"
+    },
     "identity_status": {
       "type": "string",
-      "enum": ["historical_calligrapher", "contemporary_calligrapher", "attributed_or_uncertain", "collective_or_workshop", "unknown"]
+      "enum": [
+        "historical_calligrapher",
+        "contemporary_calligrapher",
+        "attributed_or_uncertain",
+        "collective_or_workshop",
+        "unknown"
+      ]
     },
-    "works": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
-    "corpus_manifest": {"type": "string"},
-    "$schema": {"type": "string"}
+    "works": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "corpus_manifest": {
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "entity_semantics": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityIdentity"
+    },
+    "name_representations": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+      },
+      "minItems": 1
+    },
+    "work_entity_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference"
+      },
+      "description": "Typed references to canonical work/source-witness entities; legacy works string IDs remain during migration."
+    }
   },
   "additionalProperties": false
 }

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json",
+  "title": "CWSR Source Reference",
+  "description": "A portable pointer from a Layer-2 notation record to Layer-1 source and document records. Source identity, rights assessment and full acquisition metadata remain owned by Layer 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "source_ref_id",
+    "source_id",
+    "role"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.source_reference"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source_ref_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_id": {
+      "type": "string"
+    },
+    "external_record_id": {
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "primary_witness",
+        "standard",
+        "dictionary",
+        "teaching_reference",
+        "image_source",
+        "corroboration",
+        "contradiction",
+        "context",
+        "other"
+      ]
+    },
+    "locator": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

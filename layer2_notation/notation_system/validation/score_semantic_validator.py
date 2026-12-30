@@ -1,4 +1,4 @@
-"""Semantic validation for CWSR v1.2.1 scores.
+"""Semantic validation for CWSR v1.2.1 and v1.2.2 scores.
 
 The manifest-loaded modular taxonomy is authoritative. This module does not
 create aliases, repair IDs, or infer missing concepts.
@@ -13,9 +13,9 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from .taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest, TAXONOMY_ROOT
+    from .taxonomy_loader import build_portable_concept_reference, load_all_domain_taxonomies, load_taxonomy_manifest, TAXONOMY_ROOT
 except ImportError:  # direct script execution from this directory
-    from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest, TAXONOMY_ROOT
+    from taxonomy_loader import build_portable_concept_reference, load_all_domain_taxonomies, load_taxonomy_manifest, TAXONOMY_ROOT
 
 
 APPROVED_STATUSES = {"SOURCE_SUPPORTED", "EXPERT_REVIEWED", "VALIDATED"}
@@ -55,10 +55,15 @@ def validate_score(
     errors: list[str] = []
     if score.get("schema_id") != "cwsr.calligraphy_score":
         errors.append("$.schema_id: must be cwsr.calligraphy_score")
-    if score.get("schema_version") != "1.2.1":
-        errors.append("$.schema_version: must be 1.2.1")
+    if score.get("schema_version") not in {"1.2.1", "1.2.2"}:
+        errors.append("$.schema_version: must be a supported version (1.2.1 or 1.2.2)")
     taxonomy = taxonomy if taxonomy is not None else load_all_domain_taxonomies()
     manifest = manifest if manifest is not None else load_taxonomy_manifest()
+    scope_definitions = {
+        item.get("id"): item
+        for item in taxonomy.get("WORK", {}).get("scope_axis", [])
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
 
     pins = score.get("taxonomy_versions")
     if not isinstance(pins, dict):
@@ -119,12 +124,15 @@ def validate_score(
     pending_provenance: list[tuple[Any, str]] = []
     adjacent_structural_pairs: dict[str, set[tuple[str, str]]] = {"page": set(), "line": set(), "character": set()}
     concept_uses: list[tuple[Any, str, str, str]] = []
+    concept_ref_uses: list[tuple[Any, Any, str, str]] = []
 
     def add_annotation(annotation: dict[str, Any], domain: str, scope: str, path: str, id_key: str | None) -> None:
         if id_key and id_key in annotation:
             register(annotation[id_key], f"{path}.{id_key}")
         cid = annotation.get("concept_id")
         concept_uses.append((cid, scope, f"{path}.concept_id", domain))
+        if "concept_ref" in annotation:
+            concept_ref_uses.append((annotation.get("concept_ref"), cid, f"{path}.concept_ref", domain))
         check_provenance_refs(annotation, path)
 
     def add_rhythm(container: Any, scope: str, path: str) -> None:
@@ -141,6 +149,8 @@ def validate_score(
             if isinstance(event, dict):
                 register(event.get("event_id"), f"{path}.events[{i}].event_id")
                 concept_uses.append((event.get("concept_id"), scope, f"{path}.events[{i}].concept_id", "PERFORMANCE"))
+                if "concept_ref" in event:
+                    concept_ref_uses.append((event.get("concept_ref"), event.get("concept_id"), f"{path}.events[{i}].concept_ref", "PERFORMANCE"))
                 check_provenance_refs(event, f"{path}.events[{i}]")
                 # Target resolution is deferred until all structural IDs are known.
                 for target in event.get("target_ids", []):
@@ -228,6 +238,16 @@ def validate_score(
 
     def process_scope(node: dict[str, Any], kind: str, path: str) -> None:
         scope = SCOPE_BY_NODE[kind]
+        declared_scope = node.get("scope_id")
+        if declared_scope is not None and declared_scope != scope:
+            errors.append(f"{path}.scope_id: expected canonical scope {scope!r}, got {declared_scope!r}")
+        scope_ref = node.get("scope_class_ref")
+        if scope_ref is not None:
+            canonical_scope = scope_definitions.get(scope)
+            if not isinstance(scope_ref, dict):
+                errors.append(f"{path}.scope_class_ref: must be an object")
+            elif canonical_scope is None or scope_ref != canonical_scope:
+                errors.append(f"{path}.scope_class_ref: does not match the canonical shared scope definition for {scope!r}")
         id_key = {"work": "work_id", "page": "page_id", "line": "line_id",
                   "character": "character_id", "stroke": "stroke_id"}[kind]
         register(node.get(id_key), f"{path}.{id_key}", structural=True)
@@ -369,6 +389,8 @@ def validate_score(
                     stroke_type = stroke.get("stroke_type_concept_id")
                     if stroke_type:
                         concept_uses.append((stroke_type, "stroke", f"{path}.stroke_plan.strokes[{i}].stroke_type_concept_id", "WORK"))
+                        if "stroke_type_concept_ref" in stroke:
+                            concept_ref_uses.append((stroke.get("stroke_type_concept_ref"), stroke_type, f"{path}.stroke_plan.strokes[{i}].stroke_type_concept_ref", "WORK"))
 
     register(score.get("score_id"), "$.score_id")
     root = score.get("work")
@@ -492,6 +514,28 @@ def validate_score(
             errors.append(f"{path}: proposed concept {cid!r} requires explicit draft mode")
         elif status not in (APPROVED_STATUSES | ({"PROPOSED"} if allow_proposed else set())):
             errors.append(f"{path}: unsupported/unapproved concept status {status!r} for {cid!r}")
+
+    for concept_ref, cid, path, expected_domain in concept_ref_uses:
+        if not isinstance(cid, str) or cid not in concepts:
+            continue
+        actual_domain, concept = concepts[cid]
+        if not isinstance(concept_ref, dict):
+            errors.append(f"{path}: must be an object when supplied")
+            continue
+        try:
+            expected_ref = build_portable_concept_reference(
+                actual_domain, concept, str(taxonomy[actual_domain]["taxonomy_version"])
+            )
+        except (KeyError, TypeError, ValueError) as exc:
+            errors.append(f"{path}: cannot build canonical portable reference: {exc}")
+            continue
+        if actual_domain != expected_domain:
+            errors.append(f"{path}.domain: expected {expected_domain}, got {actual_domain}")
+        for key, expected_value in expected_ref.items():
+            if concept_ref.get(key) != expected_value:
+                errors.append(f"{path}.{key}: does not match the loaded canonical concept record")
+        if set(concept_ref) - set(expected_ref) - {"uri"}:
+            errors.append(f"{path}: contains unsupported portable reference fields")
 
     # Typed layout and character-size values must retain their origin.
     allowed_origins = {"explicit", "composer_default", "inherited", "layer3_resolved"}

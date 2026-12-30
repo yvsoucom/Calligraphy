@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-component-entity.schema.json",
+  "title": "CWSR Component Entity",
+  "description": "Reusable Layer-2 component identity with its glyph forms embedded in the same record. Equal glyph strings do not imply equal component identity: source-specific and script-specific entities may remain distinct until reviewed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "component_entity_id",
+    "canonical_label",
+    "component_type",
+    "identity_status",
+    "entity_semantics"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.component_entity"
+    },
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "component_entity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical_label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "component_type": {
+      "enum": [
+        "component",
+        "graphic_component",
+        "radical_index",
+        "semantic_component",
+        "phonetic_component",
+        "subcomponent",
+        "unresolved_component",
+        "other"
+      ]
+    },
+    "taxonomy_concept_id": {
+      "type": "string",
+      "pattern": "^cwsr\\.work\\."
+    },
+    "identity_status": {
+      "enum": [
+        "candidate",
+        "reviewed",
+        "approved",
+        "rejected",
+        "legacy_unreviewed"
+      ]
+    },
+    "identity_scope": {
+      "type": "object",
+      "properties": {
+        "script_profile": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "source_document_ref": {
+          "type": "string"
+        },
+        "analysis_model": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+      },
+      "uniqueItems": true
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "forms": {
+      "type": "array",
+      "description": "Glyph realizations belonging to this component identity. Each form preserves its own script, witness, status and provenance.",
+      "items": {
+        "$ref": "#/$defs/componentForm"
+      }
+    },
+    "entity_semantics": {
+      "$ref": "cwsr-semantic-core.schema.json#/$defs/entityIdentity",
+      "description": "Portable component identity semantics; does not replace source-specific glyph forms or decomposition occurrences."
+    },
+    "name_representations": {
+      "type": "array",
+      "items": {
+        "$ref": "cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+      }
+    },
+    "taxonomy_concept_ref": {
+      "$ref": "cwsr-semantic-core.schema.json#/$defs/conceptReference",
+      "description": "Portable reference to a WORK concept describing the component category or role; distinct from this component entity's identity."
+    }
+  },
+  "$defs": {
+    "componentForm": {
+      "type": "object",
+      "required": [
+        "form_id",
+        "glyph",
+        "form_kind",
+        "form_status"
+      ],
+      "properties": {
+        "form_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "script_profile": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Open vocabulary for writing-system and script coverage."
+        },
+        "form_kind": {
+          "enum": [
+            "standard",
+            "positional_allograph",
+            "historical_allograph",
+            "regional_variant",
+            "source_registry_form",
+            "composite_token",
+            "unencoded_token",
+            "unknown",
+            "legacy_glyph",
+            "registry_form",
+            "source_attested_form"
+          ]
+        },
+        "form_status": {
+          "enum": [
+            "candidate",
+            "source_supported",
+            "reviewed",
+            "approved",
+            "rejected",
+            "legacy_unreviewed"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+          },
+          "uniqueItems": true
+        },
+        "witness": {
+          "type": "object",
+          "properties": {
+            "source_id": {
+              "type": "string"
+            },
+            "document_ref": {
+              "type": "string"
+            },
+            "record_locator": {
+              "type": "string"
+            },
+            "registry_version": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

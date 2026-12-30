@@ -223,6 +223,7 @@ class RecursiveGeneralComposerTests(unittest.TestCase):
             text="明",
             script_profile="kaishu",
             scenario="quiet_studio",
+            stroke_plans=synthetic_stroke_plans("明"),
         )
         score, report = compose_score(request, knowledge_root=ROOT / "layer1_intelligence" / "knowledge")
         events = report["recursive_composition"]["node_events"]

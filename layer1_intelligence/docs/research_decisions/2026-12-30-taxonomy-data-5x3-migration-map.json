@@ -1,0 +1,2832 @@
+{
+  "title": "CWSR taxonomy data five-level × three-domain migration map",
+  "branch": "research/three-layer-agi",
+  "baseline_commit": "36d2d250827538b38dfe1d51fd68ccbcdf910ab7",
+  "status": "APPROVED_IMPLEMENTATION_CI_PENDING",
+  "principle": "Each canonical concept is stored exactly once. Single-scope concepts move to the matching level/domain directory. Multi-scope concepts remain canonical once under shared/<domain>/ and retain their full scope array. No concept semantics are inferred or rewritten.",
+  "scope_mapping": {
+    "stroke": "stroke",
+    "character": "character",
+    "line": "line",
+    "page": "page",
+    "whole_work": "whole"
+  },
+  "totals": {
+    "concepts": 248,
+    "domains": {
+      "WORK": {
+        "total": 179,
+        "single_level": 155,
+        "multi_level_shared": 24
+      },
+      "RHYTHM": {
+        "total": 37,
+        "single_level": 19,
+        "multi_level_shared": 18
+      },
+      "PERFORMANCE": {
+        "total": 32,
+        "single_level": 15,
+        "multi_level_shared": 17
+      }
+    },
+    "placements": {
+      "single_level": 189,
+      "multi_level_shared": 59
+    },
+    "target_files": 26
+  },
+  "source_partitions": [
+    {
+      "source_file": "work/core_concepts.json",
+      "domain": "WORK",
+      "concept_count": 16,
+      "target_files": {
+        "shared/work/core_concepts.json": 13,
+        "character/work/core_concepts.json": 3
+      }
+    },
+    {
+      "source_file": "work/stroke_forms.json",
+      "domain": "WORK",
+      "concept_count": 27,
+      "target_files": {
+        "shared/work/stroke_forms.json": 8,
+        "stroke/work/stroke_forms.json": 19
+      }
+    },
+    {
+      "source_file": "work/components.json",
+      "domain": "WORK",
+      "concept_count": 12,
+      "target_files": {
+        "character/work/components.json": 12
+      }
+    },
+    {
+      "source_file": "work/character_structure.json",
+      "domain": "WORK",
+      "concept_count": 31,
+      "target_files": {
+        "character/work/character_structure.json": 31
+      }
+    },
+    {
+      "source_file": "work/line_composition.json",
+      "domain": "WORK",
+      "concept_count": 18,
+      "target_files": {
+        "line/work/line_composition.json": 18
+      }
+    },
+    {
+      "source_file": "work/page_composition.json",
+      "domain": "WORK",
+      "concept_count": 20,
+      "target_files": {
+        "page/work/page_composition.json": 20
+      }
+    },
+    {
+      "source_file": "work/whole_work.json",
+      "domain": "WORK",
+      "concept_count": 6,
+      "target_files": {
+        "whole/work/whole_work.json": 6
+      }
+    },
+    {
+      "source_file": "work/stroke_types/kaishu.json",
+      "domain": "WORK",
+      "concept_count": 32,
+      "target_files": {
+        "stroke/work/stroke_types/kaishu.json": 32
+      }
+    },
+    {
+      "source_file": "work/spatial_geometry.json",
+      "domain": "WORK",
+      "concept_count": 11,
+      "target_files": {
+        "character/work/spatial_geometry.json": 7,
+        "shared/work/spatial_geometry.json": 3,
+        "stroke/work/spatial_geometry.json": 1
+      }
+    },
+    {
+      "source_file": "work/character_analysis_models.json",
+      "domain": "WORK",
+      "concept_count": 6,
+      "target_files": {
+        "character/work/character_analysis_models.json": 6
+      }
+    },
+    {
+      "source_file": "rhythm/concepts.json",
+      "domain": "RHYTHM",
+      "concept_count": 37,
+      "target_files": {
+        "shared/rhythm/concepts.json": 18,
+        "character/rhythm/concepts.json": 4,
+        "line/rhythm/concepts.json": 5,
+        "page/rhythm/concepts.json": 5,
+        "whole/rhythm/concepts.json": 3,
+        "stroke/rhythm/concepts.json": 2
+      }
+    },
+    {
+      "source_file": "performance/concepts.json",
+      "domain": "PERFORMANCE",
+      "concept_count": 32,
+      "target_files": {
+        "shared/performance/concepts.json": 17,
+        "character/performance/concepts.json": 3,
+        "line/performance/concepts.json": 4,
+        "page/performance/concepts.json": 3,
+        "whole/performance/concepts.json": 3,
+        "stroke/performance/concepts.json": 2
+      }
+    }
+  ],
+  "target_directory_counts": {
+    "shared/work/core_concepts.json": 13,
+    "character/work/core_concepts.json": 3,
+    "shared/work/stroke_forms.json": 8,
+    "stroke/work/stroke_forms.json": 19,
+    "character/work/components.json": 12,
+    "character/work/character_structure.json": 31,
+    "line/work/line_composition.json": 18,
+    "page/work/page_composition.json": 20,
+    "whole/work/whole_work.json": 6,
+    "stroke/work/stroke_types/kaishu.json": 32,
+    "character/work/spatial_geometry.json": 7,
+    "shared/work/spatial_geometry.json": 3,
+    "stroke/work/spatial_geometry.json": 1,
+    "character/work/character_analysis_models.json": 6,
+    "shared/rhythm/concepts.json": 18,
+    "character/rhythm/concepts.json": 4,
+    "line/rhythm/concepts.json": 5,
+    "page/rhythm/concepts.json": 5,
+    "whole/rhythm/concepts.json": 3,
+    "stroke/rhythm/concepts.json": 2,
+    "shared/performance/concepts.json": 17,
+    "character/performance/concepts.json": 3,
+    "line/performance/concepts.json": 4,
+    "page/performance/concepts.json": 3,
+    "whole/performance/concepts.json": 3,
+    "stroke/performance/concepts.json": 2
+  },
+  "concept_migrations": [
+    {
+      "id": "cwsr.work.alignment",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.balance",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.center_axis",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.cluster",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.compress",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.contrast",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.density",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.line_boundary",
+      "domain": "WORK",
+      "scope": [
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.proportion",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.section_boundary",
+      "domain": "WORK",
+      "scope": [
+        "page",
+        "whole_work"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.spread",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.visual_flow",
+      "domain": "WORK",
+      "scope": [
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.white_space",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "shared/work/core_concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.character.form.script_allograph",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "character/work/core_concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.form.historical_variant",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "character/work/core_concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.form.model_variant",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/core_concepts.json",
+      "target_file": "character/work/core_concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.ink_appearance.dry",
+      "domain": "WORK",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "shared/work/stroke_forms.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.ink_appearance.flying_white",
+      "domain": "WORK",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "shared/work/stroke_forms.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.ink_appearance.wet",
+      "domain": "WORK",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "shared/work/stroke_forms.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.stroke.axis_trace",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.contour_profile",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.start_appearance",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.terminal_appearance",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.turning_geometry",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.width_profile",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.path_geometry",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.edge_character",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.family.dot",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.family.horizontal",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.family.vertical",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.family.left_falling",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.family.right_falling",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.family.rising",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.family.turning",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.family.hook",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.family.compound",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.segment_sequence",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.connection.inked",
+      "domain": "WORK",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "shared/work/stroke_forms.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.stroke.connection.implied",
+      "domain": "WORK",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "shared/work/stroke_forms.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.stroke.connection.separated",
+      "domain": "WORK",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "shared/work/stroke_forms.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.stroke.abbreviation",
+      "domain": "WORK",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "shared/work/stroke_forms.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.stroke.merged_unit",
+      "domain": "WORK",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "shared/work/stroke_forms.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.stroke.script_variant",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_forms.json",
+      "target_file": "stroke/work/stroke_forms.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.unit",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.subcomponent",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.positional_allograph",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.historical_allograph",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.semantic_function",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.phonetic_function",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.radical_indexing_role",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.position",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.order",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.reduction",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.evidence_status",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component.decomposition_tree",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/components.json",
+      "target_file": "character/work/components.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.components",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.feature.center_axis",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.feature.component_interpenetration",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.feature.component_proportion",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.feature.cross_component_echo",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.feature.gravity_balance",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.feature.opening_closure",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.feature.stroke_density",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.feature.white_space",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.relation.interlocking_or_overlapping",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.relation.left_middle_right",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.relation.left_right",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.relation.semi_surrounding",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.relation.single_component",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.relation.surrounding",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.relation.top_bottom",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.relation.top_middle_bottom",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.left_right",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.semi_surrounding",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.single_component",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.top_bottom",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.nested_composition",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.repeated_component",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.multi_component_layout",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.directional_enclosure",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.component_spacing",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.size_mode",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.component_position",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.ids_topological_operator",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.operand_order",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.structure.compound_character",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_structure.json",
+      "target_file": "character/work/character_structure.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.feature.character_orientation",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.feature.character_scale_sequence",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.feature.character_sequence",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.feature.inter_character_spacing",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.feature.line_axis",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.feature.line_start_end",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.feature.linkage_pattern",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.relation.alignment",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.relation.character_clustering",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.relation.contrast",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.relation.discontinuity",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.relation.lean_and_counterlean",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.relation.line_axis_shift",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.relation.line_ending",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.relation.orientation_variation",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.relation.size_variation",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.relation.spacing",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.line.feature.line_spacing",
+      "domain": "WORK",
+      "scope": [
+        "line"
+      ],
+      "source_file": "work/line_composition.json",
+      "target_file": "line/work/line_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.feature.column_order",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.feature.column_shape",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.feature.density_map",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.feature.margin_frame",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.feature.overall_balance",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.feature.seal_inscription_placement",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.feature.visual_center",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.feature.white_space_network",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.relation.blank_space",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.relation.column_alignment",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.relation.column_length_variation",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.relation.column_spacing",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.relation.density",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.relation.directional_flow",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.relation.margin",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.relation.open_area",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.relation.visual_anchor",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.relation.visual_balance",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.feature.page_format",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.page.feature.margin_layout",
+      "domain": "WORK",
+      "scope": [
+        "page"
+      ],
+      "source_file": "work/page_composition.json",
+      "target_file": "page/work/page_composition.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.inscription_relationship",
+      "domain": "WORK",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "work/whole_work.json",
+      "target_file": "whole/work/whole_work.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.section_sequence",
+      "domain": "WORK",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "work/whole_work.json",
+      "target_file": "whole/work/whole_work.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.textual_architecture",
+      "domain": "WORK",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "work/whole_work.json",
+      "target_file": "whole/work/whole_work.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.work_coherence",
+      "domain": "WORK",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "work/whole_work.json",
+      "target_file": "whole/work/whole_work.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.work_format",
+      "domain": "WORK",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "work/whole_work.json",
+      "target_file": "whole/work/whole_work.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.writing_mode",
+      "domain": "WORK",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "work/whole_work.json",
+      "target_file": "whole/work/whole_work.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.wo_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.wan_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.na",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.ti",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.pie",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.pie_zhe",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.pie_dian",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.xie_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_pie",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_ti",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_pie",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_pie_wan_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_xie_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.dian",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_wan",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_wan_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_zhe",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_zhe_pie",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_ti",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_gou",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/stroke_types/kaishu.json",
+      "target_file": "stroke/work/stroke_types/kaishu.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.grid.jiugongge",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/spatial_geometry.json",
+      "target_file": "character/work/spatial_geometry.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.grid.mizige",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/spatial_geometry.json",
+      "target_file": "character/work/spatial_geometry.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.grid.tianzige",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/spatial_geometry.json",
+      "target_file": "character/work/spatial_geometry.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.grid.huizige",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/spatial_geometry.json",
+      "target_file": "character/work/spatial_geometry.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.geometry.relative_position",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "stroke"
+      ],
+      "source_file": "work/spatial_geometry.json",
+      "target_file": "shared/work/spatial_geometry.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.character.geometry.relative_distance",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "stroke"
+      ],
+      "source_file": "work/spatial_geometry.json",
+      "target_file": "shared/work/spatial_geometry.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.character.geometry.relative_direction",
+      "domain": "WORK",
+      "scope": [
+        "character",
+        "stroke"
+      ],
+      "source_file": "work/spatial_geometry.json",
+      "target_file": "shared/work/spatial_geometry.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.work.stroke.visual_weight",
+      "domain": "WORK",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "work/spatial_geometry.json",
+      "target_file": "stroke/work/spatial_geometry.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.geometry.component_bounding_box",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/spatial_geometry.json",
+      "target_file": "character/work/spatial_geometry.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.geometry.normalized_coordinate_frame",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/spatial_geometry.json",
+      "target_file": "character/work/spatial_geometry.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.geometry.measurement_provenance",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/spatial_geometry.json",
+      "target_file": "character/work/spatial_geometry.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.analysis_model.structural_analysis",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_analysis_models.json",
+      "target_file": "character/work/character_analysis_models.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.analysis_model.dictionary_radical",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_analysis_models.json",
+      "target_file": "character/work/character_analysis_models.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.analysis_model.pedagogical_component",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_analysis_models.json",
+      "target_file": "character/work/character_analysis_models.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.analysis_model.model_specific",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_analysis_models.json",
+      "target_file": "character/work/character_analysis_models.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.analysis_model.mixed",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_analysis_models.json",
+      "target_file": "character/work/character_analysis_models.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.work.character.analysis_model.unknown",
+      "domain": "WORK",
+      "scope": [
+        "character"
+      ],
+      "source_file": "work/character_analysis_models.json",
+      "target_file": "character/work/character_analysis_models.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.accelerate",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.accent",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.beat",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.beat_count",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.cadence",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.character.rhythm.accent_distribution",
+      "domain": "RHYTHM",
+      "scope": [
+        "character"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "character/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.character.rhythm.intra_character_pulse",
+      "domain": "RHYTHM",
+      "scope": [
+        "character"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "character/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.character.rhythm.pause_and_release",
+      "domain": "RHYTHM",
+      "scope": [
+        "character"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "character/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.character.rhythm.stroke_grouping",
+      "domain": "RHYTHM",
+      "scope": [
+        "character"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "character/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.continuity",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.decelerate",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.density_wave",
+      "domain": "RHYTHM",
+      "scope": [
+        "line"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "line/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.line_pulse",
+      "domain": "RHYTHM",
+      "scope": [
+        "line"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "line/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.momentum",
+      "domain": "RHYTHM",
+      "scope": [
+        "line"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "line/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.pause_grouping",
+      "domain": "RHYTHM",
+      "scope": [
+        "line"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "line/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.tempo_curve",
+      "domain": "RHYTHM",
+      "scope": [
+        "line"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "line/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.long_pause",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.page.rhythm.column_rhythm",
+      "domain": "RHYTHM",
+      "scope": [
+        "page"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "page/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.page.rhythm.compositional_accents",
+      "domain": "RHYTHM",
+      "scope": [
+        "page"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "page/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.page.rhythm.page_density_rhythm",
+      "domain": "RHYTHM",
+      "scope": [
+        "page"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "page/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.page.rhythm.pause_areas",
+      "domain": "RHYTHM",
+      "scope": [
+        "page"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "page/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.page.rhythm.visual_route",
+      "domain": "RHYTHM",
+      "scope": [
+        "page"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "page/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.short_pause",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.suspension",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.sustain",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.tempo_mark",
+      "domain": "RHYTHM",
+      "scope": [
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.temporal.duration",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.temporal.grouping",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.temporal.pulse",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.temporal.steady_pace",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.temporal.syncopation",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.whole_work.rhythm.macro_tempo_arc",
+      "domain": "RHYTHM",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "whole/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.whole_work.rhythm.sectional_pause",
+      "domain": "RHYTHM",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "whole/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.whole_work.rhythm.tension_arc",
+      "domain": "RHYTHM",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "whole/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.stroke.phase_timing",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "stroke/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.rhythm.stroke.action_transition_timing",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke",
+        "character",
+        "line"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "shared/rhythm/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.rhythm.stroke.temporal_rate_profile",
+      "domain": "RHYTHM",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "rhythm/concepts.json",
+      "target_file": "stroke/rhythm/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.action.connect",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.action.enter",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.action.finish",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.action.move",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.brush_gesture",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character",
+        "line"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.brush_turn",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.character.performance.brush_gesture",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "character/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.character.performance.brush_orientation",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.character.performance.expressive_tension",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "character/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.character.performance.ink_effect",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "character/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.character.performance.pressure_intention",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.dynamic_f",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.dynamic_mf",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.dynamic_mp",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.dynamic_p",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.expression_peak",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.focus",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.lift",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.line.performance.continuous_gesture",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "line"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "line/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.line.performance.energy_transfer",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "line"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "line/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.line.performance.ink_sequence",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "line"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "line/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.line.performance.lift_connect_pattern",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "line"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "line/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.page.performance.gesture_scale",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "page"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "page/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.page.performance.ink_balance",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "page"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "page/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.page.performance.page_wide_energy",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "page"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "page/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.press",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    },
+    {
+      "id": "cwsr.performance.whole_work.performance.expressive_development",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "whole/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.whole_work.performance.material_continuity",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "whole/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.whole_work.performance.work_wide_expression",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "whole_work"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "whole/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.brush.entry_method",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "stroke/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.brush.finishing_method",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "stroke/performance/concepts.json",
+      "placement": "single-level"
+    },
+    {
+      "id": "cwsr.performance.brush.thickness_intention",
+      "domain": "PERFORMANCE",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "whole_work"
+      ],
+      "source_file": "performance/concepts.json",
+      "target_file": "shared/performance/concepts.json",
+      "placement": "multi-level-shared"
+    }
+  ],
+  "non_concept_resources": {
+    "work/script_profiles/": "Keep as WORK supporting resources; these are script profiles, not level-specific canonical concepts.",
+    "work/sources.json": "Keep as WORK source register unless separate provenance architecture is approved.",
+    "shared/scopes.json": "Keep as cross-level structural-scope resource; it is not a WORK/RHYTHM/PERFORMANCE concept.",
+    "work/stroke_types/kaishu.json": "Contains 32 canonical WORK concepts scoped to stroke; move concept data to stroke/work/stroke_types/kaishu.json, while updating the WORK manifest and preserving the Kaishu catalogue's identity."
+  },
+  "migration_constraints": [
+    "Preserve every concept ID exactly.",
+    "Preserve definition and semantic_definition, ontology, scope, relations, evidence, status, semantic_review and optional symbol byte-for-byte at record level.",
+    "Do not duplicate multi-scope concepts into multiple level directories.",
+    "Update top-level/domain manifests, loader, schema validation, Composer, tests, documentation and CI references atomically.",
+    "Do not modify canonical taxonomy data until the user approves this exact map."
+  ],
+  "implementation_base_commit": "eb2d192be2d781bb74d670698c1e88772395bdf0",
+  "approval": {
+    "approved": true,
+    "approved_on": "2026-12-30",
+    "placement_policy": "Single-scope concepts are stored in the matching level/domain directory; multi-scope concepts are stored once under shared/{domain}/ with their complete scope arrays retained.",
+    "preservation": "Preserve every concept ID and all semantic definitions, ontology, relations, evidence/provenance, review status, and optional symbols without inferred semantic changes.",
+    "delivery": "One atomic commit on research/three-layer-agi; master remains untouched."
+  }
+}

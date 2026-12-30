@@ -5,7 +5,7 @@
 import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
-BASE=ROOT/"layer2_notation/notation_system/taxonomy"
+BASE=ROOT/"layer2_notation/notation_system/taxonomy/supporting/script_catalogues/zhuanshu"
 FILES={"strokes":BASE/"zhuanshu_stroke_realization_registry_v1.0.json","components":BASE/"zhuanshu_component_registry_v1.0.json","characters":BASE/"zhuanshu_exemplar_character_studies_v1.0.json"}
 def validate():
     data={k:json.loads(p.read_text(encoding="utf-8")) for k,p in FILES.items()}

@@ -11,5 +11,82 @@
     "magu_altar_song_rubbing",
     "yan_qinli_stele"
   ],
-  "corpus_manifest": "corpus.json"
+  "corpus_manifest": "corpus.json",
+  "name_representations": [
+    {
+      "value": "顏真卿",
+      "representation_kind": "preferred_name",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/calligrapher.json"
+      ]
+    },
+    {
+      "value": "Yan Zhenqing",
+      "representation_kind": "transliteration",
+      "language": "und",
+      "script": "Latn",
+      "scheme": "catalogue_latin_form",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/calligrapher.json"
+      ]
+    }
+  ],
+  "entity_semantics": {
+    "entity_id": "yan_zhenqing",
+    "entity_type": "CALLIGRAPHER_PERSON",
+    "identity_definition": {
+      "en": "A human individual represented as a calligrapher in this repository's catalogue. The identity assertion is limited to this catalogue record; biographical and work-attribution claims require their own evidence.",
+      "zh": "本目录中作为书法家记录的人物实体。身份主张仅限于此目录记录；传记及作品归属主张须分别提供证据。"
+    },
+    "names": [
+      {
+        "value": "顏真卿",
+        "representation_kind": "preferred_name",
+        "language": "zh",
+        "source_refs": [
+          "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/calligrapher.json"
+        ]
+      },
+      {
+        "value": "Yan Zhenqing",
+        "representation_kind": "transliteration",
+        "language": "und",
+        "script": "Latn",
+        "scheme": "catalogue_latin_form",
+        "source_refs": [
+          "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/calligrapher.json"
+        ]
+      }
+    ],
+    "ontology": {
+      "kind": "individual",
+      "subject_area": {
+        "en": "Human calligrapher person entity",
+        "zh": "书法家人物实体"
+      },
+      "scope": [
+        "calligrapher"
+      ],
+      "attributes": [],
+      "constraints": [
+        {
+          "kind": "epistemic",
+          "statement": {
+            "en": "Catalogue identity does not independently establish authorship or authenticity of any attributed work.",
+            "zh": "目录身份本身不能独立证明任何归属作品的作者身份或真伪。"
+          }
+        }
+      ],
+      "relations": []
+    },
+    "status": "PROVISIONAL",
+    "evidence": [
+      {
+        "source_ref": "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/calligrapher.json",
+        "evidence_role": "calligrapher_catalogue_record",
+        "notes": "Local catalogue identity record; biographical assertions require separate source evidence."
+      }
+    ]
+  }
 }

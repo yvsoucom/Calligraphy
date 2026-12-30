@@ -1,0 +1,1834 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json",
+  "title": "CWSR v1.2.2 Cross-Level Primitive Contracts",
+  "description": "Only reusable primitives and atomic contracts used across multiple CWSR levels. Level-specific WORK, RHYTHM and PERFORMANCE structures are defined in their own level/domain modules; this resource intentionally contains no generic domain collection schema.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxonomyVersions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taxonomy_manifest_version",
+        "domains"
+      ],
+      "properties": {
+        "taxonomy_manifest_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "domains": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "WORK",
+            "RHYTHM",
+            "PERFORMANCE"
+          ],
+          "properties": {
+            "WORK": {
+              "type": "string",
+              "minLength": 1
+            },
+            "RHYTHM": {
+              "type": "string",
+              "minLength": 1
+            },
+            "PERFORMANCE": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "creator": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "script_profile": {
+          "enum": [
+            "kaishu",
+            "xingshu",
+            "caoshu",
+            "lishu",
+            "zhuanshu",
+            "other"
+          ]
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        }
+      }
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "scopeInformation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null",
+              "array",
+              "object"
+            ]
+          }
+        },
+        "epistemic_status": {
+          "enum": [
+            "authored",
+            "observed",
+            "sourced",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        }
+      }
+    },
+    "workAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept_id"
+      ],
+      "properties": {
+        "annotation_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.work\\.[a-z0-9_.-]+$"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "object",
+            "array",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "claim_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "epistemic_status": {
+          "enum": [
+            "authored",
+            "observed",
+            "sourced",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "unreviewed",
+            "candidate",
+            "reviewed",
+            "approved",
+            "rejected",
+            "disputed"
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "concept_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable semantic reference; concept_id remains the local compact key during migration."
+        }
+      }
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "duration": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "end": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "clock_reference": {
+          "type": "string"
+        }
+      }
+    },
+    "rhythmAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept_id"
+      ],
+      "properties": {
+        "annotation_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.rhythm\\.[a-z0-9_.-]+$"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "object",
+            "array",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "temporal_role": {
+          "enum": [
+            "intended",
+            "prescribed",
+            "observed",
+            "measured",
+            "realized",
+            "unknown"
+          ]
+        },
+        "time": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/time"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "claim_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "review_status": {
+          "enum": [
+            "unreviewed",
+            "candidate",
+            "reviewed",
+            "approved",
+            "rejected",
+            "disputed"
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "concept_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable semantic reference; concept_id remains the local compact key during migration."
+        }
+      }
+    },
+    "performanceEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "concept_id"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.performance\\.[a-z0-9_.-]+$"
+        },
+        "actor_id": {
+          "type": "string"
+        },
+        "target_ids": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "sequence_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "time": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/time"
+        },
+        "expression": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "epistemic_status": {
+          "enum": [
+            "authored",
+            "prescribed",
+            "observed",
+            "sourced",
+            "inferred",
+            "realized",
+            "unknown"
+          ]
+        },
+        "normative_status": {
+          "enum": [
+            "prescribed",
+            "customary",
+            "optional",
+            "locally_adopted",
+            "contested",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "claim_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "review_status": {
+          "enum": [
+            "unreviewed",
+            "candidate",
+            "reviewed",
+            "approved",
+            "rejected",
+            "disputed"
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "concept_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable semantic reference; concept_id remains the local compact key during migration."
+        },
+        "actor_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference"
+        },
+        "typed_target_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provenance_id",
+        "epistemic_status"
+      ],
+      "properties": {
+        "provenance_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "epistemic_status": {
+          "enum": [
+            "authored",
+            "observed",
+            "sourced",
+            "inferred",
+            "realized",
+            "unknown"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "workRelation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation_id",
+        "from_id",
+        "to_id",
+        "concept_id",
+        "value",
+        "epistemic_status"
+      ],
+      "properties": {
+        "relation_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.work\\.[a-z0-9_.-]+$"
+        },
+        "value": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "type": "string"
+            },
+            "measurement": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reference_frame": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "epistemic_status": {
+          "enum": [
+            "authored",
+            "observed",
+            "sourced",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "rhythmRelation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation_id",
+        "from_id",
+        "to_id",
+        "concept_id",
+        "temporal_role"
+      ],
+      "properties": {
+        "relation_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.rhythm\\.[a-z0-9_.-]+$"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "object",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "temporal_role": {
+          "enum": [
+            "intended",
+            "prescribed",
+            "observed",
+            "measured",
+            "realized",
+            "unknown"
+          ]
+        },
+        "time": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/time"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "writing_mode": {
+          "enum": [
+            "vertical",
+            "horizontal",
+            "unspecified"
+          ]
+        },
+        "character_direction": {
+          "enum": [
+            "top-to-bottom",
+            "left-to-right",
+            "right-to-left",
+            "unspecified"
+          ]
+        },
+        "line_order": {
+          "enum": [
+            "right-to-left",
+            "left-to-right",
+            "top-to-bottom",
+            "bottom-to-top",
+            "unspecified"
+          ]
+        },
+        "alignment": {
+          "type": "string"
+        },
+        "page_format": {
+          "type": "string"
+        },
+        "margins": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "spacing": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "origin": {
+          "enum": [
+            "explicit",
+            "composer_default",
+            "inherited",
+            "layer3_resolved"
+          ]
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "grid": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/grid"
+        }
+      }
+    },
+    "characterSize": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "uniform",
+            "large_small",
+            "relative",
+            "sequence",
+            "gradient",
+            "role_based"
+          ]
+        },
+        "relative_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frame_width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frame_height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ink_footprint": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        },
+        "role": {
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "explicit",
+            "composer_default",
+            "inherited",
+            "layer3_resolved"
+          ]
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component_id",
+        "glyph",
+        "decomposition_status",
+        "origin"
+      ],
+      "properties": {
+        "component_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string"
+        },
+        "relative_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "stroke_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "decomposition_status": {
+          "enum": [
+            "verified_exact_glyph",
+            "candidate",
+            "unresolved"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "explicit",
+            "sourced",
+            "layer3_resolved"
+          ]
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "notes": {
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/relativeGeometry"
+        },
+        "parent_component_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "child_component_ids": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "component_entity_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
+          "description": "Portable reference to the canonical component entity; component_id remains the score-local occurrence identifier."
+        },
+        "role_concept_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable reference to a WORK concept defining the component's structural role, when such a concept is established."
+        }
+      }
+    },
+    "rhythmEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "scope",
+        "unit_count",
+        "derivation",
+        "sequence_index"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "event_type": {
+          "enum": [
+            "stroke_units",
+            "gap"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "stroke",
+            "character_gap",
+            "line_gap",
+            "page_gap"
+          ]
+        },
+        "target_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "gap_type": {
+          "enum": [
+            "character",
+            "line",
+            "page"
+          ]
+        },
+        "unit_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "derivation": {
+          "enum": [
+            "simple_stroke",
+            "explicit_compound_components",
+            "structural_gap",
+            "unresolved"
+          ]
+        },
+        "component_stroke_ids": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "performanceResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_id",
+        "resource_type",
+        "applicability"
+      ],
+      "properties": {
+        "resource_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "resource_type": {
+          "enum": [
+            "paper",
+            "brush",
+            "ink",
+            "inkstone",
+            "water",
+            "workspace",
+            "score_reference",
+            "other"
+          ]
+        },
+        "applicability": {
+          "enum": [
+            "required",
+            "optional",
+            "where_applicable"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "resource_type_concept_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference"
+        },
+        "entity_semantics": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityIdentity",
+          "description": "Optional identity semantics for a particular reusable material/resource entity; distinct from this score's resource occurrence."
+        },
+        "resource_entity_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
+          "description": "Portable reference to a canonical brush, ink, paper/support or other resource entity."
+        },
+        "name_representations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+          }
+        }
+      }
+    },
+    "performancePreparationAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "action_type",
+        "sequence_index",
+        "resource_ids",
+        "applicability"
+      ],
+      "properties": {
+        "action_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "action_type": {
+          "enum": [
+            "prepare",
+            "arrange",
+            "review",
+            "confirm_ready"
+          ]
+        },
+        "sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "resource_ids": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "applicability": {
+          "enum": [
+            "required",
+            "optional",
+            "where_applicable"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "action_concept_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference"
+        }
+      }
+    },
+    "relativePoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "anchor": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system"
+      ],
+      "properties": {
+        "system": {
+          "enum": [
+            "jiugongge",
+            "mizige",
+            "tianzige",
+            "huizige",
+            "custom"
+          ]
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "guide_lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "axis",
+              "position"
+            ],
+            "properties": {
+              "axis": {
+                "enum": [
+                  "horizontal",
+                  "vertical",
+                  "diagonal"
+                ]
+              },
+              "position": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "origin": {
+          "enum": [
+            "explicit",
+            "sourced",
+            "inferred",
+            "composer_default"
+          ]
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "relativeGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coordinate_space": {
+          "enum": [
+            "character_normalized",
+            "component_normalized",
+            "grid_relative"
+          ]
+        },
+        "frame_ref": {
+          "type": "string"
+        },
+        "start": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/relativePoint"
+        },
+        "end": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/relativePoint"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/relativePoint"
+          },
+          "minItems": 1
+        },
+        "landmarks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "landmark_id",
+              "point"
+            ],
+            "properties": {
+              "landmark_id": {
+                "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+              },
+              "point": {
+                "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/relativePoint"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "relation",
+              "subject"
+            ],
+            "properties": {
+              "relation": {
+                "enum": [
+                  "above",
+                  "below",
+                  "left_of",
+                  "right_of",
+                  "nearer_to",
+                  "farther_from",
+                  "aligned_with",
+                  "offset_from",
+                  "touches",
+                  "separated_from",
+                  "inside",
+                  "outside"
+                ]
+              },
+              "subject": {
+                "type": "string"
+              },
+              "reference": {
+                "type": "string"
+              },
+              "axis": {
+                "enum": [
+                  "horizontal",
+                  "vertical",
+                  "diagonal",
+                  "radial"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "up",
+                  "down",
+                  "left",
+                  "right",
+                  "up_left",
+                  "up_right",
+                  "down_left",
+                  "down_right",
+                  "inward",
+                  "outward"
+                ]
+              },
+              "magnitude": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "uncertainty": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "visual_weight": {
+          "enum": [
+            "thin",
+            "medium",
+            "thick"
+          ]
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "epistemic_status": {
+              "enum": [
+                "authored",
+                "observed",
+                "sourced",
+                "inferred",
+                "unknown"
+              ]
+            },
+            "source_refs": {
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+            },
+            "provenance_refs": {
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "bounding_box": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height",
+            "coordinate_space"
+          ],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "coordinate_space": {
+              "const": "character_normalized"
+            }
+          }
+        },
+        "measurement_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "glyph_exemplar_ref",
+            "script_profile",
+            "coordinate_origin",
+            "measurement_method"
+          ],
+          "properties": {
+            "glyph_exemplar_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "script_profile": {
+              "enum": [
+                "kaishu",
+                "xingshu",
+                "caoshu",
+                "lishu",
+                "zhuanshu",
+                "other"
+              ]
+            },
+            "font_or_witness_ref": {
+              "type": "string"
+            },
+            "coordinate_origin": {
+              "const": "top_left"
+            },
+            "measurement_method": {
+              "enum": [
+                "manual_annotation",
+                "raster_measurement",
+                "vector_measurement",
+                "other_documented_method"
+              ]
+            },
+            "uncertainty": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "source_refs": {
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+            },
+            "provenance_refs": {
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "bounding_box"
+            ]
+          },
+          "then": {
+            "required": [
+              "measurement_context"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "measurement_context"
+            ]
+          },
+          "then": {
+            "required": [
+              "bounding_box"
+            ]
+          }
+        }
+      ]
+    },
+    "componentMembership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "component_id",
+        "component_sequence_index",
+        "character_sequence_index",
+        "review_required"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "ASSIGNED",
+            "UNRESOLVED"
+          ]
+        },
+        "component_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "component_sequence_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "character_sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "compoundStrokeStructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "constituent_stroke_ids",
+        "sequence_order",
+        "review_required"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "CONSTITUENT_SEQUENCE_AUTHORED",
+            "UNRESOLVED_CONSTITUENT_SEQUENCE"
+          ]
+        },
+        "constituent_stroke_ids": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "sequence_order": {
+          "enum": [
+            "explicit_order",
+            "unknown"
+          ]
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "authoring_origin": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "componentTreeNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "glyph",
+        "decomposition_status"
+      ],
+      "properties": {
+        "node_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "component_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "relation_operator": {
+          "enum": [
+            "⿰",
+            "⿱",
+            "⿲",
+            "⿳",
+            "⿴",
+            "⿵",
+            "⿶",
+            "⿷",
+            "⿸",
+            "⿹",
+            "⿺",
+            "⿻",
+            "⿼",
+            "⿽"
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/componentTreeNode"
+          },
+          "minItems": 2,
+          "maxItems": 3
+        },
+        "operand_order": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "minItems": 2,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "decomposition_status": {
+          "enum": [
+            "verified_exact_glyph",
+            "candidate",
+            "unresolved"
+          ]
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/relativeGeometry"
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom",
+            "middle",
+            "upper_left",
+            "lower_left",
+            "upper_right",
+            "lower_right",
+            "enclosing",
+            "enclosed",
+            "overlay",
+            "underlay"
+          ],
+          "description": "Qualitative positional role of this child under its parent IDS operator."
+        },
+        "component_entity_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
+          "description": "Portable reference to the component entity represented by this decomposition node."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "children"
+            ]
+          },
+          "then": {
+            "required": [
+              "relation_operator"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "relation_operator"
+            ]
+          },
+          "then": {
+            "required": [
+              "children"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "relation_operator": {
+                "enum": [
+                  "⿲",
+                  "⿳"
+                ]
+              }
+            },
+            "required": [
+              "relation_operator"
+            ]
+          },
+          "then": {
+            "properties": {
+              "children": {
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "relation_operator": {
+                "enum": [
+                  "⿰",
+                  "⿱",
+                  "⿴",
+                  "⿵",
+                  "⿶",
+                  "⿷",
+                  "⿸",
+                  "⿹",
+                  "⿺",
+                  "⿻",
+                  "⿼",
+                  "⿽"
+                ]
+              }
+            },
+            "required": [
+              "relation_operator"
+            ]
+          },
+          "then": {
+            "properties": {
+              "children": {
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "componentTree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notation",
+        "analysis_kind",
+        "glyph_form_ref",
+        "script_profile",
+        "root"
+      ],
+      "properties": {
+        "notation": {
+          "const": "unicode_ids"
+        },
+        "analysis_kind": {
+          "const": "external_graphic_structure"
+        },
+        "glyph_form_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "script_profile": {
+          "enum": [
+            "kaishu",
+            "xingshu",
+            "caoshu",
+            "lishu",
+            "zhuanshu",
+            "other"
+          ]
+        },
+        "source_profile": {
+          "type": "string"
+        },
+        "root": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/componentTreeNode"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "source_records": {
+          "type": "array",
+          "description": "Raw CNS11643 record metadata retained separately from the recursively expanded IDS tree.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "glyph",
+              "unicode_codepoint",
+              "record_url",
+              "retrieved_at",
+              "source_profile"
+            ],
+            "properties": {
+              "glyph": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unicode_codepoint": {
+                "type": "string",
+                "pattern": "^U\\+[0-9A-F]{4,6}$"
+              },
+              "cns_code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ids_expression": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "record_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "retrieved_at": {
+                "type": "string",
+                "minLength": 1
+              },
+              "content_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_profile": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "character_form_type": {
+          "type": "string",
+          "enum": [
+            "independent",
+            "compound"
+          ],
+          "description": "Binary structural class of the exact modern glyph form; epistemic confidence and review status are recorded separately."
+        }
+      }
+    },
+    "brushResource": {
+      "allOf": [
+        {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/performanceResource"
+        },
+        {
+          "properties": {
+            "resource_type": {
+              "const": "brush"
+            }
+          },
+          "required": [
+            "resource_type"
+          ]
+        }
+      ]
+    },
+    "inkResource": {
+      "allOf": [
+        {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/performanceResource"
+        },
+        {
+          "properties": {
+            "resource_type": {
+              "const": "ink"
+            }
+          },
+          "required": [
+            "resource_type"
+          ]
+        }
+      ]
+    },
+    "paperSupportResource": {
+      "allOf": [
+        {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/performanceResource"
+        },
+        {
+          "properties": {
+            "resource_type": {
+              "const": "paper"
+            }
+          },
+          "required": [
+            "resource_type"
+          ]
+        }
+      ]
+    },
+    "characterFormEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_status",
+        "review_required",
+        "evidence_kind",
+        "exact_glyph",
+        "source_refs",
+        "rationale"
+      ],
+      "properties": {
+        "evidence_status": {
+          "enum": [
+            "verified",
+            "provisional"
+          ]
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "evidence_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exact_glyph": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1
+        },
+        "language_scope": {
+          "type": "string"
+        },
+        "standard_number": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "structureClassification": {
+      "type": "object",
+      "required": [
+        "character_form_type",
+        "character_form_evidence"
+      ],
+      "properties": {
+        "character_form_type": {
+          "type": "string",
+          "enum": [
+            "independent",
+            "compound"
+          ],
+          "description": "Binary structural class of the exact modern glyph form. Evidence confidence and review status are recorded separately."
+        },
+        "character_form_evidence": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/characterFormEvidence"
+        }
+      }
+    }
+  }
+}

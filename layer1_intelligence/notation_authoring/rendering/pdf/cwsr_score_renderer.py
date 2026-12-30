@@ -21,7 +21,7 @@ SYMBOL_FONT = "CWSR-FreeSerif"
 LATIN_FALLBACK_FONT = "CWSR-DejaVuSans"
 SYMBOL_FONT_PATH = Path("/usr/share/fonts/truetype/freefont/FreeSerif.ttf")
 LATIN_FALLBACK_FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
-SYMBOL_REGISTRY = Path(__file__).resolve().parents[4] / "layer2_notation/notation_system/taxonomy/symbols.json"
+SYMBOL_REGISTRY = Path(__file__).resolve().parents[4] / "layer2_notation/notation_system/taxonomy/legacy/symbols.json"
 
 
 def _mapping(value: Any) -> dict[str, Any]:
@@ -721,6 +721,12 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
             render_score as render_v1_2_score,
         )
         return render_v1_2_score(score, output_path)
+
+    if score.get("schema_version") == "1.2.2":
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_2 import (
+            render_score as render_v1_2_2_score,
+        )
+        return render_v1_2_2_score(score, output_path)
 
     if score.get("schema_version") == "1.0.0":
         # Forward-only v1 instances use concept-owned symbols and never load

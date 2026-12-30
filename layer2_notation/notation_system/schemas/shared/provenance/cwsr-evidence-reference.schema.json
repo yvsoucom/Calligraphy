@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-evidence-reference.schema.json",
+  "title": "CWSR Evidence Reference",
+  "description": "A Layer-2 pointer to a claim/evidence item owned by Layer 1. The relation records whether the referenced evidence supports, contradicts or contextualizes the notation assertion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "evidence_ref_id",
+    "source_ref_id",
+    "relation"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.evidence_reference"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "evidence_ref_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ref_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relation": {
+      "enum": [
+        "supports",
+        "contradicts",
+        "context"
+      ]
+    },
+    "claim_ref_id": {
+      "type": "string"
+    },
+    "evidence_locator": {
+      "type": "string"
+    },
+    "evidence_note": {
+      "type": "string"
+    },
+    "review_state": {
+      "enum": [
+        "unreviewed",
+        "candidate",
+        "reviewed",
+        "approved",
+        "rejected",
+        "unknown"
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/stroke/work/cwsr-stroke-work-v1.2.2.schema.json",
+  "title": "CWSR Stroke WORK Schema v1.2.2",
+  "description": "WORK semantics attached to the stroke structural occurrence. This module validates only the WORK-owned fields at this level; shared identity, containment and the other two domains are composed separately.",
+  "type": "object",
+  "properties": {
+    "work_concept_annotations": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+      }
+    },
+    "stroke_type_concept_id": {
+      "type": "string",
+      "pattern": "^cwsr\\.work\\.[a-z0-9_.-]+$"
+    },
+    "source_refs": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+    },
+    "layout": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/layout"
+    },
+    "component_stroke_ids": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+    },
+    "geometry": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/relativeGeometry"
+    },
+    "component_membership": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/componentMembership"
+    },
+    "component_sequence_index": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "character_sequence_index": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "compound_stroke_structure": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/compoundStrokeStructure"
+    },
+    "stroke_type_concept_ref": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference",
+      "description": "Portable WORK concept reference for this stroke occurrence's visible/form type."
+    }
+  },
+  "required": [
+    "stroke_type_concept_id"
+  ],
+  "$comment": "Level=stroke; domain=WORK. WORK concepts are referenced as reusable semantic concepts, while this schema owns only this level's WORK annotations and relations."
+}

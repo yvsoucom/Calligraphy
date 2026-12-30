@@ -14,12 +14,21 @@ class CRPValidationError(ValueError):
 def validate_crp(plan: dict, schema_path: str | Path | None = None) -> list[str]:
     try:
         from jsonschema import Draft202012Validator
+        from referencing import Registry, Resource
     except ImportError as exc:
         raise RuntimeError("CRS v0.4.0 validation requires jsonschema") from exc
     path = Path(schema_path) if schema_path else SCHEMA_PATH
     schema = json.loads(path.read_text(encoding="utf-8"))
+    vocabulary_path = path.with_name("crs-vocabulary.schema.json")
+    vocabulary = json.loads(vocabulary_path.read_text(encoding="utf-8"))
+    registry = Registry().with_resource(
+        vocabulary["$id"], Resource.from_contents(vocabulary)
+    )
     Draft202012Validator.check_schema(schema)
-    errors = sorted(Draft202012Validator(schema).iter_errors(plan), key=lambda e: list(e.absolute_path))
+    errors = sorted(
+        Draft202012Validator(schema, registry=registry).iter_errors(plan),
+        key=lambda e: list(e.absolute_path),
+    )
     if errors:
         raise CRPValidationError("\n".join(
             f"{'/'.join(map(str, e.absolute_path)) or '<root>'}: {e.message}" for e in errors

@@ -7,15 +7,21 @@ Canonical Layer-1 repository for source witnesses, institutional records, rights
 ## Organization
 
 - `calligraphers/<calligrapher_id>/`: one directory per historical calligrapher.
-- `calligraphers/<id>/works/<work_id>/`: one directory per work or identified source witness, with metadata and immutable original images.
+- `calligraphers/<id>/works/<work_id>/`: one directory per work or identified source witness, with metadata; only rights-cleared images are stored.
 - `catalogues/`: cross-calligrapher indexes and comparative exemplar catalogues.
 - `source_registry/`: shared bibliographic and institutional source register.
-- `foundations/`: general stroke knowledge and published standard datasets; these are not attributed to a specific calligrapher.
-- `foundations/gf0013_2009_independent_character_standard.json`: GF 0013—2009 modern independent-character classification authority and project evidence policy.
-- `acquisition/`: scripts and source snapshots used to obtain or extract data.
+- `foundations/`: project-authored general stroke knowledge and policy records; source datasets are not bundled unless their terms are cleared for this repository.
+- `acquisition/`: project-authored adapters and instructions; restricted third-party snapshots and derived datasets are not stored here.
 - `schemas/`: versionable JSON Schema contracts.
 
-## Evidence and rights rules
+## MIT-only resource admission and evidence rules
+
+1. Project-authored code, schemas, taxonomy and prose are MIT-licensed. Third-party material is included only when it is public domain/CC0 or explicitly MIT-licensed and its provenance is recorded. A separately licensed resource is not silently relicensed under the root MIT license.
+2. Bibliographic source metadata and external URLs may remain when the underlying source data are not redistributed.
+3. Default to MIT/CC0/Public-Domain assets only. A permissive non-MIT resource (for example CC BY 4.0, Taiwan OGDL 1.0 or APL) may be admitted only under an explicit multi-license decision with its own notice and attribution; it must never be relabeled MIT. Do not bundle ShareAlike, non-commercial, unlicensed, or provenance-unclear content without a separate rights review.
+4. A calligrapher attribution, work identification, source witness, and digital asset are separate facts.
+
+## Evidence handling rules
 
 1. A calligrapher attribution, work identification, source witness, and digital asset are separate facts.
 2. Preserve the exact witness type (original, rubbing, copy, reproduction, scan) and institutional accession.

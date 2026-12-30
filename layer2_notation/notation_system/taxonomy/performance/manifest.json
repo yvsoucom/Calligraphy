@@ -5,12 +5,37 @@
   "status": "PROPOSED",
   "notation_version": "0.2.0",
   "domain_definition": "Concepts describing embodied actions, gesture, pressure intention and expressive performance. These concepts do not imply calibrated physical measurements.",
-  "scope_axis_ref": "../shared/scopes.json",
+  "scope_axis_ref": "shared/scopes.json",
   "concept_files": [
     {
-      "path": "concepts.json",
+      "path": "shared/performance/concepts.json",
       "role": "all_performance_concepts",
-      "concept_count": 32
+      "concept_count": 17
+    },
+    {
+      "path": "character/performance/concepts.json",
+      "role": "all_performance_concepts",
+      "concept_count": 3
+    },
+    {
+      "path": "line/performance/concepts.json",
+      "role": "all_performance_concepts",
+      "concept_count": 4
+    },
+    {
+      "path": "page/performance/concepts.json",
+      "role": "all_performance_concepts",
+      "concept_count": 3
+    },
+    {
+      "path": "whole/performance/concepts.json",
+      "role": "all_performance_concepts",
+      "concept_count": 3
+    },
+    {
+      "path": "stroke/performance/concepts.json",
+      "role": "all_performance_concepts",
+      "concept_count": 2
     }
   ],
   "concept_count": 32,
@@ -39,5 +64,6 @@
       "rule": "Do not promote an editorial or inferred category to a historical or authoritative fact without supporting evidence and review."
     },
     "note": "This domain taxonomy is a draft target structure. PROPOSED concepts and embedded glyphs are not approved production semantics until reviewed."
-  }
+  },
+  "concept_file_path_base": "taxonomy_root"
 }

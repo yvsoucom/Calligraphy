@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/page/work/cwsr-page-work-v1.2.2.schema.json",
+  "title": "CWSR Page WORK Schema v1.2.2",
+  "description": "WORK semantics attached to the page structural occurrence. This module validates only the WORK-owned fields at this level; shared identity, containment and the other two domains are composed separately.",
+  "type": "object",
+  "properties": {
+    "composition": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+      }
+    },
+    "work_concept_annotations": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+      }
+    },
+    "work_relations": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workRelation"
+      }
+    },
+    "layout": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/layout"
+    }
+  },
+  "$comment": "Level=page; domain=WORK. WORK concepts are referenced as reusable semantic concepts, while this schema owns only this level's WORK annotations and relations."
+}

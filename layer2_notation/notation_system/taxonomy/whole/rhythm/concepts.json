@@ -1,0 +1,152 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "RHYTHM",
+  "role": "all_rhythm_concepts",
+  "concepts": [
+    {
+      "id": "cwsr.rhythm.whole_work.rhythm.macro_tempo_arc",
+      "domain": "RHYTHM",
+      "family": "whole_work_rhythm",
+      "name": {
+        "zh": "整体节奏弧线",
+        "en": "macro_tempo_arc"
+      },
+      "definition": {
+        "zh": "整体节奏弧线",
+        "en": "Large-scale pacing and temporal development."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "整体节奏弧线",
+        "en": "Large-scale pacing and temporal development."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.whole_work.rhythm.sectional_pause",
+      "domain": "RHYTHM",
+      "family": "whole_work_rhythm",
+      "name": {
+        "zh": "篇章停顿",
+        "en": "sectional_pause"
+      },
+      "definition": {
+        "zh": "篇章停顿",
+        "en": "Compositional pauses between sections or visual episodes."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "篇章停顿",
+        "en": "Compositional pauses between sections or visual episodes."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.whole_work.rhythm.tension_arc",
+      "domain": "RHYTHM",
+      "family": "whole_work_rhythm",
+      "name": {
+        "zh": "气势起伏",
+        "en": "tension_arc"
+      },
+      "definition": {
+        "zh": "气势起伏",
+        "en": "Accumulation, contrast, release, and resolution."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "气势起伏",
+        "en": "Accumulation, contrast, release, and resolution."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

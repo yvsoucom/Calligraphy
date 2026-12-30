@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-structure.schema.json",
+  "title": "CWSR v1.2.2 Five-Level Structural Composition",
+  "description": "Cross-domain structural composition for whole work → page → line → character → stroke. Each node composes its own level-specific WORK, RHYTHM and PERFORMANCE modules; shared contains only hierarchy and common occurrence primitives.",
+  "$defs": {
+    "wholeWorkNode": {
+      "type": "object",
+      "required": [
+        "work_id",
+        "pages"
+      ],
+      "properties": {
+        "information": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/scopeInformation"
+        },
+        "scope_id": {
+          "const": "whole_work",
+          "description": "Canonical structural scope identifier from the shared CWSR scope axis."
+        },
+        "scope_class_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/structuralScope",
+          "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
+        },
+        "work_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pageNode"
+          }
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "work_concept_annotations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+          }
+        },
+        "layout": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/layout"
+        },
+        "rhythm": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/whole/rhythm/cwsr-whole-rhythm-v1.2.2.schema.json"
+        },
+        "performance": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/whole/performance/cwsr-whole-performance-v1.2.2.schema.json"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/whole/work/cwsr-whole-work-v1.2.2.schema.json"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "pageNode": {
+      "type": "object",
+      "required": [
+        "page_id",
+        "page_index",
+        "lines"
+      ],
+      "properties": {
+        "information": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/scopeInformation"
+        },
+        "scope_id": {
+          "const": "page",
+          "description": "Canonical structural scope identifier from the shared CWSR scope axis."
+        },
+        "scope_class_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/structuralScope",
+          "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
+        },
+        "page_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "page_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lineNode"
+          }
+        },
+        "composition": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+          }
+        },
+        "work_concept_annotations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+          }
+        },
+        "work_relations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workRelation"
+          }
+        },
+        "layout": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/layout"
+        },
+        "rhythm": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/page/rhythm/cwsr-page-rhythm-v1.2.2.schema.json"
+        },
+        "performance": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/page/performance/cwsr-page-performance-v1.2.2.schema.json"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/page/work/cwsr-page-work-v1.2.2.schema.json"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "lineNode": {
+      "type": "object",
+      "required": [
+        "line_id",
+        "line_index",
+        "characters"
+      ],
+      "properties": {
+        "information": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/scopeInformation"
+        },
+        "scope_id": {
+          "const": "line",
+          "description": "Canonical structural scope identifier from the shared CWSR scope axis."
+        },
+        "scope_class_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/structuralScope",
+          "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
+        },
+        "line_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "line_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/characterNode"
+          }
+        },
+        "text": {
+          "type": "string"
+        },
+        "work_concept_annotations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+          }
+        },
+        "flow": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+          }
+        },
+        "work_relations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workRelation"
+          }
+        },
+        "layout": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/layout"
+        },
+        "rhythm": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/line/rhythm/cwsr-line-rhythm-v1.2.2.schema.json"
+        },
+        "performance": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/line/performance/cwsr-line-performance-v1.2.2.schema.json"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/line/work/cwsr-line-work-v1.2.2.schema.json"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "characterNode": {
+      "type": "object",
+      "required": [
+        "character_id",
+        "character_index",
+        "glyph",
+        "stroke_plan",
+        "character_form_type",
+        "character_form_evidence"
+      ],
+      "properties": {
+        "information": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/scopeInformation"
+        },
+        "scope_id": {
+          "const": "character",
+          "description": "Canonical structural scope identifier from the shared CWSR scope axis."
+        },
+        "scope_class_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/structuralScope",
+          "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
+        },
+        "character_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "character_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stroke_plan": {
+          "$ref": "#/$defs/strokePlan"
+        },
+        "work_concept_annotations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+          }
+        },
+        "structure": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+          }
+        },
+        "layout": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/layout"
+        },
+        "size": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/characterSize"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/component"
+          }
+        },
+        "geometry": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/relativeGeometry"
+        },
+        "component_tree": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/componentTree"
+        },
+        "character_form_type": {
+          "type": "string",
+          "enum": [
+            "independent",
+            "compound"
+          ],
+          "description": "Binary structural class of the exact modern glyph form. Evidence confidence and review status are recorded separately."
+        },
+        "character_form_evidence": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/characterFormEvidence"
+        },
+        "character_entity_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
+          "description": "Portable reference to the canonical character identity; character_id remains the score-occurrence identifier."
+        },
+        "rhythm": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/character/rhythm/cwsr-character-rhythm-v1.2.2.schema.json"
+        },
+        "performance": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/character/performance/cwsr-character-performance-v1.2.2.schema.json"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/character/work/cwsr-character-work-v1.2.2.schema.json"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "strokeNode": {
+      "type": "object",
+      "required": [
+        "stroke_id",
+        "stroke_index",
+        "stroke_type_concept_id",
+        "rhythm",
+        "performance"
+      ],
+      "properties": {
+        "stroke_id": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
+        },
+        "stroke_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope_id": {
+          "const": "stroke",
+          "description": "Canonical structural scope identifier from the shared CWSR scope axis."
+        },
+        "scope_class_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/structuralScope",
+          "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
+        },
+        "work_concept_annotations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+          }
+        },
+        "stroke_type_concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.work\\.[a-z0-9_.-]+$"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "layout": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/layout"
+        },
+        "component_stroke_ids": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "geometry": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/relativeGeometry"
+        },
+        "component_membership": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/componentMembership"
+        },
+        "component_sequence_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "character_sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "compound_stroke_structure": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/compoundStrokeStructure"
+        },
+        "stroke_type_concept_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable WORK concept reference for this stroke occurrence's visible/form type."
+        },
+        "rhythm": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/stroke/rhythm/cwsr-stroke-rhythm-v1.2.2.schema.json"
+        },
+        "performance": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/stroke/performance/cwsr-stroke-performance-v1.2.2.schema.json"
+        },
+        "information": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/scopeInformation"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/stroke/work/cwsr-stroke-work-v1.2.2.schema.json"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "strokePlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan_status",
+        "strokes"
+      ],
+      "properties": {
+        "plan_status": {
+          "const": "complete"
+        },
+        "source_refs": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+        },
+        "strokes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/strokeNode"
+          }
+        },
+        "detail_level": {
+          "enum": [
+            "primary_feature",
+            "full_stroke_type"
+          ]
+        },
+        "authoring": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "origin"
+          ],
+          "properties": {
+            "origin": {
+              "enum": [
+                "source_derived",
+                "human_authored",
+                "human_edited"
+              ]
+            },
+            "author": {
+              "type": "string",
+              "minLength": 1
+            },
+            "calligrapher": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "supersedes_source_refs": {
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
+            }
+          }
+        }
+      }
+    }
+  }
+}

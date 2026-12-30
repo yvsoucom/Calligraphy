@@ -1,4 +1,4 @@
-"""General-purpose CWSR v1.2.1 authoring pipeline.
+"""General-purpose CWSR v1.2.2 authoring pipeline.
 
 This composer turns user-supplied text into a schema-pinned hierarchical score.
 Exact local primary-feature sequences take priority. When only source-reported
@@ -29,7 +29,6 @@ except ImportError:
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Iterable
-from jsonschema import Draft202012Validator
 
 try:
     from layer1_intelligence.notation_authoring.component_decomposition import apply_reviewed_component_trees
@@ -79,12 +78,14 @@ except ImportError:
 
 try:
     from layer2_notation.notation_system.validation.taxonomy_loader import (
-        load_all_domain_taxonomies, load_taxonomy_manifest,
+        build_portable_concept_reference, load_all_domain_taxonomies, load_taxonomy_manifest,
     )
     from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
+    from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
 except ImportError:  # module execution from package root is preferred
-    from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
+    from taxonomy_loader import build_portable_concept_reference, load_all_domain_taxonomies, load_taxonomy_manifest
     from score_semantic_validator import validate_score
+    from cwsr_schema_loader import build_score_validator
 
 try:
     from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
@@ -100,8 +101,8 @@ KNOWLEDGE_ROOT = REPO_ROOT / "layer1_intelligence" / "knowledge"
 SCRIPT_PROFILES = {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"}
 SCRIPT_NAMES = {"kaishu": {"kaishu", "楷书", "楷書"}, "xingshu": {"xingshu", "行书", "行書"}, "caoshu": {"caoshu", "草书", "草書"}, "lishu": {"lishu", "隶书", "隸書"}, "zhuanshu": {"zhuanshu", "篆书", "篆書"}, "other": {"other"}}
 SCHEMA_ID = "cwsr.calligraphy_score"
-SCHEMA_VERSION = "1.2.1"
-SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+SCHEMA_VERSION = "1.2.2"
+SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.2.schema.json"
 NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH = (
     REPO_ROOT / "layer1_intelligence" / "notation_authoring" / "profiles"
     / "cwsr_neutral_rhythm_performance_v1.0.0.json"
@@ -125,7 +126,7 @@ class AuthoringRequest:
     rhythm_intent: str | None = None
     performance_intent: str | None = None
     score_id: str | None = None
-    score_version: str = "1.2.1-draft"
+    score_version: str = "1.2.2-draft"
     composition: dict[str, Any] = field(default_factory=dict)
     rhythm: dict[str, Any] | None = None
     performance: dict[str, Any] | None = None
@@ -150,8 +151,8 @@ class AuthoringRequest:
     component_trees: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Recursively use reviewed exact-scope component records unless disabled.
     auto_decompose_components: bool = True
-    # CNS11643 is consulted from the local cache by default; live lookup is opt-in.
-    use_cns11643: bool = True
+    # CNS11643 is a separately licensed external source; never load it implicitly into MIT score instances.
+    use_cns11643: bool = False
     # Records whether optional request values were explicit, inferred, or defaulted.
     request_normalization: dict[str, str] = field(default_factory=dict)
 
@@ -359,11 +360,11 @@ def _apply_character_form_classification(
 
 
 SCRIPT_COMPONENT_REGISTRY_FILES = {
-    "kaishu": "kaishu_component_registry_v1.1.json",
-    "xingshu": "xingshu_component_registry_v1.0.json",
-    "caoshu": "caoshu_component_registry_v1.0.json",
-    "lishu": "lishu_component_registry_v1.0.json",
-    "zhuanshu": "zhuanshu_component_registry_v1.0.json",
+    "kaishu": "supporting/script_catalogues/kaishu/kaishu_component_registry_v1.1.json",
+    "xingshu": "supporting/script_catalogues/xingshu/xingshu_component_registry_v1.0.json",
+    "caoshu": "supporting/script_catalogues/caoshu/caoshu_component_registry_v1.0.json",
+    "lishu": "supporting/script_catalogues/lishu/lishu_component_registry_v1.0.json",
+    "zhuanshu": "supporting/script_catalogues/zhuanshu/zhuanshu_component_registry_v1.0.json",
 }
 
 
@@ -523,6 +524,115 @@ def _taxonomy_pins() -> dict[str, Any]:
     }
 
 
+def _attach_portable_semantic_refs(score: dict[str, Any]) -> None:
+    """Attach portable concept and structural-scope descriptions to score occurrences."""
+    taxonomies = load_all_domain_taxonomies()
+    concept_index: dict[str, tuple[str, dict[str, Any], str]] = {}
+    for domain, payload in taxonomies.items():
+        version = str(payload.get("taxonomy_version", ""))
+        for concept in payload.get("concepts", []):
+            if isinstance(concept, dict) and isinstance(concept.get("id"), str):
+                concept_index[concept["id"]] = (domain, concept, version)
+    scope_payload = taxonomies.get("WORK", {}).get("scope_axis", [])
+    scope_index = {
+        item.get("id"): item for item in scope_payload
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+
+    def set_scope(node: dict[str, Any], scope_id: str) -> None:
+        scope = scope_index.get(scope_id)
+        if scope is not None:
+            node.setdefault("scope_id", scope_id)
+            node.setdefault("scope_class_ref", deepcopy(scope))
+
+    def set_concept_reference(item: dict[str, Any], domain: str) -> None:
+        concept_id = item.get("concept_id")
+        resolved = concept_index.get(concept_id) if isinstance(concept_id, str) else None
+        if resolved and resolved[0] == domain:
+            _, concept, version = resolved
+            item.setdefault(
+                "concept_ref",
+                build_portable_concept_reference(domain, concept, version),
+            )
+
+    work = score.get("work")
+    if not isinstance(work, dict):
+        return
+    set_scope(work, "whole_work")
+    for item in work.get("work_concept_annotations", []):
+        if isinstance(item, dict):
+            set_concept_reference(item, "WORK")
+    for item in work.get("rhythm", {}).get("annotations", []):
+        if isinstance(item, dict):
+            set_concept_reference(item, "RHYTHM")
+    for item in work.get("performance", {}).get("events", []):
+        if isinstance(item, dict):
+            set_concept_reference(item, "PERFORMANCE")
+
+    for page in work.get("pages", []):
+        if not isinstance(page, dict):
+            continue
+        set_scope(page, "page")
+        for item in page.get("work_concept_annotations", []) + page.get("composition", []):
+            if isinstance(item, dict):
+                set_concept_reference(item, "WORK")
+        for item in page.get("rhythm", {}).get("annotations", []):
+            if isinstance(item, dict):
+                set_concept_reference(item, "RHYTHM")
+        for item in page.get("performance", {}).get("events", []):
+            if isinstance(item, dict):
+                set_concept_reference(item, "PERFORMANCE")
+        for line in page.get("lines", []):
+            if not isinstance(line, dict):
+                continue
+            set_scope(line, "line")
+            for item in line.get("work_concept_annotations", []) + line.get("flow", []):
+                if isinstance(item, dict):
+                    set_concept_reference(item, "WORK")
+            for item in line.get("rhythm", {}).get("annotations", []):
+                if isinstance(item, dict):
+                    set_concept_reference(item, "RHYTHM")
+            for item in line.get("performance", {}).get("events", []):
+                if isinstance(item, dict):
+                    set_concept_reference(item, "PERFORMANCE")
+            for character in line.get("characters", []):
+                if not isinstance(character, dict):
+                    continue
+                set_scope(character, "character")
+                for item in character.get("work_concept_annotations", []):
+                    if isinstance(item, dict):
+                        set_concept_reference(item, "WORK")
+                for item in character.get("rhythm", {}).get("annotations", []):
+                    if isinstance(item, dict):
+                        set_concept_reference(item, "RHYTHM")
+                for item in character.get("performance", {}).get("events", []):
+                    if isinstance(item, dict):
+                        set_concept_reference(item, "PERFORMANCE")
+                plan = character.get("stroke_plan", {})
+                if isinstance(plan, dict):
+                    for stroke in plan.get("strokes", []):
+                        if not isinstance(stroke, dict):
+                            continue
+                        set_scope(stroke, "stroke")
+                        concept_id = stroke.get("stroke_type_concept_id")
+                        resolved = concept_index.get(concept_id) if isinstance(concept_id, str) else None
+                        if resolved and resolved[0] == "WORK":
+                            _, concept, version = resolved
+                            stroke.setdefault(
+                                "stroke_type_concept_ref",
+                                build_portable_concept_reference("WORK", concept, version),
+                            )
+                        for item in stroke.get("work_concept_annotations", []):
+                            if isinstance(item, dict):
+                                set_concept_reference(item, "WORK")
+                        for item in stroke.get("rhythm", {}).get("annotations", []):
+                            if isinstance(item, dict):
+                                set_concept_reference(item, "RHYTHM")
+                        for item in stroke.get("performance", {}).get("events", []):
+                            if isinstance(item, dict):
+                                set_concept_reference(item, "PERFORMANCE")
+
+
 def parse_text(text: str) -> list[str]:
     """Split only on explicit line breaks; preserve punctuation and blank lines."""
     if not isinstance(text, str) or not text:
@@ -646,7 +756,7 @@ def _text_information(request: AuthoringRequest, notes: str) -> dict[str, Any]:
 def _classify_text_unit(glyph: str) -> str:
     """Classify one source code point without treating punctuation as a character.
 
-    CWSR v1.2.1 stores the typed sequence in the extensible line information
+    CWSR v1.2.2 stores the typed sequence in the extensible line information
     attributes; only character units receive character/stroke-plan nodes.
     """
     if not isinstance(glyph, str) or len(glyph) != 1:
@@ -1010,8 +1120,10 @@ def apply_human_stroke_plan(
 def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_proposed: bool = True) -> Path:
     """Persist a Layer-2 score only after schema and semantic validation."""
     _annotate_stroke_component_membership(score)
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    schema_errors = list(Draft202012Validator(schema).iter_errors(score))
+    if str(score.get("schema_version", SCHEMA_VERSION)) == "1.2.2":
+        _attach_portable_semantic_refs(score)
+    schema_validator = build_score_validator(str(score.get("schema_version", SCHEMA_VERSION)))
+    schema_errors = list(schema_validator.iter_errors(score))
     if schema_errors:
         details = [f"{list(error.absolute_path)}: {error.message}" for error in schema_errors]
         raise ValueError("Cannot save invalid CWSR score instance: " + "; ".join(details))
@@ -1274,7 +1386,7 @@ def _attach_character_component_candidates(
                 if character.get("components"):
                     continue
                 attributes = character.setdefault("information", {}).setdefault("attributes", {})
-                # Also expose the recursive candidate through the typed v1.2.1
+                # Also expose the recursive candidate through the typed v1.2.2
                 # character.components contract. These remain candidates, not verified
                 # calligraphic segmentation.
                 typed_components = []
@@ -1840,7 +1952,7 @@ def compose_score(
     knowledge_database_path: Path | None = None,
     persist_research_reports: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
+    """Compose and validate one generic CWSR v1.2.2 score plus coverage report."""
     _validate_request(request)
     lines = parse_text(request.text)
     work_slug = _slug(request.title or request.text[:32])
@@ -1887,7 +1999,7 @@ def compose_score(
         metadata["description"] += f" Evidence constraints: {request.evidence_constraints}"
     if request.composition:
         # Composition is authored intent. It is stored only if the caller supplies
-        # canonical WORK annotations in the v1.2.1 annotation shape.
+        # canonical WORK annotations in the v1.2.2 annotation shape.
         annotations = request.composition.get("annotations", [])
         if annotations:
             pages[0]["composition"] = annotations
@@ -1898,7 +2010,7 @@ def compose_score(
         "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details.",
         "schema_id": SCHEMA_ID,
         "schema_version": SCHEMA_VERSION,
-        "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-{_slug(request.scenario) if request.scenario else 'general'}-v1-2-1",
+        "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-{_slug(request.scenario) if request.scenario else 'general'}-v1-2-2",
         "score_version": request.score_version,
         "taxonomy_versions": _taxonomy_pins(),
         "metadata": metadata,
@@ -1917,19 +2029,31 @@ def compose_score(
     _apply_scenario_profile(score, request)
     _apply_layout_profile(score, request)
     effective_knowledge_root = knowledge_root or KNOWLEDGE_ROOT
-    # Query shared Layer-1 SQLite before file-based knowledge resolution and
-    # before any external research. Results retain review state and provenance;
-    # this stage never imports candidates into the score or promotes to Layer 2.
-    database_path = knowledge_database_path or (
-        REPO_ROOT / "data" / "layer1_intelligence" / "knowledge.sqlite3"
-    )
-    sqlite_knowledge = retrieve_sqlite_knowledge(
-        database_path, glyphs=_calligraphic_glyphs(request.text),
-        script_profile=request.script_profile,
-    )
-    sqlite_component_coverage = _apply_sqlite_candidate_decompositions(
-        score, sqlite_knowledge, request, effective_knowledge_root,
-    )
+    # JSON files and registries are canonical. SQLite is never consulted
+    # implicitly; an explicit path is a legacy local-cache opt-in only.
+    if knowledge_database_path is None:
+        sqlite_knowledge = {
+            "status": "disabled_noncanonical",
+            "candidate_decompositions": [],
+            "source_records": [],
+            "reason": "SQLite is noncanonical and no explicit legacy cache path was supplied.",
+        }
+        sqlite_component_coverage = {
+            "status": "disabled_noncanonical",
+            "candidate_records_examined": 0,
+            "candidate_occurrences_attached": 0,
+            "candidate_glyphs": [],
+            "components_attached": 0,
+            "policy": "SQLite is noncanonical and is not queried unless an explicit legacy cache path is supplied.",
+        }
+    else:
+        sqlite_knowledge = retrieve_sqlite_knowledge(
+            knowledge_database_path, glyphs=_calligraphic_glyphs(request.text),
+            script_profile=request.script_profile,
+        )
+        sqlite_component_coverage = _apply_sqlite_candidate_decompositions(
+            score, sqlite_knowledge, request, effective_knowledge_root,
+        )
     # Then resolve exact local file-based character records. Where only a
     # source-ordered segmentation record exists, only stroke identities/order
     # are retained; execution geometry remains in the Layer-1 evidence corpus.
@@ -2253,9 +2377,10 @@ def compose_score(
                     "or physical execution values."
                 ),
             })
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    _attach_portable_semantic_refs(score)
+    schema_validator = build_score_validator(str(score.get("schema_version", SCHEMA_VERSION)))
     schema_errors = sorted(
-        Draft202012Validator(schema).iter_errors(score),
+        schema_validator.iter_errors(score),
         key=lambda error: str(list(error.absolute_path)),
     )
     if schema_errors:
@@ -2549,7 +2674,7 @@ def parse_request_text(raw: str) -> AuthoringRequest:
         title=values.get("title"),
         creator=values.get("creator"),
         score_id=values.get("score_id"),
-        score_version=values.get("score_version", "1.2.1-draft"),
+        score_version=values.get("score_version", "1.2.2-draft"),
         language=values.get("language"),
         style=values.get("style"),
         exemplar=values.get("exemplar"),
@@ -2595,7 +2720,7 @@ def compose(
     return compose_score(request, allow_proposed=allow_proposed, **kwargs)
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Compose a general CWSR v1.2.1 score from user text, script and optional style.")
+    parser = argparse.ArgumentParser(description="Compose a general CWSR v1.2.2 score from user text, script and optional style.")
     parser.add_argument("--request", type=Path, required=True, help="JSON or human-readable text authoring request")
     parser.add_argument("--output", type=Path, required=True, help="Output score JSON")
     parser.add_argument("--coverage-report", type=Path, help="Optional knowledge coverage JSON")

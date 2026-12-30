@@ -1,10 +1,10 @@
-"""Exact-glyph knowledge retrieval and conservative CWSR character enrichment.
+"""Exact-glyph knowledge retrieval under the repository's MIT distribution gate.
 
-The resolver prefers exact structured Layer-1 primary-feature sequences. For
-Kaishu glyphs without such a sequence, it may preserve source-reported stroke
-segmentation and order as Layer-2 structural evidence only. Source coordinates,
-paths and sampled geometry remain in the Layer-1 evidence corpus and are never
-copied into an active Layer-2 score. It never invents stroke types or execution.
+Only records with an explicit MIT, CC0 or Public-Domain license are eligible for
+automatic enrichment of MIT-distributed score instances. Unknown, copyleft,
+ShareAlike, attribution-only or otherwise separate-license sources remain
+bibliographic leads and are not embedded. No stroke order, geometry or execution
+is inferred.
 """
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
@@ -42,8 +42,8 @@ SCRIPT_ALIASES = {
     "lishu": {"lishu", "隶书", "隸書"},
     "zhuanshu": {"zhuanshu", "篆书", "篆書"},
 }
-SEQUENCE_FILE = Path("sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json")
 SOURCE_REGISTRY_FILE = Path("sources/calligraphy/source_registry/sources.json")
+DECOMPOSITION_REGISTRY_FILE = Path("sources/calligraphy/source_registry/decomposition_datasets.json")
 
 
 def _walk_dicts(value: Any) -> Iterable[dict[str, Any]]:
@@ -71,11 +71,30 @@ def _script_matches(value: Any, requested: str) -> bool:
 
 
 def _source_metadata(knowledge_root: Path, source_id: str) -> dict[str, Any]:
-    data = _read_json(knowledge_root / SOURCE_REGISTRY_FILE) or {}
-    for source in data.get("sources", []):
-        if source.get("id") == source_id:
-            return source
+    for registry_path in (SOURCE_REGISTRY_FILE, DECOMPOSITION_REGISTRY_FILE):
+        data = _read_json(knowledge_root / registry_path) or {}
+        for source in data.get("sources", []):
+            if source.get("id") == source_id:
+                return source
     return {"id": source_id, "title": source_id, "limitations": "Source metadata not found in the local registry."}
+
+
+def _license_cleared_for_mit_distribution(record: dict[str, Any], source_meta: dict[str, Any]) -> bool:
+    """Allow only explicit MIT, CC0 or Public-Domain data in MIT score instances."""
+    declared = record.get("license") or source_meta.get("license") or ""
+    if isinstance(declared, dict):
+        declared = json.dumps(declared, ensure_ascii=False, sort_keys=True)
+    text = str(declared).casefold()
+    if "public domain" in text or "cc0" in text or "cc-zero" in text:
+        return True
+    if "mit" not in text:
+        return False
+    # Do not treat a code-only dual license, mixed dataset, or unresolved file-level
+    # terms as an MIT data license.
+    disqualifiers = ("gpl", "lgpl", "agpl", "cc by", "cc-by", "sharealike", "apl",
+                     "unknown", "not asserted", "inspect and preserve", "select and preserve",
+                     "separate terms", "data license")
+    return not any(term in text for term in disqualifiers)
 
 
 def _load_exact_glyph_records(
@@ -102,6 +121,10 @@ def _load_exact_glyph_records(
                 if record_glyph != glyph or not _script_matches(
                     record.get("script_profile") or record.get("script"), script_profile
                 ):
+                    continue
+                source_id = str(record.get("source_id") or "")
+                source_meta = _source_metadata(knowledge_root, source_id) if source_id else {}
+                if not _license_cleared_for_mit_distribution(record, source_meta):
                     continue
                 key = (str(path.resolve()), json.dumps(record, ensure_ascii=False, sort_keys=True))
                 if key not in seen:
@@ -137,7 +160,7 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
     if script_profile == "kaishu":
         registry_path = (
             repo_root / "layer2_notation" / "notation_system" / "taxonomy"
-            / "work" / "stroke_types" / "kaishu.json"
+            / "stroke" / "work" / "stroke_types" / "kaishu.json"
         )
         registry = _read_json(registry_path) or {}
         concepts = registry.get("concepts", [])
@@ -173,11 +196,11 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
 def _load_component_registry(script_profile: str, repo_root: Path) -> dict[str, Any]:
     """Load a script-specific candidate vocabulary, never a glyph decomposition."""
     registry_files = {
-        "kaishu": "kaishu_component_registry_v1.1.json",
-        "xingshu": "xingshu_component_registry_v1.0.json",
-        "lishu": "lishu_component_registry_v1.0.json",
-        "caoshu": "caoshu_component_registry_v1.0.json",
-        "zhuanshu": "zhuanshu_component_registry_v1.0.json",
+        "kaishu": "supporting/script_catalogues/kaishu/kaishu_component_registry_v1.1.json",
+        "xingshu": "supporting/script_catalogues/xingshu/xingshu_component_registry_v1.0.json",
+        "lishu": "supporting/script_catalogues/lishu/lishu_component_registry_v1.0.json",
+        "caoshu": "supporting/script_catalogues/caoshu/caoshu_component_registry_v1.0.json",
+        "zhuanshu": "supporting/script_catalogues/zhuanshu/zhuanshu_component_registry_v1.0.json",
     }
     filename = registry_files.get(script_profile)
     if not filename:

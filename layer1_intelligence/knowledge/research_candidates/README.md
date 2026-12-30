@@ -18,6 +18,7 @@ A candidate can be promoted only after:
 
 Do not slice a candidate whole-character sequence into component sequences and then cite those slices as independent component evidence. Such slicing is useful only as a diagnostic hypothesis.
 
-## Current dossier
+## Current dossiers
 
 - `kaishu_libaijingyesi_unresolved_character_candidates_v0.1.json`: research candidates for 静、疑、霜、望. All sequence and decomposition claims remain unpromoted.
+- `annotations/five_script_exemplar_annotation_batch_01.json`: cross-script metadata/annotation research batch. It is not a canonical Layer-2 score or taxonomy and remains outside active resolver search roots.

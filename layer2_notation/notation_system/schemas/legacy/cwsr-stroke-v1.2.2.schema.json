@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-stroke-v1.2.2.schema.json",
+  "title": "CWSR Stroke Occurrence",
+  "description": "Reusable stroke-level occurrence schema with WORK, RHYTHM and PERFORMANCE.",
+  "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/strokeOccurrence"
+}

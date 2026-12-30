@@ -1,11 +1,11 @@
 {
   "taxonomy_system": "CWSR",
   "domain": "WORK",
-  "taxonomy_version": "0.1.0-draft",
+  "taxonomy_version": "0.1.1-draft",
   "status": "PROPOSED",
   "notation_version": "0.2.0",
   "domain_definition": "Concepts describing the observable organization, form, spatial relations and visible properties of a written work. A visible trace does not establish its unique physical cause.",
-  "scope_axis_ref": "../shared/scopes.json",
+  "scope_axis_ref": "shared/scopes.json",
   "script_profiles": {
     "status": "PROVISIONAL_SOURCE_SUPPORTED",
     "directory": "script_profiles/",
@@ -21,52 +21,77 @@
   },
   "concept_files": [
     {
-      "path": "core_concepts.json",
+      "path": "shared/work/core_concepts.json",
       "role": "core_concepts",
-      "concept_count": 16
+      "concept_count": 13
     },
     {
-      "path": "stroke_forms.json",
+      "path": "character/work/core_concepts.json",
+      "role": "core_concepts",
+      "concept_count": 3
+    },
+    {
+      "path": "shared/work/stroke_forms.json",
       "role": "stroke_forms",
-      "concept_count": 27
+      "concept_count": 8
     },
     {
-      "path": "components.json",
+      "path": "stroke/work/stroke_forms.json",
+      "role": "stroke_forms",
+      "concept_count": 19
+    },
+    {
+      "path": "character/work/components.json",
       "role": "components",
       "concept_count": 12
     },
     {
-      "path": "character_structure.json",
+      "path": "character/work/character_structure.json",
       "role": "character_structure",
       "concept_count": 31
     },
     {
-      "path": "line_composition.json",
+      "path": "line/work/line_composition.json",
       "role": "line_composition",
       "concept_count": 18
     },
     {
-      "path": "page_composition.json",
+      "path": "page/work/page_composition.json",
       "role": "page_composition",
       "concept_count": 20
     },
     {
-      "path": "whole_work.json",
+      "path": "whole/work/whole_work.json",
       "role": "whole_work",
       "concept_count": 6
     },
     {
-      "path": "stroke_types/kaishu.json",
+      "path": "stroke/work/stroke_types/kaishu.json",
       "role": "script_specific_stroke_types",
       "concept_count": 32
     },
     {
-      "path": "spatial_geometry.json",
+      "path": "character/work/spatial_geometry.json",
       "role": "spatial_geometry_and_grids",
-      "concept_count": 11
+      "concept_count": 7
+    },
+    {
+      "path": "shared/work/spatial_geometry.json",
+      "role": "spatial_geometry_and_grids",
+      "concept_count": 3
+    },
+    {
+      "path": "stroke/work/spatial_geometry.json",
+      "role": "spatial_geometry_and_grids",
+      "concept_count": 1
+    },
+    {
+      "path": "character/work/character_analysis_models.json",
+      "role": "character_analysis_models",
+      "concept_count": 6
     }
   ],
-  "concept_count": 173,
+  "concept_count": 179,
   "governance": {
     "concept_owns_optional_symbol": true,
     "standalone_symbol_registry": false,
@@ -105,11 +130,13 @@
     }
   },
   "stroke_types": {
-    "directory": "stroke_types/",
+    "directory": "stroke/work/stroke_types/",
     "status": "PROPOSED",
     "catalogue_files": {
-      "kaishu": "stroke_types/kaishu.json"
+      "kaishu": "stroke/work/stroke_types/kaishu.json"
     },
-    "description": "Script-specific canonical stroke-type concepts. Keep these distinct from qualitative script profiles and shared cross-script stroke families."
-  }
+    "description": "Script-specific canonical stroke-type concepts. Keep these distinct from qualitative script profiles and shared cross-script stroke families.",
+    "path_base": "taxonomy_root"
+  },
+  "concept_file_path_base": "taxonomy_root"
 }

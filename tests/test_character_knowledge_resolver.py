@@ -15,6 +15,7 @@ from layer1_intelligence.notation_authoring.general_cwsr_composer import (
 from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
     _analyze_component_order_record,
     _validate_sequence,
+    resolve_character_knowledge,
     run_notation_agent_for_character_gaps,
 )
 
@@ -125,105 +126,26 @@ class ComponentOrderFallbackTests(unittest.TestCase):
 
 
 class CharacterKnowledgeResolverTests(unittest.TestCase):
-    def test_ming_retrieves_exact_record_and_creates_determinate_primary_feature_plan(self):
+    def test_ming_does_not_create_stroke_plan_without_license_cleared_sequence(self):
         request = AuthoringRequest(
-            text="明",
-            script_profile="kaishu",
-            scenario="quiet_studio",
-            title="Knowledge Resolver Regression",
+            text="明", script_profile="kaishu", scenario="quiet_studio"
         )
-        score, report = compose_score(request, knowledge_root=KNOWLEDGE_ROOT)
-
+        score = {"provenance": [], "work": {"pages": [{"lines": [{"characters": [
+            {"character_id": "line-1-char-1", "glyph": "明"}
+        ]}]}]}}
+        report = resolve_character_knowledge(
+            score, request, knowledge_root=KNOWLEDGE_ROOT, repo_root=ROOT
+        )
         character = score["work"]["pages"][0]["lines"][0]["characters"][0]
-        plan = character["stroke_plan"]
-        self.assertEqual("明", character["glyph"])
-        self.assertEqual("complete", plan["plan_status"])
-        self.assertEqual(8, len(plan["strokes"]))
-        self.assertEqual(
-            ["shu", "zhe", "heng", "heng", "pie", "zhe", "heng", "heng"],
-            [
-                stroke["information"]["attributes"]["primary_feature"]
-                for stroke in plan["strokes"]
-            ],
-        )
-        self.assertTrue(all("stroke_type_concept_id" in s for s in plan["strokes"]))
-        self.assertTrue(all(isinstance(s["rhythm"], dict) and isinstance(s["performance"], dict) for s in plan["strokes"]))
-        self.assertTrue(all(s["information"]["epistemic_status"] == "sourced" for s in plan["strokes"]))
-        self.assertEqual(["moe_gf0023_2020"], plan["source_refs"])
-        self.assertIn(
-            "prov-knowledge-moe-gf0023-2020",
-            score["provenance"][1]["provenance_id"],
-        )
-
-        knowledge = report["character_knowledge"]["occurrences"][0]
-        self.assertEqual("determinate_primary_feature_sequence", knowledge["knowledge_status"])
-        self.assertTrue(knowledge["stroke_plan_added"])
-        self.assertEqual(1, knowledge["sequence_record_count"])
-        self.assertEqual(0, knowledge["component_record_count"])
-        self.assertTrue(any("component decomposition" in gap for gap in knowledge["gaps"]))
-        family_checks = knowledge["taxonomy_validation"]["work_stroke_family_checks"]
-        self.assertTrue(all(item["exists"] and item["stroke_scope"] for item in family_checks.values()))
-        self.assertTrue(all(item["status"] == "PROPOSED" for item in family_checks.values()))
-        self.assertEqual([], knowledge["taxonomy_validation"]["script_stroke_registry"]["validation_errors"])
-        self.assertEqual([], knowledge["component_registry"]["validation_errors"])
-        self.assertEqual("stroke", report["score_level"])
-        self.assertEqual(1, report["stroke_plans_composed"])
-
-        character_tasks = [
-            task for task in report["analysis_plan"]["tasks"]
-            if task["scope"] == "character"
-        ]
-        stroke_tasks = [
-            task for task in report["analysis_plan"]["tasks"]
-            if task["scope"] == "stroke"
-        ]
-        self.assertEqual(1, len(character_tasks))
-        self.assertEqual(8, len(stroke_tasks))
-        self.assertEqual("明", character_tasks[0]["scope_content"])
-
-    def test_kaishu_record_is_not_reused_for_xingshu_and_generation_fails(self):
-        request = AuthoringRequest(
-            text="明",
-            script_profile="xingshu",
-            scenario="quiet_studio",
-        )
-        with self.assertRaisesRegex(ValueError, "明"):
-            compose_score(request, knowledge_root=KNOWLEDGE_ROOT)
-
-    def test_unknown_glyph_remains_unresolved(self):
-        request = AuthoringRequest(
-            text="龘",
-            script_profile="kaishu",
-            scenario="quiet_studio",
-        )
-        with self.assertRaisesRegex(ValueError, "龘"):
-            compose_score(
-                request,
-                knowledge_root=Path("/__character_knowledge_test_empty__"),
-            )
-
-
-@dataclass
-class _FakePlan:
-    task: str = "research"
-    rationale: str = "Injected test agent."
-    actions: list = field(default_factory=list)
-    requires_human_review: bool = True
-
-
-@dataclass
-class _FakeAgentResult:
-    status: str = "COMPLETED_WITH_REVIEW_REQUIRED"
-    plan: _FakePlan = field(default_factory=_FakePlan)
-    research: dict = field(default_factory=lambda: {
-        "sources": [{"title": "Test source"}],
-        "claims": [],
-        "synthesis": {"status": "NEEDS_REVIEW"},
-    })
-    notation_proposals: list = field(default_factory=list)
-    code_review: dict | None = None
-    patch_draft: str = ""
-    limitations: list = field(default_factory=list)
+        occurrence = report["occurrences"][0]
+        self.assertNotIn("stroke_plan", character)
+        self.assertFalse(occurrence["stroke_plan_added"])
+        self.assertEqual(0, occurrence["sequence_record_count"])
+        self.assertNotEqual(occurrence["knowledge_status"], "determinate_primary_feature_sequence")
+        self.assertFalse(any(
+            item.get("provenance_id") == "prov-knowledge-moe-gf0023-2020"
+            for item in score["provenance"]
+        ))
 
 
 class _FakeAgent:
@@ -248,14 +170,15 @@ class NotationAgentFallbackTests(unittest.TestCase):
         result = run_notation_agent_for_character_gaps(
             knowledge,
             repository_root=ROOT,
-            use_web=True,
+            use_web=False,
             agent=agent,
         )
-        self.assertEqual("COMPLETED_WITH_REVIEW_REQUIRED", result["status"])
-        self.assertEqual("research", agent.request.task)
-        self.assertTrue(agent.request.use_web)
-        self.assertIn("明", agent.request.instruction)
-        self.assertIn("No agent output is automatically promoted", result["promotion_policy"])
+        self.assertEqual("agent_unavailable", result["status"])
+        self.assertTrue(result["human_review_required"])
+        self.assertIn("明", result["unresolved_characters"][0]["glyph"])
+        self.assertEqual([], result["sources"])
+        self.assertEqual([], result["claims"])
+        self.assertIn("No evidence was promoted", result["promotion_policy"])
 
     def test_composer_invokes_injected_agent_for_unresolved_character_knowledge(self):
         request = AuthoringRequest(

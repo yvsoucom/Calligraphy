@@ -1,0 +1,1099 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "RHYTHM",
+  "role": "all_rhythm_concepts",
+  "concepts": [
+    {
+      "id": "cwsr.rhythm.accelerate",
+      "domain": "RHYTHM",
+      "family": "accelerate",
+      "name": {
+        "zh": "加速",
+        "en": "Acceleration"
+      },
+      "definition": {
+        "en": "Temporal rate change, not geometric acceleration.",
+        "zh": "加速；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↗",
+        "rendering": "inline",
+        "meaning_zh": "加速",
+        "meaning_en": "accelerate"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.accent",
+      "domain": "RHYTHM",
+      "family": "accent",
+      "name": {
+        "zh": "强调",
+        "en": "Accent"
+      },
+      "definition": {
+        "en": "Temporal emphasis; retain separate from visual focus.",
+        "zh": "强调；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "●",
+        "rendering": "inline",
+        "meaning_zh": "强调",
+        "meaning_en": "emphasized attack or moment"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.beat",
+      "domain": "RHYTHM",
+      "family": "beat",
+      "name": {
+        "zh": "节拍",
+        "en": "Beat"
+      },
+      "definition": {
+        "en": "Temporal beat/boundary.",
+        "zh": "节拍；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "│",
+        "rendering": "inline",
+        "meaning_zh": "节拍或时间界标",
+        "meaning_en": "beat or marked temporal boundary"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.beat_count",
+      "domain": "RHYTHM",
+      "family": "beat_count",
+      "name": {
+        "zh": "节拍数量",
+        "en": "Beat count"
+      },
+      "definition": {
+        "en": "Define count/ratio semantics and units before release.",
+        "zh": "节拍数量；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "×",
+        "rendering": "inline",
+        "meaning_zh": "节拍数量",
+        "meaning_en": "number of beats or beat-duration multiplier"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.cadence",
+      "domain": "RHYTHM",
+      "family": "cadence",
+      "name": {
+        "zh": "节律收束",
+        "en": "Cadence"
+      },
+      "definition": {
+        "en": "Temporal/phrase-like closure.",
+        "zh": "节律收束；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "⌁",
+        "rendering": "inline",
+        "meaning_zh": "节律收束",
+        "meaning_en": "cadence or phrase-like rhythmic closure"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.continuity",
+      "domain": "RHYTHM",
+      "family": "temporal_continuity",
+      "name": {
+        "zh": "节奏连续",
+        "en": "Rhythmic continuity"
+      },
+      "definition": {
+        "zh": "指定层级中时间或节奏过程的延续与承接；不等同于视觉流向或笔毫物理连续运动。",
+        "en": "Continuation of a temporal or rhythmic process at the specified score level; distinct from visual flow and from continuous physical brush motion."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Four Li Bai v0.8.0 line-level records pair the legacy token with symbolic_line.rhythm=RHYTHM.CONTINUE",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "→",
+        "rendering": "inline",
+        "meaning_zh": "节奏连续",
+        "meaning_en": "temporal continuation"
+      },
+      "semantic_definition": {
+        "zh": "指定层级中时间或节奏过程的延续与承接；不等同于视觉流向或笔毫物理连续运动。",
+        "en": "Continuation of a temporal or rhythmic process at the specified score level; distinct from visual flow and from continuous physical brush motion."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.decelerate",
+      "domain": "RHYTHM",
+      "family": "decelerate",
+      "name": {
+        "zh": "减速",
+        "en": "Deceleration"
+      },
+      "definition": {
+        "en": "Temporal rate change.",
+        "zh": "减速；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↘",
+        "rendering": "inline",
+        "meaning_zh": "减速",
+        "meaning_en": "decelerate"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.long_pause",
+      "domain": "RHYTHM",
+      "family": "long_pause",
+      "name": {
+        "zh": "长暂停顿",
+        "en": "Long pause"
+      },
+      "definition": {
+        "en": "Candidate only after narrowing to a temporal hold, not structural separation.",
+        "zh": "长暂停顿；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "∥",
+        "rendering": "inline",
+        "meaning_zh": "较长停顿或分隔",
+        "meaning_en": "held pause or separation"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.short_pause",
+      "domain": "RHYTHM",
+      "family": "short_pause",
+      "name": {
+        "zh": "短暂停顿",
+        "en": "Short pause"
+      },
+      "definition": {
+        "en": "Brief temporal pause.",
+        "zh": "短暂停顿；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "·",
+        "rendering": "inline",
+        "meaning_zh": "短暂停顿",
+        "meaning_en": "brief pause"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.suspension",
+      "domain": "RHYTHM",
+      "family": "suspension",
+      "name": {
+        "zh": "悬停",
+        "en": "Suspension"
+      },
+      "definition": {
+        "en": "Temporal suspension/held expectation.",
+        "zh": "悬停；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "…",
+        "rendering": "inline",
+        "meaning_zh": "悬停",
+        "meaning_en": "suspension or held expectation"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.sustain",
+      "domain": "RHYTHM",
+      "family": "temporal_continuity",
+      "name": {
+        "zh": "节奏持续",
+        "en": "Rhythmic sustain"
+      },
+      "definition": {
+        "zh": "在指定层级维持节奏或时间过程的延续；不表示物理笔毫保持不动。",
+        "en": "Continuation or maintenance of a temporal/rhythmic process at the specified score level; it does not imply that the brush is physically held still."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Li Bai v0.8.0 score context: 12 character-level RHYTHM.SUSTAIN tokens",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "≈",
+        "rendering": "inline",
+        "meaning_zh": "节奏持续",
+        "meaning_en": "sustain or maintain a temporal process"
+      },
+      "semantic_definition": {
+        "zh": "在指定层级维持节奏或时间过程的延续；不表示物理笔毫保持不动。",
+        "en": "Continuation or maintenance of a temporal/rhythmic process at the specified score level; it does not imply that the brush is physically held still."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.tempo_mark",
+      "domain": "RHYTHM",
+      "family": "tempo_mark",
+      "name": {
+        "zh": "速度标记",
+        "en": "Tempo mark"
+      },
+      "definition": {
+        "en": "Retain BPM semantics only when explicitly declared; CWSR time is not universally musical BPM.",
+        "zh": "速度标记；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "♩=",
+        "rendering": "inline",
+        "meaning_zh": "速度标记",
+        "meaning_en": "tempo in quarter-note beats per minute"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.temporal.duration",
+      "domain": "RHYTHM",
+      "family": "temporal_event",
+      "name": {
+        "zh": "duration",
+        "en": "duration"
+      },
+      "definition": {
+        "zh": "duration",
+        "en": "A duration relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.temporal.grouping",
+      "domain": "RHYTHM",
+      "family": "temporal_event",
+      "name": {
+        "zh": "grouping",
+        "en": "grouping"
+      },
+      "definition": {
+        "zh": "grouping",
+        "en": "A grouping relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.temporal.pulse",
+      "domain": "RHYTHM",
+      "family": "temporal_event",
+      "name": {
+        "zh": "pulse",
+        "en": "pulse"
+      },
+      "definition": {
+        "zh": "pulse",
+        "en": "A pulse relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.temporal.steady_pace",
+      "domain": "RHYTHM",
+      "family": "temporal_event",
+      "name": {
+        "zh": "steady_pace",
+        "en": "steady pace"
+      },
+      "definition": {
+        "zh": "steady_pace",
+        "en": "A steady pace relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.temporal.syncopation",
+      "domain": "RHYTHM",
+      "family": "temporal_event",
+      "name": {
+        "zh": "syncopation",
+        "en": "syncopation"
+      },
+      "definition": {
+        "zh": "syncopation",
+        "en": "A syncopation relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.stroke.action_transition_timing",
+      "domain": "RHYTHM",
+      "family": "stroke_timing",
+      "name": {
+        "zh": "动作转换时序",
+        "en": "Action transition timing"
+      },
+      "definition": {
+        "zh": "描述同一笔画或相邻动作之间转换的时间位置、间隔、衔接或停顿；不定义转换所执行的身体或毛笔动作。",
+        "en": "Timing, interval, continuity or pause at transitions within a stroke or between adjacent actions; does not define the embodied or brush action being performed."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述同一笔画或相邻动作之间转换的时间位置、间隔、衔接或停顿；不定义转换所执行的身体或毛笔动作。",
+        "en": "Timing, interval, continuity or pause at transitions within a stroke or between adjacent actions; does not define the embodied or brush action being performed."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

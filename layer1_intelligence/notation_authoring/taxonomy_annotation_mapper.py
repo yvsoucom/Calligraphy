@@ -11,9 +11,11 @@ from __future__ import annotations
 from typing import Any
 
 try:
-    from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies
+    from layer2_notation.notation_system.validation.taxonomy_loader import (
+        build_portable_concept_reference, load_all_domain_taxonomies,
+    )
 except ImportError:
-    from taxonomy_loader import load_all_domain_taxonomies
+    from taxonomy_loader import build_portable_concept_reference, load_all_domain_taxonomies
 
 
 SCOPE_ALIASES = {"whole_artwork": "whole_work"}
@@ -81,6 +83,9 @@ def apply_explicit_taxonomy_annotations(
             skipped.append({"finding_id": finding_id, "reason": "unknown_taxonomy_concept", "concept_id": concept_id})
             continue
         concept_domain, concept = resolved
+        concept_ref = build_portable_concept_reference(
+            concept_domain, concept, str(taxonomies[concept_domain].get("taxonomy_version") or "UNPINNED")
+        )
         if concept_domain != domain or concept.get("domain") != domain:
             skipped.append({"finding_id": finding_id, "reason": "wrong_taxonomy_domain", "concept_id": concept_id})
             continue
@@ -100,14 +105,14 @@ def apply_explicit_taxonomy_annotations(
         annotation_id = f"ann-{safe_id or 'finding'}"
         if domain == "WORK":
             annotation = {
-                "annotation_id": annotation_id, "concept_id": concept_id,
+                "annotation_id": annotation_id, "concept_id": concept_id, "concept_ref": concept_ref,
                 "value": value, "notes": finding.get("claim", ""),
                 "source_refs": refs, "provenance_refs": provenance_refs,
             }
             target = node.setdefault("work_concept_annotations", [])
         elif domain == "RHYTHM":
             annotation = {
-                "annotation_id": annotation_id, "concept_id": concept_id,
+                "annotation_id": annotation_id, "concept_id": concept_id, "concept_ref": concept_ref,
                 "value": value, "temporal_role": mapping.get("temporal_role", "unknown"),
                 "notes": finding.get("claim", ""),
                 "source_refs": refs, "provenance_refs": provenance_refs,
@@ -122,7 +127,7 @@ def apply_explicit_taxonomy_annotations(
                 skipped.append({"finding_id": finding_id, "reason": "invalid_performance_expression"})
                 continue
             annotation = {
-                "event_id": annotation_id, "concept_id": concept_id,
+                "event_id": annotation_id, "concept_id": concept_id, "concept_ref": concept_ref,
                 "target_ids": [node_id], "sequence_index": len(node.setdefault("performance", {}).setdefault("events", [])),
                 "expression": expression, "epistemic_status": "sourced",
                 "normative_status": mapping.get("normative_status", "unknown"),

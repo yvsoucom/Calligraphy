@@ -21,13 +21,22 @@ class TaxonomyAnnotationMapperTests(unittest.TestCase):
                 }]}],
             }
         }
+        def concept(concept_id, domain, scope, label):
+            return {
+                "id": concept_id, "domain": domain, "scope": [scope],
+                "status": "SOURCE_SUPPORTED" if domain == "WORK" else "PROPOSED",
+                "name": {"en": label},
+                "semantic_definition": {"en": f"Test fixture definition for {label}."},
+                "ontology": {
+                    "kind": "unresolved", "subject_area": {"en": f"Test {domain} concept"},
+                    "scope": [scope], "attributes": [], "constraints": [], "relations": [],
+                },
+                "semantic_review": {"status": "CANDIDATE", "review_required": True},
+            }
         self.taxonomies = {
-            "WORK": {"concepts": [{"id": "cwsr.work.character.structure", "domain": "WORK",
-                                   "scope": ["character"], "status": "SOURCE_SUPPORTED"}]},
-            "RHYTHM": {"concepts": [{"id": "cwsr.rhythm.line.pulse", "domain": "RHYTHM",
-                                     "scope": ["line"], "status": "PROPOSED"}]},
-            "PERFORMANCE": {"concepts": [{"id": "cwsr.performance.character.gesture", "domain": "PERFORMANCE",
-                                          "scope": ["character"], "status": "PROPOSED"}]},
+            "WORK": {"concepts": [concept("cwsr.work.character.structure", "WORK", "character", "Character structure")]},
+            "RHYTHM": {"concepts": [concept("cwsr.rhythm.line.pulse", "RHYTHM", "line", "Line pulse")]},
+            "PERFORMANCE": {"concepts": [concept("cwsr.performance.character.gesture", "PERFORMANCE", "character", "Character gesture")]},
         }
 
     def test_explicit_work_mapping_is_applied_at_exact_scope(self):

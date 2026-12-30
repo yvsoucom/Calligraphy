@@ -13,15 +13,15 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
-from jsonschema import Draft202012Validator
-
 try:
+    from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
     from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
 except ImportError:
+    from cwsr_schema_loader import build_score_validator
     from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.2.schema.json"
 
 def _canonical_contracts(
     score: dict[str, Any], *, allow_unresolved_stroke_plans: bool = False
@@ -32,25 +32,15 @@ def _canonical_contracts(
     may receive a draft whose character stroke plans are not yet resolved. In
     that analysis-only mode, remove only the character.stroke_plan carrier from
     the copied validation schema so incomplete/partial candidates can be analyzed;
-    every other v1.2.1 constraint remains active. The
+    every other active schema constraint remains active. The
     composer applies the strict, unmodified schema and semantic validator before
     it can save or return a successful notation instance.
     """
-    if not SCHEMA_PATH.is_file():
-        raise FileNotFoundError(f"Active CWSR v1.2.1 schema is missing: {SCHEMA_PATH}")
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    if allow_unresolved_stroke_plans:
-        # Character nodes are factored into the canonical reusable $defs.character.
-        # Keep stroke_plan legal but unconstrained in this analysis-only pass so
-        # partial candidates can be inspected. The strict composer/save gate
-        # validates the complete plan against the untouched canonical schema.
-        character_schema = schema["$defs"]["character"]
-        character_schema["required"] = [
-            field for field in character_schema.get("required", [])
-            if field != "stroke_plan"
-        ]
-        character_schema.setdefault("properties", {})["stroke_plan"] = {}
-    Draft202012Validator(schema).validate(score)
+    version = str(score.get("schema_version", "1.2.2"))
+    validator = build_score_validator(
+        version, relax_character_stroke_plan=allow_unresolved_stroke_plans
+    )
+    validator.validate(score)
     manifest = load_taxonomy_manifest()
     taxonomies = load_all_domain_taxonomies()
     if set(manifest.get("domains", {})) != set(taxonomies):

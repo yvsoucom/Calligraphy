@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-paper-support-resource-v1.2.2.schema.json",
+  "title": "CWSR Paper and Support Resource",
+  "description": "Reusable paper/support resource schema for performance preparation.",
+  "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/paperSupportResource"
+}

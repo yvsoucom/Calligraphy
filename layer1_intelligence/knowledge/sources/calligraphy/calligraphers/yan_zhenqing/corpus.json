@@ -14,7 +14,7 @@
     "evidence": "Distinguish original stele inscriptions, later rubbings, later copies, and museum reproductions. Record scholarly disputes and rights restrictions.",
     "labels": "Do not label stroke order, pressure, speed, brush angle, or stroke trajectories from static images unless independently transcribed and reviewed.",
     "splits": "Split by entire work/source witness, never random page crops from the same rubbing across train and test. Keep at least one work or substantial section held out for generalization.",
-    "current_status": "The Met Open Access image for 顏家廟碑 has been acquired and preserved unchanged; its SHA-256 and retrieval metadata are recorded in download_report.json. A previously acquired Smithsonian F1976.26 多寶塔碑 rubbing is retained as an archival research asset, but conflicting media rights mean it is not cleared for redistribution or training. Transcription and expert review remain pending. Historical transmission/authenticity questions for 顏家廟碑 remain explicit.",
+    "current_status": "The Met Open Access image for 顏家廟碑 has been acquired and preserved unchanged; its SHA-256 and retrieval metadata are recorded in download_report.json. A previously acquired Smithsonian F1976.26 多寶塔碑 image was removed from the repository because conflicting media rights could not be resolved; the record remains metadata-only. Transcription and expert review remain pending. Historical transmission/authenticity questions for 顏家廟碑 remain explicit.",
     "historical_attribution": "Institutional attribution and historical authenticity are separate fields. Preserve material scholarly disputes; do not upgrade an institutional attribution to definitive autograph status."
   },
   "works": [
@@ -67,7 +67,7 @@
       "source_page": "https://asia-archive.si.edu/object/F1976.26/",
       "image_id": "FS-5763_04",
       "download_url": "https://ids.si.edu/ids/deliveryService?id=FS-5763_04&max=1200",
-      "license": "UNRESOLVED: the archived object page displays both CC0 1.0 and Usage Conditions Apply; current collection page also says Usage Conditions Apply. Do not download for repository redistribution until the individual media rights are clarified.",
+      "license": "UNRESOLVED: Smithsonian object/media rights labels conflict; local asset removed. Reacquire only if exact media is confirmed CC0 or otherwise cleared.",
       "rights_page": "https://asia.si.edu/research/research-resources/image-services-and-permissions/",
       "attribution": "The Duobao Pagoda Stele in standard script, Freer Gallery of Art Collection, Smithsonian National Museum of Asian Art, F1976.26.",
       "download_allowed": false,
@@ -77,13 +77,12 @@
         "The inscription is dated 752; the available image is a 20th-century rubbing, not the Tang original or an autograph sheet.",
         "The Smithsonian object page presents conflicting rights labels. The specific image must not be treated as cleared solely because one part of the archived page mentions CC0."
       ],
-      "local_asset": {
-        "path": "works/duobao_pagoda_stele/images/duobao_pagoda_stele.jpg",
-        "retrieval_date_utc": "2026-12-11T19:44:30.774658+00:00",
-        "bytes": 251995,
+      "local_asset": null,
+      "removed_asset_audit": {
+        "former_path": "works/duobao_pagoda_stele/images/duobao_pagoda_stele.jpg",
         "sha256": "b88221fa24084d059bb9956fab7a144b8f003e173dc40cc82df8967fa8067707",
-        "status": "previously_acquired_archival_only_rights_review_required",
-        "redistribution_status": "blocked_pending_individual_media_rights_review"
+        "bytes": 251995,
+        "reason": "Conflicting Smithsonian media rights; removed from MIT-only repository pending exact asset clearance."
       }
     },
     {

@@ -1,0 +1,104 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "PERFORMANCE",
+  "role": "all_performance_concepts",
+  "concepts": [
+    {
+      "id": "cwsr.performance.brush.entry_method",
+      "domain": "PERFORMANCE",
+      "family": "brush_method",
+      "name": {
+        "zh": "起笔方法",
+        "en": "Brush entry method"
+      },
+      "definition": {
+        "zh": "描述毛笔进入笔画时的身体与笔锋操作方式，例如藏锋、露锋等；应记录为有证据支持的动作或意图，不由起笔外观反向唯一推断。",
+        "en": "Describes embodied brush and tip operations at stroke entry, such as concealed or exposed entry. Record as evidenced action or intention; do not infer it uniquely from the visible start shape."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述毛笔进入笔画时的身体与笔锋操作方式，例如藏锋、露锋等；应记录为有证据支持的动作或意图，不由起笔外观反向唯一推断。",
+        "en": "Describes embodied brush and tip operations at stroke entry, such as concealed or exposed entry. Record as evidenced action or intention; do not infer it uniquely from the visible start shape."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.performance.brush.finishing_method",
+      "domain": "PERFORMANCE",
+      "family": "brush_method",
+      "name": {
+        "zh": "收笔方法",
+        "en": "Brush finishing method"
+      },
+      "definition": {
+        "zh": "描述毛笔结束笔画时的操作方式，例如回锋、出锋等；应与WORK中的收笔外观分开记录。",
+        "en": "Describes the brush operation used to finish a stroke, such as returning or releasing the tip; keep distinct from the WORK-side terminal appearance."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述毛笔结束笔画时的操作方式，例如回锋、出锋等；应与WORK中的收笔外观分开记录。",
+        "en": "Describes the brush operation used to finish a stroke, such as returning or releasing the tip; keep distinct from the WORK-side terminal appearance."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

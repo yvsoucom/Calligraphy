@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-shared-structural-scopes.schema.json",
+  "title": "CWSR Shared Structural Scopes",
+  "description": "Canonical shared definitions for the five CWSR structural levels. These scopes apply across WORK, RHYTHM and PERFORMANCE and are not separate semantic domains.",
+  "type": "object",
+  "required": [
+    "resource",
+    "version",
+    "scope_axis"
+  ],
+  "properties": {
+    "resource": {
+      "const": "CWSR shared scope axis"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope_axis": {
+      "type": "array",
+      "items": {
+        "$ref": "cwsr-semantic-core.schema.json#/$defs/structuralScope"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

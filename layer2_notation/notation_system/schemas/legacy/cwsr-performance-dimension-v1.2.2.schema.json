@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-performance-dimension-v1.2.2.schema.json",
+  "title": "CWSR PERFORMANCE Dimension",
+  "description": "Reusable PERFORMANCE structure, including events, preparation and resources.",
+  "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/performanceDimension"
+}
