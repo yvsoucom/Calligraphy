@@ -5,7 +5,9 @@
   "required": [
     "id",
     "title_zh",
-    "calligrapher_id"
+    "calligrapher_id",
+    "title_representations",
+    "creator_entity_ref"
   ],
   "properties": {
     "id": {
@@ -14,10 +16,12 @@
     },
     "title_zh": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Deprecated legacy title string. title_representations is authoritative."
     },
     "title_en": {
-      "type": "string"
+      "type": "string",
+      "description": "Deprecated legacy title string. title_representations is authoritative."
     },
     "calligrapher_id": {
       "type": "string"
@@ -98,7 +102,8 @@
       "type": "array",
       "items": {
         "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
-      }
+      },
+      "minItems": 1
     },
     "creator_entity_ref": {
       "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
