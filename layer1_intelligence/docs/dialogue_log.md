@@ -121,3 +121,44 @@ Each domain subdirectory contains its level-specific schema(s). Filenames are il
 CWSR is a 5 × 3 schema matrix: five structural levels, each with three independent domain-specific schema families. The shared directory provides reusable technical and semantic primitives only. This makes each domain's meaning explicit at each level and prevents a generic cross-level schema from flattening important differences.
 
 The user requested that this architecture discussion be saved and that schema directories be reorganized accordingly. Implementation remains on research/three-layer-agi; master must remain untouched. This record does not claim that any directory move or schema mutation has already occurred.
+
+
+## 2026-12-30 — Entity ontology integration and CI validation
+
+Implementation continued under the user's approval. The current reusable semantic core now requires ontology for entity identities, entity references and shared structural classes; ontology kinds include `individual` as distinct from `class`.
+
+### Entity and scope integration completed
+
+- Shared scopes v1.2.0 now give stroke, character, line, page and whole_work multilingual definitions, a class ontology, explicit applicability across WORK/RHYTHM/PERFORMANCE, and typed parent-scope relations. The five-level chain is explicit: stroke → character → line → page → whole_work.
+- Canonical CJK character schema now requires an ontology-backed `entity_semantics` record. The Layer-1 Unihan importer emits a per-character identity, glyph representation, individual ontology, Unicode-codepoint attribute, source evidence and an explicit boundary between graphemic identity and language-specific reading/meaning/glyph variants.
+- Component entity schema now requires ontology-backed entity semantics; its test fixture was updated accordingly.
+- All six calligrapher entity records now contain entity identity, names, ontology, provisional status and catalogue-record evidence. Calligrapher catalogue names use typed multilingual representations.
+- All nine calligraphy work/source-witness records now contain ontology-backed entity identity, title representations, a typed creator reference with ontology and labels, and an explicit catalogue-attribution relation. The relation does not claim independent proof of authenticity or authorship.
+- The Layer-1 calligrapher and work schemas require their entity semantics; the work schema correctly permits a null `existing_asset` where no local asset is available.
+- Portable entity references now require ontology as well as identity definition and labels. Portable concept references carry semantic review status and review-required state.
+
+### Score and CRS integration
+
+- CWSR score schemas accept portable concept references for WORK/RHYTHM/PERFORMANCE annotations and stroke-type concepts, plus shared structural-scope references and canonical character/component entity references.
+- The general composer attaches portable concept references and shared structural-scope definitions to newly authored v1.2.2 scores. Historical v1.2.1 scores are not enriched with v1.2.2-only fields.
+- The semantic validator checks portable concept-reference consistency and structural-scope references against canonical taxonomy data.
+- CRS has a dedicated implementation vocabulary schema with value-level descriptions for frame kinds, geometric relation kinds, operand kinds, coordinate conventions, plan statuses and epistemic statuses. CRS validation now resolves this vocabulary locally/offline; tests compare Python enums to the vocabulary schema.
+- Layer-1 names/titles are typed representations rather than name taxonomies. The calligrapher catalogue and all current calligrapher/work records were migrated.
+
+### Validation result
+
+GitHub Actions run **52645609082** completed successfully on the branch:
+- CWSR schema and semantic conformance tests: 28 passed.
+- Layer-1 notation-authoring tests: 107 passed.
+- Full unittest suite: 285 passed, 2 skipped.
+- Overall workflow conclusion: success.
+
+Run: https://github.com/yvsoucom/Calligraphy/actions/runs/52645609082
+
+### Remaining semantic work and architecture alignment
+
+- All 248 WORK/RHYTHM/PERFORMANCE concepts have the required structured fields, but this is not semantic completion: 147 legacy definitions remain candidates only; 101 generic/short definitions are explicitly unresolved; all 248 ontology kinds remain `unresolved`; zero are expert-reviewed. Continue evidence-based domain review and author actual ontology content; do not infer from names/IDs/families/symbols.
+- The user's separately approved **level-first 5 × 3 CWSR schema architecture** is now part of the target: whole/page/line/character/stroke each own separate WORK/RHYTHM/PERFORMANCE schema families; shared contains only genuinely cross-level primitives. The current `cwsr-semantic-core.schema.json` is an interim aggregation and must be split into dedicated shared contracts (semantic core, structural scope, entity identity, name representation, typed relation, occurrence reference, evidence/provenance) during the directory migration.
+- Before moving schema files, complete the path-by-path audit of every current schema ID, transitive `$ref`, loader, validator, Composer, renderer, consumer, test and CI reference; then move/update atomically and provide crosswalks. Preserve frozen/legacy schemas.
+- The full repository-wide schema integration is not yet complete. Other Layer-1 learning/feedback/source vocabularies and all 15 level/domain schema families remain to be migrated/validated.
+- All changes remain on `research/three-layer-agi`; `master` remains untouched. No merge or pull request to master was made.
