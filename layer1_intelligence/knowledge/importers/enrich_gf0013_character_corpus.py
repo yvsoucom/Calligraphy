@@ -135,9 +135,11 @@ def enrich_shard(
         matched += 1
         codepoint = _codepoint(glyph)
         expected = identity.get("unicode_codepoints", [])
-        if expected != [f"{ord(glyph):04X}"]:
+        expected_record_id = f"cwsr.character.{codepoint}"
+        if expected != [f"{ord(glyph):04X}"] or record.get("record_id") != expected_record_id:
             raise ValueError(
-                f"Unicode identity mismatch for {glyph}: expected {codepoint}, got {expected}"
+                f"Unicode identity mismatch for {glyph}: expected {expected_record_id}, "
+                f"got record_id={record.get('record_id')!r}, codepoints={expected!r}"
             )
         semantics = record.get("entity_semantics")
         if not isinstance(semantics, dict):
@@ -174,7 +176,7 @@ def _atomic_write(path: Path, content: str) -> None:
 
 
 def migrate(package_path: Path, corpus_root: Path, write: bool = False) -> dict[str, Any]:
-    _, character_map, claim_map = load_package(package_path)
+    package, character_map, claim_map = load_package(package_path)
     index_path = corpus_root / "indexes" / "index.json"
     index = json.loads(index_path.read_text(encoding="utf-8"))
     wanted = {_codepoint(glyph) for glyph in character_map}
@@ -184,11 +186,11 @@ def migrate(package_path: Path, corpus_root: Path, write: bool = False) -> dict[
         raise ValueError("Layer-2 index does not map each GF 0013 glyph exactly once")
 
     paths = sorted({corpus_root / item["file"] for item in entries})
-    source_package = json.loads(package_path.read_text(encoding="utf-8"))
-    source = next(item for item in source_package["sources"] if item["source_id"] == "gf0013_2009")
+    source = next(item for item in package["sources"] if item["source_id"] == "gf0013_2009")
     total_matched = 0
     total_changed = 0
     shard_results = []
+    staged_writes: list[tuple[Path, str]] = []
 
     for path in paths:
         shard = json.loads(path.read_text(encoding="utf-8"))
