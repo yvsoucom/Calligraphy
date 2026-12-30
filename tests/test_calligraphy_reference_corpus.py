@@ -54,6 +54,21 @@ class CalligraphyReferenceCorpusTests(unittest.TestCase):
                 self.assertEqual(work["id"], work_id)
                 self.assertEqual(work["calligrapher_id"], calligrapher["id"])
 
+    def test_calligrapher_and_work_names_use_portable_representations(self) -> None:
+        catalogue = read_json(CORPUS_ROOT / "catalogues" / "calligrapher_catalogue.json")
+        for item in catalogue["calligraphers"]:
+            reps = item["name_representations"]
+            self.assertTrue(any(rep["value"] == item["name_zh"] and rep["language"] == "zh" for rep in reps))
+            self.assertTrue(any(rep["value"] == item["name_latin"] and rep["representation_kind"] == "transliteration" for rep in reps))
+            record = read_json(CORPUS_ROOT / "calligraphers" / item["id"] / "calligrapher.json")
+            self.assertEqual(record["name_representations"], reps)
+            for work_id in item["work_ids"]:
+                work = read_json(CORPUS_ROOT / "calligraphers" / item["id"] / "works" / work_id / "work.json")
+                self.assertTrue(work["title_representations"])
+                creator = work["creator_entity_ref"]
+                self.assertEqual(creator["entity_id"], item["id"])
+                self.assertEqual(creator["labels"], {"zh": item["name_zh"], "en": item["name_latin"]})
+
     def test_yan_corpus_asset_paths_and_hashes(self) -> None:
         yan_dir = CORPUS_ROOT / "calligraphers" / "yan_zhenqing"
         corpus = read_json(yan_dir / "corpus.json")
