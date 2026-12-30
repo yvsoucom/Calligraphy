@@ -1659,8 +1659,25 @@
       },
       "relations": [
         {
-          "type": "related_to",
-          "target_concept_id": "cwsr.work.stroke.visual_weight"
+          "predicate": {
+            "term": "related_to",
+            "definition": {
+              "en": "A generic association recorded by the legacy taxonomy. The precise semantic relation is not specified and must not be interpreted as a narrower relation until reviewed.",
+              "zh": "旧版分类中记录的一般关联关系。其具体语义关系尚未明确，经过审查前不得将其解释为更具体的关系类型。"
+            }
+          },
+          "target": {
+            "labels": {
+              "zh": "笔画视觉粗细",
+              "en": "Stroke visual weight"
+            },
+            "semantic_definition": {
+              "zh": "描述可见笔画呈现的纤细、适中或粗重；不是实际笔压或笔毫直径。",
+              "en": "Describes the visible thin, medium, or thick appearance of a stroke; not physical pressure or brush diameter."
+            },
+            "concept_domain": "WORK"
+          },
+          "local_target_id": "cwsr.work.stroke.visual_weight"
         }
       ],
       "semantic_definition": {
