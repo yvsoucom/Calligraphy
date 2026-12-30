@@ -1,0 +1,120 @@
+GF 2001—2001
+GB13000.1 Character Set Chinese Character Turning Stroke Standard
+GB13000.1 字符集汉字折笔规范
+
+Source page:
+Hubei Normal University, Language and Writing Committee
+https://ywb.hbnu.edu.cn/2006/0318/c1684a36753/page.htm
+
+Official Ministry of Education PDF:
+https://www.moe.gov.cn/  [Official PDF identified during retrieval; use the linked source page/reference in the conversation to open the exact document.]
+
+Document metadata
+-----------------
+Standard: GF 2001—2001
+Title: GB13000.1 字符集汉字折笔规范
+Publication date: 2001-12-19
+Implementation date: 2002-03-31
+Issuing bodies: Ministry of Education and National Language Commission
+Scope: Printed Song-style Chinese characters in the GB13000.1 character set.
+Purpose: Chinese information processing, character sorting and retrieval; also potentially useful for character education.
+
+Contents
+--------
+1. Scope
+2. Normative references
+3. Terms
+4. Classification principles for turning-stroke forms
+5. Ordering principles for turning-stroke forms
+6. Naming principles for turning-stroke forms
+7. Explanation of the GB13000.1 Character Set Chinese Character Turning-Stroke Table
+
+The standard includes a turning-stroke table, beginning on printed page 6.
+
+Core classification
+-------------------
+The standard analyzes turning-stroke forms across the 20,902-character GB13000.1 set.
+
+Five basic stroke features:
+1. 横
+2. 竖
+3. 撇
+4. 点
+5. 折
+
+Important terms:
+- 主笔形: primary stroke forms.
+- 附笔形: subordinate stroke forms.
+- 平笔笔形: 横、竖、撇、点 and their subordinate forms.
+- 折笔笔形: 折 and its subordinate forms.
+- 折点: 折、弯、钩.
+- 折数: number of turning points in a turning-stroke form.
+
+The standard distinguishes 25 turning-stroke types for printed Song-style characters. Printed Kai-style characters have one additional type, commonly called 卧钩.
+
+Turning-stroke table — provisional text transcription
+-----------------------------------------------------
+The following names were transcribed from the table. The original stroke glyphs and some OCR-derived names require verification against the scanned official table before machine ingestion.
+
+No.    Full name                         Common/short name
+5.1    横折竖                            横折
+5.2    横折撇                            横撇
+5.3    横钩                              —
+5.4    竖折横                            竖折
+5.5    竖弯横                            竖弯
+5.6    竖折提                            竖提
+5.7    撇折横                            撇折
+5.8    撇折点                            撇点
+5.9    撇钩                              撇钩
+5.10   弯竖钩                            弯钩
+5.11   斜钩                              斜钩
+5.12   横折竖折横                        横折折
+5.13   横折竖弯钩                        横折弯钩
+5.14   横折竖提                          横折提
+5.15   横折竖钩                          横折钩
+5.16   横折折钩                          横折钩
+5.17   竖折横                            竖折横
+5.18   竖折横撇                          竖折撇
+5.19   竖弯钩                            竖弯钩
+5.20   横折横折                          横折折
+5.21   横折竖横撇                        横折折撇
+5.22   横折竖弯钩                        横折弯钩
+5.23   横折撇弯钩                        横折弯钩
+5.24   竖折横钩                          竖折折钩
+5.25   横折竖横折钩                      横折折钩
+
+IMPORTANT: This is a provisional OCR/text transcription, not a verified machine-readable extraction. Several entries have similar names and the transcription may contain duplicated or inconsistent short names. Check every row, stroke glyph, and printed page locator against the original PDF before importing.
+
+Classification principles
+--------------------------
+1. Classify according to the basic stroke forms before and after the turning point.
+2. Differences in length or turning angle alone generally do not create a new type.
+3. Sort first by the number of turning points.
+4. For equal turning counts, sort by component stroke forms, following 横、竖、撇、点 order.
+5. If those are identical, sort by turning-point type: 折 before 弯 before 钩.
+
+Relevance to the Calligraphy project
+------------------------------------
+GF 2001—2001 should be treated as a source-specific stroke-feature classification, not as a complete calligraphic stroke taxonomy and not as a character-specific stroke-order database.
+
+Suggested architectural use:
+- Layer 1: preserve the original standard, table transcription, page references, extraction evidence, source metadata and review status.
+- Layer 2: map the 25 GF turning-stroke concepts to canonical WORK stroke-type concepts.
+- Layer 2: retain GF identifiers (5.1–5.25) and original names as source-specific identifiers/aliases.
+- Layer 3: consume compatible accepted stroke-type references when interpreting or rendering character records.
+
+Important distinction:
+GF 2001 classifies stroke shapes. It does not provide the complete ordered stroke sequence for every character. GF 3002—1999 is the more relevant source for character-specific stroke order.
+
+Import safeguards
+-----------------
+- Do not promote the provisional table transcription directly into canonical taxonomy.
+- Verify all 25 entries against the official PDF, including stroke glyphs and page/row locators.
+- Preserve the source standard's scope and printed-form context.
+- Compare against the existing 32 Kaishu stroke-type concepts before adding concepts; prefer a provenance-preserving mapping over duplicate taxonomy entries.
+- Record disagreements, ambiguous mappings and unresolved entries explicitly.
+- Do not infer brush movement, pressure, speed or calligraphic intent from this printed-stroke classification.
+
+Retrieval note
+--------------
+This text file records the web content retrieved and summarized in the conversation. It is not a substitute for the official standard or a verified full-text transcription. The university source page and official PDF should be retained as the authoritative references.
