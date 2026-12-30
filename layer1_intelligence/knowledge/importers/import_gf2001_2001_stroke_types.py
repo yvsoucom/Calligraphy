@@ -58,7 +58,7 @@ def validate_source(source: dict[str, Any]) -> list[str]:
             errors.append(f"entries[{index}] must be an object")
             continue
         number = row.get("source_entry_number")
-        if not isinstance(number, str) or not re.fullmatch(r"5\\.(?:[1-9]|1[0-9]|2[0-5])", number):
+        if not isinstance(number, str) or not re.fullmatch(r"5\.(?:[1-9]|1[0-9]|2[0-5])", number):
             errors.append(f"entries[{index}] has invalid source_entry_number")
         elif number in seen_numbers:
             errors.append(f"duplicate source entry number: {number}")
