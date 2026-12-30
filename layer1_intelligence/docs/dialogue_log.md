@@ -208,3 +208,61 @@ The next implementation unit is to split the existing monolithic reusable defini
 Before moving or retiring any flat support schema, trace all schema IDs and transitive references plus loader/validator, Composer, renderer, stored score, test, documentation and CI consumers. Preserve stable public schema IDs where possible; where a canonical path changes, provide explicit local resolver mappings/crosswalks so the historical identifiers continue to resolve offline. Keep the v1.2.2 top-level schema in place and change only its references/composition as required by the new modules. Move a file to `legacy/` only after this usage and compatibility analysis demonstrates that it is no longer an active authority.
 
 No production schema files, loader, Composer, renderer, data instances or tests were changed in this audit checkpoint. This is deliberate: the existing reusable library intermixes all five levels and all three domains, so a directory-only move or superficial wrapper duplication would create the appearance of compliance without implementing the approved architecture. Continue with the semantic split and dependency crosswalk before atomic path migration; then validate schema closure, v1.2.1/v1.2.2 score fixtures, Composer, renderer and CI.
+
+
+## 2026-12-30 — CWSR v1.2.2 level-first 5×3 schema decomposition implemented
+
+The user approved implementation and requested that this discussion be saved. The implementation was completed on `research/three-layer-agi`; `master` was not changed.
+
+### Active schema architecture
+
+- Kept `layer2_notation/notation_system/schemas/cwsr-score-v1.2.2.schema.json` at its existing top-level path and preserved its public `$id`. It remains the score entry/validation schema.
+- Added fifteen distinct active modules under the level-first matrix:
+  - `whole/{work,rhythm,performance}/`
+  - `page/{work,rhythm,performance}/`
+  - `line/{work,rhythm,performance}/`
+  - `character/{work,rhythm,performance}/`
+  - `stroke/{work,rhythm,performance}/`
+- Added `shared/cwsr-v1.2.2-primitives.schema.json` for reusable cross-level atomic contracts and `shared/cwsr-v1.2.2-structure.schema.json` for the five-level hierarchy/composition. Shared contains no generic WORK, RHYTHM or PERFORMANCE collection schema.
+- Structural composition is whole work → page → line → character → stroke. Each node declares its full composed property set and validates the WORK module plus its level-specific RHYTHM and PERFORMANCE schemas. WORK fields are distinct by level; RHYTHM modules constrain event scopes to the relevant structural boundary; PERFORMANCE modules are attached to their containing occurrence.
+- The top-level v1.2.2 schema now references the shared structure, whole-level RHYTHM/PERFORMANCE modules, and shared primitive IDs. Its entry path and ID remain unchanged. The composer and PDF renderer APIs were not rewritten; they continue to use the same public entry schema.
+
+### Superseded support schemas and compatibility
+
+Moved the nine superseded flat v1.2.2 support schemas into `schemas/legacy/` without changing their contents or `$id` values:
+
+- `cwsr-score-reusable-v1.2.2.schema.json`
+- `cwsr-whole-work-v1.2.2.schema.json`
+- `cwsr-page-v1.2.2.schema.json`
+- `cwsr-line-v1.2.2.schema.json`
+- `cwsr-character-occurrence-v1.2.2.schema.json`
+- `cwsr-stroke-v1.2.2.schema.json`
+- `cwsr-work-dimension-v1.2.2.schema.json`
+- `cwsr-rhythm-dimension-v1.2.2.schema.json`
+- `cwsr-performance-dimension-v1.2.2.schema.json`
+
+The offline loader now recursively discovers schemas, including nested active modules and legacy resources. Original archived IDs remain registered so existing external references and historical consumers can still resolve locally. v1.2.1 remains frozen and supported. The loader's analysis-only relaxed stroke-plan mode was updated to target the new structural schema.
+
+Updated the schema README and loader regression tests. The loader test now checks local resolution of all fifteen active module IDs and the archived reusable-schema ID.
+
+### Implementation commits
+
+- `f1d9a28c7cc8a4bfa481a8f0d69eb2c89f417d4f` — initial 5×3 decomposition, entry references, loader recursion, archive moves, README and tests.
+- `78b23157d082977b05a5c86df78f39a520b9f7b0` — fixed shared reference closure.
+- `3470c3c373ffe7b53b55b792570db44364845981` — explicit composed node property sets and updated relaxed-loader path.
+- `adcb9a87f67d88a15b2257eaf18062f009f63344` — included the stroke-level information contract.
+
+### Validation
+
+GitHub Actions run `52648052484` (workflow run 2892) completed successfully on commit `adcb9a87f67d88a15b2257eaf18062f009f63344`:
+
+- CWSR schema and semantic-conformance stage: passed.
+- Layer-1 notation-authoring tests: passed (the workflow stage runs this suite after Layer-2 validation).
+- Complete repository unittest suite: passed.
+- Overall workflow conclusion: `success`.
+
+Two earlier CI attempts exposed composition issues (property evaluation across `unevaluatedProperties`, then a missing stroke-level `information` property). Both were corrected before the successful run; do not treat those earlier attempts as passing.
+
+The container could not clone GitHub because network DNS was unavailable; validation was therefore performed by the repository's GitHub Actions workflow. This implementation does not claim that the 248 taxonomy concepts have completed expert semantic review; that work remains separately unresolved as previously recorded.
+
+Implementation remains confined to `research/three-layer-agi`. No merge, pull request to `master`, or change to `master` was made.
