@@ -31,5 +31,31 @@
     "sha256": "b88221fa24084d059bb9956fab7a144b8f003e173dc40cc82df8967fa8067707",
     "size_bytes": 251995,
     "reason": "Smithsonian object/media rights labels conflict; asset removed until exact media is confirmed CC0."
+  },
+  "title_representations": [
+    {
+      "value": "多寶塔碑",
+      "representation_kind": "title",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/works/duobao_pagoda_stele/work.json"
+      ]
+    },
+    {
+      "value": "The Duobao Pagoda Stele",
+      "representation_kind": "title",
+      "language": "en",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/works/duobao_pagoda_stele/work.json"
+      ]
+    }
+  ],
+  "creator_entity_ref": {
+    "entity_id": "yan_zhenqing",
+    "entity_type": "calligrapher",
+    "identity_definition": {
+      "en": "The individual represented by the linked calligrapher catalogue record. This reference identifies the catalogue entity and does not independently establish the authenticity or authorship of this work.",
+      "zh": "由所链接书法家目录记录表示的个人实体。此引用用于标识目录人物实体，并不独立证明本作品的真伪或作者归属。"
+    }
   }
 }
