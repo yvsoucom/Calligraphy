@@ -316,3 +316,41 @@ The user approved extending the five-structural-level × three-domain architectu
 - No taxonomy data files, score schemas, composer behavior or renderer behavior are changed by this migration.
 
 This change is delivered as one atomic Git tree/commit operation on `research/three-layer-agi`; `master` remains untouched. CI status is to be verified against the resulting commit before reporting the migration as validated.
+
+
+## 2026-12-30 — Taxonomy data 5×3 reorganization: classification audit and migration map
+
+The user asked to classify all canonical taxonomy data concepts for a five-structural-level × three-domain directory organization and save the discussion. This is a review artifact only; **no taxonomy data files, manifests, loader behavior, or runtime code have been moved or modified**.
+
+### Audited baseline
+
+- Branch: `research/three-layer-agi`
+- Baseline commit: `36d2d250827538b38dfe1d51fd68ccbcdf910ab7`
+- Canonical concept total: 248 (WORK 179, RHYTHM 37, PERFORMANCE 32).
+- Source partitions audited: 10 WORK concept files, one RHYTHM concept file, one PERFORMANCE concept file.
+- The 248 records declare five possible scopes: stroke, character, line, page, whole_work.
+- 189 concepts have exactly one declared scope; 59 concepts have multiple scopes.
+
+### Proposed canonical placement rule
+
+- Single-scope concepts go to the corresponding level/domain directory. The scope `whole_work` maps to directory `whole/`.
+- Multi-scope concepts remain stored exactly once under `taxonomy/shared/{work,rhythm,performance}/`, preserving their complete scope arrays. They must not be copied into each applicable level directory.
+- The shared scope-axis resource remains cross-level shared metadata, not a fourth taxonomy domain.
+- WORK script profiles and source-register resources remain supporting WORK resources rather than being misclassified as canonical concepts.
+- The 32 Kaishu stroke-type concepts currently nested under `work/stroke_types/kaishu.json` are WORK-domain concepts with stroke scope; proposed destination is `stroke/work/stroke_types/kaishu.json`.
+
+### Classification totals
+
+- WORK: 179 total = 155 single-scope + 24 multi-scope.
+- RHYTHM: 37 total = 19 single-scope + 18 multi-scope.
+- PERFORMANCE: 32 total = 15 single-scope + 17 multi-scope.
+- Overall: 189 single-scope + 59 multi-scope = 248.
+
+The full concept-by-concept source path, target file, domain and scope crosswalk is saved in:
+`layer1_intelligence/docs/research_decisions/2026-12-30-taxonomy-data-5x3-migration-map.json`.
+
+### Preservation and approval boundary
+
+The map requires preserving IDs, definitions, semantic definitions, ontology, relations, evidence/provenance, status, semantic review and optional symbols. It requires coordinated updates to manifests, loader, schema validation, Composer, tests, docs and CI. No semantic enrichment, ID renaming, or duplicated records is authorized by this audit.
+
+The user has requested the classification and map, not yet approved execution of the data migration. Await explicit approval of the proposed placement policy and crosswalk before moving any canonical taxonomy data.
