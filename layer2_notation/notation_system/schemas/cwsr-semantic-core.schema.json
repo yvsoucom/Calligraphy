@@ -192,7 +192,8 @@
             "method",
             "model",
             "other",
-            "unresolved"
+            "unresolved",
+            "individual"
           ]
         },
         "vocabulary_uri": {
@@ -312,7 +313,8 @@
         "identity_definition",
         "names",
         "status",
-        "evidence"
+        "evidence",
+        "ontology"
       ],
       "properties": {
         "entity_id": {
@@ -375,6 +377,9 @@
             },
             "additionalProperties": false
           }
+        },
+        "ontology": {
+          "$ref": "#/$defs/ontology"
         }
       },
       "additionalProperties": true
@@ -387,7 +392,8 @@
         "name",
         "semantic_definition",
         "scope",
-        "status"
+        "status",
+        "ontology"
       ],
       "properties": {
         "id": {
@@ -469,6 +475,9 @@
           "type": "string",
           "minLength": 1,
           "description": "Legacy Chinese display-name field retained temporarily for existing consumers; canonical multilingual label is name."
+        },
+        "ontology": {
+          "$ref": "#/$defs/ontology"
         }
       },
       "additionalProperties": false
@@ -585,7 +594,8 @@
       "required": [
         "entity_id",
         "entity_type",
-        "identity_definition"
+        "identity_definition",
+        "ontology"
       ],
       "properties": {
         "entity_id": {
@@ -616,6 +626,9 @@
             "REJECTED",
             "UNRESOLVED"
           ]
+        },
+        "ontology": {
+          "$ref": "#/$defs/ontology"
         }
       },
       "additionalProperties": false
