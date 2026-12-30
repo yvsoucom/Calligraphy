@@ -184,3 +184,37 @@ This proposal does not yet settle whether forms, decompositions and stroke seque
 ### Approval boundary
 
 This is a saved design discussion only. No directories, schemas, importer behavior, corpus records or inference code are changed or authorized by this note. Continue on `research/three-layer-agi`; leave `master` untouched.
+
+
+## 12. General-printing 独体字 import from existing GF material
+
+The user now wants to begin importing general-printing independent-character knowledge from the GF material already present in the repository. The user also specified that Unicode should be the character search/index key and asked whether stroke types and stroke sequences should be included.
+
+### Import design direction
+
+1. **Unicode identity and lookup:** retain the canonical encoded character identity keyed by Unicode code point. Use Unicode as the primary character lookup key, while keeping exact glyph form, writing context, standard edition/profile and source record as separate dimensions. A Unicode key alone must not collapse different forms or sequences into one universal record.
+2. **Independent-character classification:** represent the claim that a character is 独体字 as a scoped, source-backed classification, not as an automatic consequence of a radical assignment, IDS decomposition or Unicode identity. Preserve the standard edition, jurisdiction, printed form and locator.
+3. **Stroke types:** include character-specific stroke inventory/type references where the GF source explicitly supports them. Reuse canonical Layer-2 WORK stroke-type concept IDs; do not copy taxonomy definitions into character records. Preserve the source's own classification granularity and distinguish primary stroke features from more detailed calligraphic stroke names.
+4. **Stroke sequences:** include an ordered, character-specific sequence only when the source explicitly provides or supports it. Store it as a separate profile-scoped sequence resource linked to the Unicode character identity and exact printed form/standard. Each sequence item references a stroke occurrence and, where justified, a canonical stroke-type concept. Retain source order, alternatives, exceptions and source locators. Do not derive a source-verified sequence from stroke count, radicals, IDS, component geometry or generic ordering rules.
+5. **Epistemic states:** distinguish source transcription candidates, human-reviewed transcription, source-verified records, inferred defaults, ambiguous results and unresolved records. OCR output is never accepted as normative data without page-level visual verification and independent review.
+6. **Layer ownership:** Layer 1 owns GF source acquisition, rights review, transcription/extraction, evidence, row-level provenance, validation and import orchestration. Layer 2 owns canonical character identities, accepted profile-scoped forms, stroke-type references and sequence records. Layer 3 consumes accepted sequence data; it does not invent missing stroke order.
+
+### Existing repository audit
+
+- The active importer is `layer1_intelligence/knowledge/importers/import_cjk_character_corpus.py`. It currently imports Unihan 18.0 identity/properties and pinned Yi Bai IDS decomposition candidates. It does not import GF data, GF stroke types or character-specific stroke sequences.
+- The approved Layer-2 package is `layer2_notation/character_corpus/`: generated complete Unicode identity records remain in `shards/`; `indexes/index.json` uses `unicode` and corpus-root-relative `file`; `entities/` and `components/` remain reserved for separately curated records; the manifest stores source revisions, checksums and licenses.
+- The existing GF 0011/0012 extraction note explicitly scopes GF 0011—2009 to main radicals and associated forms, and GF 0012—2009 to character-to-radical assignments. It expressly prohibits inferring 独体字/compound status from GF 0012 assignments. These two tables must not be treated as a ready-made independent-character catalogue.
+- The repository's existing GF 0011/0012 OCR workflow creates unreviewed candidates only. Its documented acceptance gate requires exact PDF hash, printed and physical page numbers, table/row locators, exact glyph transcription, independent visual review and row-count reconciliation.
+- The project already has a general stroke-knowledge baseline and a Kaishu-specific 32-concept WORK stroke-type catalogue. The latter is still proposed/review-required; its concepts should be referenced only where applicable, not silently promoted.
+- The source registry describes GF 0023—2020 as covering standardized regular-script forms of 8,105 Mainland commonly used characters and a five-primary-feature model (横、竖、撇、点、折). That is a potentially relevant source for standard-print/regular-script stroke classification, but it must not be conflated with GF 0011/0012. The audit has not established that a complete, rights-cleared, row-level GF 0023 character sequence dataset is already present locally.
+- The repository also contains other sources with different licenses and scopes (for example, Taiwan CNS11643 data and APL-licensed Hanzi Writer geometry). They are not interchangeable with GF data and must retain their own rights/provenance boundaries.
+
+### Important unresolved source identification before extraction
+
+The user's phrase “GF already in project” does not yet identify which GF standard/file is intended for the independent-character list and character-specific sequences. The existing GF 0011/0012 material is not sufficient for that purpose. GF 0023—2020 appears relevant to Mainland standard regular-script stroke features, but the exact local source artifact, data table, rights to reproduce structured rows, and whether it contains a complete ordered sequence for each target character must be verified before importing.
+
+Therefore, this section records the approved direction to prepare the GF general-printing import, but does not authorize treating GF 0011/0012 radical data as 独体字 labels, does not assert that a GF character-sequence dataset has already been verified, and does not claim any data have been imported. The next action is to identify and audit the exact GF standard/data artifact already in the repository, then map its fields to the corpus schema before running extraction or writing canonical records.
+
+### Scope and preservation
+
+No importer code, schema, corpus directory, index, shard, manifest or canonical character data was changed in this discussion. Existing Unihan/Yi Bai corpus records and source licenses remain untouched. Continue on `research/three-layer-agi`; leave `master` untouched.
