@@ -1,0 +1,56 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "spatial_geometry_and_grids",
+  "concepts": [
+    {
+      "id": "cwsr.work.stroke.visual_weight",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画视觉粗细",
+        "en": "Stroke visual weight"
+      },
+      "definition": {
+        "zh": "描述可见笔画呈现的纤细、适中或粗重；不是实际笔压或笔毫直径。",
+        "en": "Describes the visible thin, medium, or thick appearance of a stroke; not physical pressure or brush diameter."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述可见笔画呈现的纤细、适中或粗重；不是实际笔压或笔毫直径。",
+        "en": "Describes the visible thin, medium, or thick appearance of a stroke; not physical pressure or brush diameter."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

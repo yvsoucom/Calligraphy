@@ -1,0 +1,152 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "core_concepts",
+  "concepts": [
+    {
+      "id": "cwsr.work.character.form.script_allograph",
+      "domain": "WORK",
+      "family": "script_form",
+      "name": {
+        "zh": "书体字形异体",
+        "en": "Script-specific character allograph"
+      },
+      "definition": {
+        "zh": "记录同一文字内容在不同书体中的可见字形形式；字符身份、部件分析和具体书体字形必须分层保存。",
+        "en": "Records visible glyph forms of the same textual character across scripts; character identity, component analysis and concrete script glyph must be stored as distinct layers."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录同一文字内容在不同书体中的可见字形形式；字符身份、部件分析和具体书体字形必须分层保存。",
+        "en": "Records visible glyph forms of the same textual character across scripts; character identity, component analysis and concrete script glyph must be stored as distinct layers."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.character.form.historical_variant",
+      "domain": "WORK",
+      "family": "script_form",
+      "name": {
+        "zh": "历史字形变体",
+        "en": "Historical character-form variant"
+      },
+      "definition": {
+        "zh": "记录同一字在不同时期、古文字系统或规范体系中的字形变体；应绑定明确时代、字形来源或范本。",
+        "en": "Records historical character-form variants across periods, early writing systems or standardization regimes; bind each variant to a specific period, glyph source or exemplar."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录同一字在不同时期、古文字系统或规范体系中的字形变体；应绑定明确时代、字形来源或范本。",
+        "en": "Records historical character-form variants across periods, early writing systems or standardization regimes; bind each variant to a specific period, glyph source or exemplar."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.work.character.form.model_variant",
+      "domain": "WORK",
+      "family": "script_form",
+      "name": {
+        "zh": "范本／流派字形变体",
+        "en": "Model- or school-specific character variant"
+      },
+      "definition": {
+        "zh": "记录同一书体内部因书家、流派、碑帖、时代或范本而出现的字形差异；不得将某一范本特征泛化为整个书体规则。",
+        "en": "Records glyph variation within one script due to calligrapher, school, stele/model, period or exemplar; do not generalize one model's features to the entire script."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录同一书体内部因书家、流派、碑帖、时代或范本而出现的字形差异；不得将某一范本特征泛化为整个书体规则。",
+        "en": "Records glyph variation within one script due to calligrapher, school, stele/model, period or exemplar; do not generalize one model's features to the entire script."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "RHYTHM",
+  "role": "all_rhythm_concepts",
+  "concepts": [
+    {
+      "id": "cwsr.rhythm.stroke.phase_timing",
+      "domain": "RHYTHM",
+      "family": "stroke_timing",
+      "name": {
+        "zh": "笔画阶段时序",
+        "en": "Stroke phase timing"
+      },
+      "definition": {
+        "zh": "描述一笔内部起始、行进与收束等阶段的时间分配、边界及相互关系；阶段仅用于时间描述，不规定具体笔法。",
+        "en": "Temporal allocation, boundaries and relations among entry, travel and finishing phases within a stroke; phases describe timing and do not prescribe brush technique."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述一笔内部起始、行进与收束等阶段的时间分配、边界及相互关系；阶段仅用于时间描述，不规定具体笔法。",
+        "en": "Temporal allocation, boundaries and relations among entry, travel and finishing phases within a stroke; phases describe timing and do not prescribe brush technique."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.stroke.temporal_rate_profile",
+      "domain": "RHYTHM",
+      "family": "stroke_timing",
+      "name": {
+        "zh": "笔画时间速率曲线",
+        "en": "Stroke temporal rate profile"
+      },
+      "definition": {
+        "zh": "描述笔画执行过程中的时间速率变化及其分布；不等同于几何曲率、笔画宽度或施加压力。",
+        "en": "Temporal rate variation and its distribution during stroke execution; distinct from geometric curvature, stroke width and applied pressure."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述笔画执行过程中的时间速率变化及其分布；不等同于几何曲率、笔画宽度或施加压力。",
+        "en": "Temporal rate variation and its distribution during stroke execution; distinct from geometric curvature, stroke width and applied pressure."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

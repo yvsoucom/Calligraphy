@@ -354,3 +354,27 @@ The full concept-by-concept source path, target file, domain and scope crosswalk
 The map requires preserving IDs, definitions, semantic definitions, ontology, relations, evidence/provenance, status, semantic review and optional symbols. It requires coordinated updates to manifests, loader, schema validation, Composer, tests, docs and CI. No semantic enrichment, ID renaming, or duplicated records is authorized by this audit.
 
 The user has requested the classification and map, not yet approved execution of the data migration. Await explicit approval of the proposed placement policy and crosswalk before moving any canonical taxonomy data.
+
+
+## 2026-12-30 — Taxonomy data 5×3 reorganization approved for implementation
+
+The user approved the audited 248-concept taxonomy-data migration and confirmed that delivery must be one atomic commit. Implementation is confined to `research/three-layer-agi`; `master` remains untouched.
+
+### Canonical placement
+
+- Single-scope concepts are stored under the matching structural-level/domain directory; `whole_work` maps to `whole/`.
+- Multi-scope concepts remain canonical exactly once under `shared/{work,rhythm,performance}/`, preserving their complete scope arrays.
+- The five structural levels are stroke, character, line, page and whole work. The three and only three semantic domains remain WORK, RHYTHM and PERFORMANCE.
+- The shared scope-axis resource remains `taxonomy/shared/scopes.json`; WORK script profiles and source register remain supporting resources, not canonical concept partitions.
+- The 32 Kaishu stroke-type concepts are placed under `taxonomy/stroke/work/stroke_types/kaishu.json`.
+
+### Preservation and integration
+
+All 248 concept IDs and all existing semantic definitions, ontology fields, typed relations, evidence/provenance, review statuses and optional symbols must be preserved without semantic inference or rewriting. Domain manifests enumerate taxonomy-root-relative partition paths. The loader checks path containment, domain identity, scope-to-directory placement, unique IDs and declared counts. Documentation and structural tests are updated to describe and verify the new layout.
+
+The corrected concept-by-concept migration map is maintained at:
+`layer1_intelligence/docs/research_decisions/2026-12-30-taxonomy-data-5x3-migration-map.json`.
+
+### Delivery and validation boundary
+
+All data moves, manifests, loader changes, tests, documentation and this decision record are to be included in one atomic Git commit based on `eb2d192be2d781bb74d670698c1e88772395bdf0`, targeting only `research/three-layer-agi`. No intermediate commits are authorized. No passing CI or test result is claimed until GitHub Actions reports the result for the resulting commit.

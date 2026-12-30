@@ -2,53 +2,79 @@ Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the r
 
 # CWSR Taxonomy
 
-This directory contains the modular draft canonical taxonomy for one CWSR notation system. The taxonomy has three peer semantic domains: WORK, RHYTHM and PERFORMANCE.
+This directory contains the modular draft canonical taxonomy for one CWSR notation system. It has exactly three peer semantic domains: WORK, RHYTHM and PERFORMANCE. Canonical concept data is organized by five structural levels and those three domains.
 
 ## Entry point and organization
 
-- taxonomy_manifest.json declares the three domain manifests and shared resources.
-- shared/scopes.json defines the common scope axis once: stroke, character, line, page and whole work.
-- work/manifest.json declares WORK concept partitions and the five script profiles.
-- rhythm/manifest.json declares RHYTHM concepts.
-- performance/manifest.json declares PERFORMANCE concepts.
+- `taxonomy_manifest.json` declares the three domain manifests and shared resources.
+- `shared/scopes.json` defines the common five-level scope axis: stroke, character, line, page and whole work.
+- `work/manifest.json`, `rhythm/manifest.json` and `performance/manifest.json` enumerate every concept partition for their respective domains.
+- Every `concept_files[].path` is relative to this taxonomy root, not relative to the domain-manifest file.
+- `concept_file_path_base: "taxonomy_root"` makes that path rule explicit and machine-checkable.
 
-Each domain remains one logical taxonomy even when concepts are distributed across files. Its manifest is authoritative for the complete file set. A single partition is not a complete domain taxonomy.
+Canonical concept partitions follow this layout:
 
-## Concept and symbol ownership
+```text
+taxonomy/
+  shared/
+    work/
+    rhythm/
+    performance/
+  stroke/
+    work/
+    rhythm/
+    performance/
+  character/
+    work/
+    rhythm/
+    performance/
+  line/
+    work/
+    rhythm/
+    performance/
+  page/
+    work/
+    rhythm/
+    performance/
+  whole/
+    work/
+    rhythm/
+    performance/
+```
 
-Each concept record owns its semantic definition, canonical domain-qualified ID, evidence, relations, status and optional embedded symbol object. Concepts without a glyph omit symbol. There is no standalone canonical symbol registry, no per-domain symbol registry, no duplicated glyph inventory, no aliases and no runtime legacy-ID resolver.
+A concept with exactly one scope is stored under the matching level/domain directory. The scope value `whole_work` maps to directory `whole/`. A concept with more than one scope is stored exactly once under `shared/{domain}/`, retaining its complete scope array. Shared storage is not a fourth semantic domain and does not mean that a concept is applicable to every level. The loader verifies that each concept is in the partition implied by its declared scope.
 
-Score instances reference concept IDs, not paths or copied symbol records. File organization can change without changing concept IDs.
+## Canonical concept and symbol ownership
 
-## Current draft partition
+Each concept record owns its semantic definition, canonical domain-qualified ID, evidence, relations, review status and optional embedded symbol object. Concepts without a glyph omit `symbol`. There is no standalone canonical symbol registry, no per-domain symbol registry, no duplicated glyph inventory, no aliases and no runtime legacy-ID resolver.
+
+Score instances reference concept IDs, not paths or copied symbol records. File organization can change without changing concept IDs. The migration preserves all 248 concept IDs and their semantic, evidence, ontology and review fields; it changes physical partitioning only.
+
+## Current draft inventory
 
 | Domain | Concept files | Concepts | Status |
 |---|---:|---:|---|
-| WORK | 10 concept files | 179 | PROPOSED |
-| RHYTHM | 1 | 37 | PROPOSED |
-| PERFORMANCE | 1 | 31 | PROPOSED |
+| WORK | 14 | 179 | PROPOSED |
+| RHYTHM | 6 | 37 | PROPOSED |
+| PERFORMANCE | 6 | 32 | PROPOSED |
+| **Total** | **26** | **248** | **PROPOSED** |
 
-WORK concept files cover core concepts, stroke forms/visible ink, components, character structure, line composition, page composition, whole-work composition, script-specific Kaishu stroke types, spatial geometry/grids, and character-analysis models. The WORK manifest is authoritative for the complete file list and counts. The analysis-model partition provides reusable WORK analysis-model concepts; it does not classify individual characters or approve any decomposition. Decomposition node types are defined by the Character schema. RHYTHM and PERFORMANCE remain compact single files until independent maintenance needs justify splitting them.
+WORK partitions cover core concepts, visible stroke forms, components, character structure, line/page/whole-work composition, script-specific Kaishu stroke types, spatial geometry/grids and character-analysis models. Multi-scope WORK concepts are kept in the corresponding `shared/work/` partitions.
 
-## Five script profiles
+RHYTHM and PERFORMANCE are each distributed across the applicable level directories and their domain-specific shared partition. Their manifest entries remain authoritative for the complete file set and per-file counts.
 
-The five profiles (楷书、行书、草书、隶书、篆书) are WORK profiles stored under work/script_profiles/. They do not form additional notation domains. Script-specific realization/component/exemplar catalogues elsewhere in this directory remain supporting research catalogues and are not silently promoted into the canonical concept taxonomy.
+## Five script profiles and supporting catalogues
+
+The five profiles (楷书、行书、草书、隶书、篆书) remain supporting WORK resources under `work/script_profiles/`; they do not form additional notation domains and are not canonical concept partitions. The Kaishu stroke-type concept partition is stored at `stroke/work/stroke_types/kaishu.json`. Script-specific realization/component/exemplar catalogues elsewhere in this directory remain supporting research catalogues and are not silently promoted into the canonical concept taxonomy.
+
+`sources.json` remains the supporting WORK source register. `shared/scopes.json` remains the shared structural scope resource. Neither is a fourth domain or a concept partition.
 
 ## Loader and validation
 
-Use layer2_notation.notation_system.validation.taxonomy_loader to load complete domain taxonomies. The loader reads only manifest-declared files, checks path containment, domain ownership, unique concept IDs and declared counts. The shared taxonomy schema validates the assembled domain object; structural loading does not constitute expert or practitioner approval.
+Use `layer2_notation.notation_system.validation.taxonomy_loader` to load complete domain taxonomies. The loader reads only manifest-declared files, resolves all partition paths from the taxonomy root, checks path containment, domain ownership, canonical scope-to-directory placement, unique concept IDs and declared counts. Structural loading does not constitute expert or practitioner approval.
+
+The taxonomy schemas mirror the five structural levels and three semantic domains under `schemas/taxonomy/{whole,page,line,character,stroke}/{work,rhythm,performance}/`. Shared contracts are in `schemas/taxonomy/shared/`. The directory `whole/` corresponds to the canonical scope value `whole_work`.
 
 ## Legacy production resources
 
-The older taxonomy.json and symbols.json files remain legacy production resources until the coordinated score/schema/authoring/renderer migration is completed. They are not part of the modular draft taxonomy and are not loaded by the modular taxonomy loader.
-
-
-## Schema organization
-
-Taxonomy data remains organized by its three peer semantic domains. The schema architecture mirrors the five structural levels and three domains under `schemas/taxonomy/`:
-
-- `schemas/taxonomy/{whole,page,line,character,stroke}/{work,rhythm,performance}/` contains fifteen level/domain-specific concept validators.
-- `schemas/taxonomy/shared/cwsr-taxonomy-concept.schema.json` defines the shared portable concept record.
-- `schemas/taxonomy/shared/cwsr-domain-taxonomy.schema.json` defines the domain-level taxonomy document envelope.
-
-The five levels map to the canonical scope values `stroke`, `character`, `line`, `page` and `whole_work` (the directory name `whole` represents the `whole_work` scope). A concept whose declared scope includes multiple levels is validated against each applicable level/domain schema. The canonical concept record remains stored once in its existing domain partition; this schema organization does not duplicate or relocate taxonomy data or change concept IDs.
+The older `taxonomy.json` and `symbols.json` files remain legacy production resources until the coordinated score/schema/authoring/renderer migration is completed. They are not part of the modular taxonomy and are not loaded by the modular taxonomy loader.

@@ -1,0 +1,152 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "PERFORMANCE",
+  "role": "all_performance_concepts",
+  "concepts": [
+    {
+      "id": "cwsr.performance.page.performance.gesture_scale",
+      "domain": "PERFORMANCE",
+      "family": "page_performance",
+      "name": {
+        "zh": "运笔尺度",
+        "en": "gesture_scale"
+      },
+      "definition": {
+        "zh": "运笔尺度",
+        "en": "Qualitative change in gesture scale across the composition."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "运笔尺度",
+        "en": "Qualitative change in gesture scale across the composition."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.performance.page.performance.ink_balance",
+      "domain": "PERFORMANCE",
+      "family": "page_performance",
+      "name": {
+        "zh": "墨色呼应",
+        "en": "ink_balance"
+      },
+      "definition": {
+        "zh": "墨色呼应",
+        "en": "Distribution and interaction of ink effects across lines."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "墨色呼应",
+        "en": "Distribution and interaction of ink effects across lines."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.performance.page.performance.page_wide_energy",
+      "domain": "PERFORMANCE",
+      "family": "page_performance",
+      "name": {
+        "zh": "通篇气势",
+        "en": "page_wide_energy"
+      },
+      "definition": {
+        "zh": "通篇气势",
+        "en": "Perceived energy and gesture carried across the page."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "通篇气势",
+        "en": "Perceived energy and gesture carried across the page."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

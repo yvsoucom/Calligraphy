@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parents[3]
-STROKE_PATH = ROOT / "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json"
+STROKE_PATH = ROOT / "layer2_notation/notation_system/taxonomy/stroke/work/stroke_types/kaishu.json"
 WORK_MANIFEST_PATH = ROOT / "layer2_notation/notation_system/taxonomy/work/manifest.json"
 COMPONENT_PATH = ROOT / "layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json"
 LEGACY_COMPONENT_PATH = ROOT / "layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.0.json"
@@ -261,10 +261,10 @@ def validate_all() -> dict[str, Any]:
     stroke_errors = validate_stroke_registry(strokes)
     manifest_entries = [
         item for item in work_manifest.get("concept_files", [])
-        if item.get("path") == "stroke_types/kaishu.json"
+        if item.get("path") == "stroke/work/stroke_types/kaishu.json"
     ]
     if len(manifest_entries) != 1:
-        stroke_errors.append("WORK manifest must declare stroke_types/kaishu.json exactly once")
+        stroke_errors.append("WORK manifest must declare stroke/work/stroke_types/kaishu.json exactly once")
     elif manifest_entries[0].get("concept_count") != len(strokes.get("concepts", [])):
         stroke_errors.append("WORK manifest Kaishu stroke concept_count does not match catalogue")
     if work_manifest.get("domain") != "WORK":

@@ -1,0 +1,248 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "RHYTHM",
+  "role": "all_rhythm_concepts",
+  "concepts": [
+    {
+      "id": "cwsr.rhythm.line.rhythm.density_wave",
+      "domain": "RHYTHM",
+      "family": "line_rhythm",
+      "name": {
+        "zh": "疏密节律",
+        "en": "density_wave"
+      },
+      "definition": {
+        "zh": "疏密节律",
+        "en": "Alternation of dense and open intervals."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "疏密节律",
+        "en": "Alternation of dense and open intervals."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.line_pulse",
+      "domain": "RHYTHM",
+      "family": "line_rhythm",
+      "name": {
+        "zh": "行内节拍",
+        "en": "line_pulse"
+      },
+      "definition": {
+        "zh": "行内节拍",
+        "en": "Recurring or irregular accents across a line."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "行内节拍",
+        "en": "Recurring or irregular accents across a line."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.momentum",
+      "domain": "RHYTHM",
+      "family": "line_rhythm",
+      "name": {
+        "zh": "行气动势",
+        "en": "momentum"
+      },
+      "definition": {
+        "zh": "行气动势",
+        "en": "Accumulation, release, and redirection of visual-temporal energy."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "行气动势",
+        "en": "Accumulation, release, and redirection of visual-temporal energy."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.pause_grouping",
+      "domain": "RHYTHM",
+      "family": "line_rhythm",
+      "name": {
+        "zh": "停连分组",
+        "en": "pause_grouping"
+      },
+      "definition": {
+        "zh": "停连分组",
+        "en": "Phrase-like grouping, pauses, and continuation."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "停连分组",
+        "en": "Phrase-like grouping, pauses, and continuation."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.tempo_curve",
+      "domain": "RHYTHM",
+      "family": "line_rhythm",
+      "name": {
+        "zh": "速度曲线",
+        "en": "tempo_curve"
+      },
+      "definition": {
+        "zh": "速度曲线",
+        "en": "Qualitative changes of pace across successive characters."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": [],
+      "semantic_definition": {
+        "zh": "速度曲线",
+        "en": "Qualitative changes of pace across successive characters."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR RHYTHM domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR RHYTHM 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
+    }
+  ]
+}

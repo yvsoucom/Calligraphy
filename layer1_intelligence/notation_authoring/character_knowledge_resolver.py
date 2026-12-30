@@ -160,7 +160,7 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
     if script_profile == "kaishu":
         registry_path = (
             repo_root / "layer2_notation" / "notation_system" / "taxonomy"
-            / "work" / "stroke_types" / "kaishu.json"
+            / "stroke" / "work" / "stroke_types" / "kaishu.json"
         )
         registry = _read_json(registry_path) or {}
         concepts = registry.get("concepts", [])

@@ -439,3 +439,19 @@ The physical organization is refined from three flat domain files to three domai
 - No concept is copied into multiple canonical partitions. Optional symbol objects remain embedded in their owning concept records.
 
 The current domain manifests report 119 WORK, 37 RHYTHM and 31 PERFORMANCE concepts, all still PROPOSED. This packaging change is not completion of the separate legacy score/runtime migration. Legacy taxonomy.json, symbols.json, active score instances and production consumers remain unchanged pending that coordinated migration.
+
+
+### 12.9 Canonical taxonomy data partitioned by five structural levels and three domains (2026-12-30)
+
+The approved physical data layout now mirrors the five CWSR structural levels and three semantic domains. This implementation supersedes the earlier domain-only physical partition descriptions above; those earlier sections remain historical design notes.
+
+- The only semantic domains remain WORK, RHYTHM and PERFORMANCE.
+- Single-scope concepts are stored under `taxonomy/{stroke,character,line,page,whole}/{work,rhythm,performance}/`; `whole/` represents the canonical scope value `whole_work`.
+- Multi-scope concepts are stored exactly once under `taxonomy/shared/{work,rhythm,performance}/`, preserving their full scope arrays.
+- The shared five-level scope-axis resource remains `taxonomy/shared/scopes.json`; it is not a fourth semantic domain.
+- The WORK script profiles remain supporting resources under `taxonomy/work/script_profiles/`; the 32 Kaishu stroke-type concepts are in `taxonomy/stroke/work/stroke_types/kaishu.json`.
+- The three domain manifests enumerate all canonical concept partitions using paths relative to the taxonomy root. The loader enforces path containment, domain ownership, scope-to-directory placement, unique IDs and declared counts.
+
+The approved migration covers 248 concepts: WORK 179, RHYTHM 37 and PERFORMANCE 32, distributed across 26 canonical partition files. Every concept ID and its existing semantic definition, ontology, typed relations, evidence/provenance, review status and optional symbol are preserved; this is a physical organization change, not semantic enrichment or approval. The concept-by-concept mapping is recorded in `layer1_intelligence/docs/research_decisions/2026-12-30-taxonomy-data-5x3-migration-map.json`.
+
+The implementation is delivered as one atomic commit on `research/three-layer-agi`; `master` remains untouched. Test and CI status must be reported from the workflow run for that commit, not inferred from this design record.

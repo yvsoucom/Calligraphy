@@ -57,16 +57,16 @@ def _migrate_schema_v4(db: sqlite3.Connection) -> None:
     _ensure_column(db, 'component_registry_entries', 'component_form_id',
                    'TEXT REFERENCES component_forms(component_form_id)')
     concepts = [
-        ('cwsr.work.character.structure.single_component','WORK','layer2_notation/notation_system/taxonomy/work/character_structure.json','PROPOSED'),
-        ('cwsr.work.character.structure.compound_character','WORK','layer2_notation/notation_system/taxonomy/work/character_structure.json','SOURCE_SUPPORTED'),
-        ('cwsr.work.character.component.unit','WORK','layer2_notation/notation_system/taxonomy/work/components.json','PROPOSED'),
-        ('cwsr.work.character.component.subcomponent','WORK','layer2_notation/notation_system/taxonomy/work/components.json','PROPOSED'),
-        ('cwsr.work.character.component.positional_allograph','WORK','layer2_notation/notation_system/taxonomy/work/components.json','PROPOSED'),
-        ('cwsr.work.character.component.historical_allograph','WORK','layer2_notation/notation_system/taxonomy/work/components.json','PROPOSED'),
-        ('cwsr.work.character.component.position','WORK','layer2_notation/notation_system/taxonomy/work/components.json','PROPOSED'),
-        ('cwsr.work.character.component.decomposition_tree','WORK','layer2_notation/notation_system/taxonomy/work/components.json','SOURCE_SUPPORTED'),
-        ('cwsr.work.character.structure.ids_topological_operator','WORK','layer2_notation/notation_system/taxonomy/work/character_structure.json','SOURCE_SUPPORTED'),
-        ('cwsr.work.character.structure.operand_order','WORK','layer2_notation/notation_system/taxonomy/work/character_structure.json','SOURCE_SUPPORTED'),
+        ('cwsr.work.character.structure.single_component','WORK','layer2_notation/notation_system/taxonomy/character/work/character_structure.json','PROPOSED'),
+        ('cwsr.work.character.structure.compound_character','WORK','layer2_notation/notation_system/taxonomy/character/work/character_structure.json','SOURCE_SUPPORTED'),
+        ('cwsr.work.character.component.unit','WORK','layer2_notation/notation_system/taxonomy/character/work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.subcomponent','WORK','layer2_notation/notation_system/taxonomy/character/work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.positional_allograph','WORK','layer2_notation/notation_system/taxonomy/character/work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.historical_allograph','WORK','layer2_notation/notation_system/taxonomy/character/work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.position','WORK','layer2_notation/notation_system/taxonomy/character/work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.decomposition_tree','WORK','layer2_notation/notation_system/taxonomy/character/work/components.json','SOURCE_SUPPORTED'),
+        ('cwsr.work.character.structure.ids_topological_operator','WORK','layer2_notation/notation_system/taxonomy/character/work/character_structure.json','SOURCE_SUPPORTED'),
+        ('cwsr.work.character.structure.operand_order','WORK','layer2_notation/notation_system/taxonomy/character/work/character_structure.json','SOURCE_SUPPORTED'),
     ]
     db.executemany('INSERT OR IGNORE INTO notation_concept_refs(concept_id,domain,taxonomy_file,taxonomy_status) VALUES(?,?,?,?)', concepts)
     # Keep every legacy component and source registry entry distinct; glyph equality is not identity.

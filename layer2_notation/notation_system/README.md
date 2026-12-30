@@ -9,12 +9,13 @@ This directory contains the abstract, reusable CWSR notation-system definition, 
 The forward-only taxonomy draft is manifest-driven:
 - taxonomy/taxonomy_manifest.json is the top-level entry point.
 - taxonomy/work/manifest.json, taxonomy/rhythm/manifest.json and taxonomy/performance/manifest.json define the three peer domains.
-- Shared scope definitions are stored once under taxonomy/shared/.
-- WORK owns the five script profiles under taxonomy/work/script_profiles/.
+- Shared scope definitions are stored once under taxonomy/shared/scopes.json.
+- Canonical concept data is partitioned under taxonomy/{stroke,character,line,page,whole}/{work,rhythm,performance}/; multi-scope concepts are stored once under taxonomy/shared/{work,rhythm,performance}/.
+- Every domain manifest enumerates taxonomy-root-relative concept partition paths; WORK script profiles remain under taxonomy/work/script_profiles/.
 
 A concept owns its canonical domain-qualified ID and optional embedded symbol object. Score instances reference concept IDs; renderers resolve glyph metadata from the concept. There is no standalone canonical symbol registry, duplicate symbol inventory, legacy alias table or runtime legacy-ID resolver in the target model.
 
-The modular draft taxonomy contains 179 WORK, 37 RHYTHM and 31 PERFORMANCE concepts. WORK retains the character-analysis-model vocabulary; decomposition node structures and IDS operator arity are defined in the Character JSON Schema, not in a separate taxonomy. All concepts remain PROPOSED; this update does not approve any character-level assertion or imply expert approval.
+The modular draft taxonomy contains 179 WORK, 37 RHYTHM and 32 PERFORMANCE concepts (248 total across 26 canonical partition files). Single-scope concepts are stored under their matching structural level/domain; multi-scope concepts remain once under the matching shared domain directory with their complete scope arrays. WORK retains the character-analysis-model vocabulary; decomposition node structures and IDS operator arity are defined in the Character JSON Schema, not in a separate taxonomy. All concepts remain PROPOSED; this structural migration does not approve any character-level assertion or imply expert approval.
 
 ## CWSR score schema versions
 
