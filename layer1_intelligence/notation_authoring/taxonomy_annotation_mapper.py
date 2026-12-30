@@ -84,7 +84,7 @@ def apply_explicit_taxonomy_annotations(
             continue
         concept_domain, concept = resolved
         concept_ref = build_portable_concept_reference(
-            concept_domain, concept, str(taxonomies[concept_domain]["taxonomy_version"])
+            concept_domain, concept, str(taxonomies[concept_domain].get("taxonomy_version") or "UNPINNED")
         )
         if concept_domain != domain or concept.get("domain") != domain:
             skipped.append({"finding_id": finding_id, "reason": "wrong_taxonomy_domain", "concept_id": concept_id})
