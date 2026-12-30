@@ -8,6 +8,7 @@ from pathlib import Path
 
 from layer1_intelligence.knowledge.importers.import_gf2001_2001_stroke_types import (
     ID_PREFIX,
+    VISUALLY_VERIFIED_STATUS,
     build_catalogue,
     main,
     validate_source,
@@ -22,66 +23,72 @@ def sample_source() -> dict:
             "full_name_zh": f"测试笔形{number}",
             "short_name_zh": None,
             "glyph": None,
-            "concept_suffix": None,
-            "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
-            "source_locator": {"printed_page": 6, "row": f"5.{number}"},
+            "concept_suffix": f"test_stroke_{number}",
+            "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+            "transcription_status": VISUALLY_VERIFIED_STATUS,
+            "glyph_verification": {"status": "VISUALLY_CHECKED_NOT_DIGITIZED"},
+            "source_locator": {"printed_page": 6 if number <= 11 else 7, "row": f"5.{number}"},
         })
     return {
         "source_id": "gf2001_2001",
         "standard": "GF 2001—2001",
+        "official_pdf_path": "sources/standard.pdf",
+        "official_source_url": "https://example.invalid/standard.pdf",
         "rights_status": "redistribution_permission_not_verified",
         "entries": entries,
     }
 
 
 class GF2001ImporterTests(unittest.TestCase):
-    def test_unverified_and_name_only_rows_are_skipped(self):
+    def test_visually_verified_rows_are_included_in_dry_run_catalogue(self):
         source = sample_source()
-        errors = validate_source(source)
+        self.assertEqual(validate_source(source), [])
         catalogue, skipped = build_catalogue(source)
-        self.assertEqual(errors, [])
-        self.assertEqual(catalogue["concept_count"], 0)
-        self.assertEqual(len(skipped), 25)
-
-    def test_verified_row_requires_glyph_and_semantic_suffix(self):
-        source = sample_source()
-        row = source["entries"][0]
-        row.update(transcription_status="VERIFIED_AGAINST_OFFICIAL_PDF")
-        self.assertTrue(any("exact glyph" in error for error in validate_source(source)))
-        row["glyph"] = "㇇"
-        row["concept_suffix"] = "heng_zhe_pie"
-        self.assertTrue(any("redistribution permission" in error for error in validate_source(source)))
-
-    def test_verified_row_is_blocked_until_rights_cleared(self):
-        source = sample_source()
-        source["entries"][0].update(
-            glyph="㇇",
-            concept_suffix="heng_zhe_pie",
-            transcription_status="VERIFIED_AGAINST_OFFICIAL_PDF",
+        self.assertEqual(catalogue["concept_count"], 25)
+        self.assertEqual(skipped, [])
+        self.assertEqual(catalogue["concepts"][0]["id"], ID_PREFIX + "test_stroke_1")
+        self.assertIsNone(catalogue["concepts"][0]["symbol"]["glyph"])
+        self.assertEqual(
+            catalogue["concepts"][0]["symbol"]["status"],
+            "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
         )
+
+    def test_non_verified_rows_are_skipped(self):
+        source = sample_source()
+        source["entries"][0]["transcription_status"] = "NAME_VERIFIED_GLYPH_PENDING"
+        self.assertEqual(validate_source(source), [])
+        catalogue, skipped = build_catalogue(source)
+        self.assertEqual(catalogue["concept_count"], 24)
+        self.assertEqual(skipped, ["5.1"])
+
+    def test_visual_verification_requires_source_locator_and_no_fake_glyph(self):
+        source = sample_source()
+        source["entries"][0]["source_locator"]["printed_page"] = None
+        source["entries"][1]["glyph"] = "㇇"
         errors = validate_source(source)
-        self.assertTrue(any("redistribution permission" in error for error in errors))
+        self.assertTrue(any("printed-page/row locator" in error for error in errors))
+        self.assertTrue(any("approximate glyph substitution" in error for error in errors))
 
-    def test_canonical_id_uses_semantic_suffix(self):
+    def test_suffixes_must_be_unique(self):
         source = sample_source()
-        source["rights_status"] = "redistribution_permission_cleared"
-        source["entries"][0].update(
-            glyph="㇇",
-            concept_suffix="heng_zhe_pie",
-            transcription_status="VERIFIED_AGAINST_OFFICIAL_PDF",
-        )
+        source["entries"][1]["concept_suffix"] = source["entries"][0]["concept_suffix"]
+        self.assertTrue(any("duplicate concept_suffix" in e for e in validate_source(source)))
+
+    def test_rights_are_preserved_in_preview_and_block_write(self):
+        source = sample_source()
         catalogue, _ = build_catalogue(source)
-        self.assertEqual(catalogue["concepts"][0]["id"], ID_PREFIX + "heng_zhe_pie")
-        self.assertEqual(catalogue["concepts"][0]["source_entry_number"], "5.1")
+        self.assertEqual(catalogue["source_rights_status"], "redistribution_permission_not_verified")
+        with tempfile.TemporaryDirectory() as temp:
+            source_path = Path(temp) / "source.json"
+            output_path = Path(temp) / "catalogue.json"
+            source_path.write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
+            result = main(["--source", str(source_path), "--output", str(output_path), "--write"])
+            self.assertEqual(result, 2)
+            self.assertFalse(output_path.exists())
 
     def test_existing_output_is_not_overwritten_without_flag(self):
         source = sample_source()
         source["rights_status"] = "redistribution_permission_cleared"
-        source["entries"][0].update(
-            glyph="㇇",
-            concept_suffix="heng_zhe_pie",
-            transcription_status="VERIFIED_AGAINST_OFFICIAL_PDF",
-        )
         with tempfile.TemporaryDirectory() as temp:
             source_path = Path(temp) / "source.json"
             output_path = Path(temp) / "catalogue.json"
