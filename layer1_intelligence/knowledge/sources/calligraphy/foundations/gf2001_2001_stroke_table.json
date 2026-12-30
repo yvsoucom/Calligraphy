@@ -7,7 +7,7 @@
   "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
   "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
   "table_printed_page": 6,
-  "transcription_basis": "Names and table structure checked against the official Ministry of Education PDF text extraction for printed page 6; exact glyph shapes remain pending visual inspection of the scanned table.",
+  "transcription_basis": "Chinese name fields cross-checked against the Ministry of Education PDF text extraction for the table on printed page 6. PDF text extraction is not a visual verification of the scanned glyphs.",
   "rights_status": "redistribution_permission_not_verified",
   "entries": [
     {
@@ -22,7 +22,7 @@
         "table": "Turning-stroke table",
         "row": "5.1"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.2",
@@ -36,7 +36,7 @@
         "table": "Turning-stroke table",
         "row": "5.2"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.3",
@@ -50,7 +50,7 @@
         "table": "Turning-stroke table",
         "row": "5.3"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.4",
@@ -64,7 +64,7 @@
         "table": "Turning-stroke table",
         "row": "5.4"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.5",
@@ -78,7 +78,7 @@
         "table": "Turning-stroke table",
         "row": "5.5"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.6",
@@ -92,7 +92,7 @@
         "table": "Turning-stroke table",
         "row": "5.6"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.7",
@@ -106,7 +106,7 @@
         "table": "Turning-stroke table",
         "row": "5.7"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.8",
@@ -120,7 +120,7 @@
         "table": "Turning-stroke table",
         "row": "5.8"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.9",
@@ -134,7 +134,7 @@
         "table": "Turning-stroke table",
         "row": "5.9"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.10",
@@ -148,7 +148,7 @@
         "table": "Turning-stroke table",
         "row": "5.10"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.11",
@@ -162,7 +162,7 @@
         "table": "Turning-stroke table",
         "row": "5.11"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.12",
@@ -176,12 +176,12 @@
         "table": "Turning-stroke table",
         "row": "5.12"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.13",
-      "full_name_zh": "横折竖弯横",
-      "short_name_zh": "横折弯",
+      "full_name_zh": "横折竖弯钩",
+      "short_name_zh": "横折弯钩",
       "glyph": null,
       "concept_suffix": null,
       "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
@@ -190,7 +190,7 @@
         "table": "Turning-stroke table",
         "row": "5.13"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.14",
@@ -204,7 +204,7 @@
         "table": "Turning-stroke table",
         "row": "5.14"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.15",
@@ -218,12 +218,12 @@
         "table": "Turning-stroke table",
         "row": "5.15"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.16",
-      "full_name_zh": "横折捺钩",
-      "short_name_zh": "横斜钩（俗称）",
+      "full_name_zh": "横折折钩",
+      "short_name_zh": "横折钩（俗称）",
       "glyph": null,
       "concept_suffix": null,
       "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
@@ -232,12 +232,12 @@
         "table": "Turning-stroke table",
         "row": "5.16"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.17",
-      "full_name_zh": "竖折横折竖",
-      "short_name_zh": "竖折折",
+      "full_name_zh": "竖折横",
+      "short_name_zh": "竖折横",
       "glyph": null,
       "concept_suffix": null,
       "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
@@ -246,11 +246,11 @@
         "table": "Turning-stroke table",
         "row": "5.17"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.18",
-      "full_name_zh": "竖折横折撇",
+      "full_name_zh": "竖折横撇",
       "short_name_zh": "竖折撇",
       "glyph": null,
       "concept_suffix": null,
@@ -260,11 +260,11 @@
         "table": "Turning-stroke table",
         "row": "5.18"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.19",
-      "full_name_zh": "竖弯横钩",
+      "full_name_zh": "竖弯钩",
       "short_name_zh": "竖弯钩",
       "glyph": null,
       "concept_suffix": null,
@@ -274,12 +274,12 @@
         "table": "Turning-stroke table",
         "row": "5.19"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.20",
-      "full_name_zh": "横折竖折横折竖",
-      "short_name_zh": "横折折折",
+      "full_name_zh": "横折横折",
+      "short_name_zh": "横折折",
       "glyph": null,
       "concept_suffix": null,
       "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
@@ -288,11 +288,11 @@
         "table": "Turning-stroke table",
         "row": "5.20"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.21",
-      "full_name_zh": "横折竖折横折撇",
+      "full_name_zh": "横折竖横撇",
       "short_name_zh": "横折折撇",
       "glyph": null,
       "concept_suffix": null,
@@ -302,11 +302,11 @@
         "table": "Turning-stroke table",
         "row": "5.21"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.22",
-      "full_name_zh": "横折竖弯横钩",
+      "full_name_zh": "横折竖弯钩",
       "short_name_zh": "横折弯钩",
       "glyph": null,
       "concept_suffix": null,
@@ -316,12 +316,12 @@
         "table": "Turning-stroke table",
         "row": "5.22"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.23",
-      "full_name_zh": "横折撇折弯竖钩",
-      "short_name_zh": "横撇弯钩（俗称）",
+      "full_name_zh": "横折撇弯钩",
+      "short_name_zh": "横折弯钩",
       "glyph": null,
       "concept_suffix": null,
       "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
@@ -330,11 +330,11 @@
         "table": "Turning-stroke table",
         "row": "5.23"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.24",
-      "full_name_zh": "竖折横折竖钩",
+      "full_name_zh": "竖折横钩",
       "short_name_zh": "竖折折钩",
       "glyph": null,
       "concept_suffix": null,
@@ -344,12 +344,12 @@
         "table": "Turning-stroke table",
         "row": "5.24"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.25",
-      "full_name_zh": "横折竖折横折竖钩",
-      "short_name_zh": "横折折折钩",
+      "full_name_zh": "横折竖横折钩",
+      "short_name_zh": "横折折钩",
       "glyph": null,
       "concept_suffix": null,
       "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
@@ -358,7 +358,7 @@
         "table": "Turning-stroke table",
         "row": "5.25"
       },
-      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
+      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
     }
   ],
   "supplemental_notes": [
