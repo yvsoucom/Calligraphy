@@ -27,6 +27,11 @@ DEFAULT_OUTPUT = (
     ROOT / "layer2_notation/notation_system/taxonomy/stroke/work/stroke_types/"
     "gf2001_2001.json"
 )
+DEFAULT_KAISHU_CATALOGUE = (
+    ROOT / "layer2_notation/notation_system/taxonomy/stroke/work/stroke_types/"
+    "kaishu.json"
+)
+KAISHU_ID_PREFIX = "cwsr.work.stroke.type.kaishu."
 ID_PREFIX = "cwsr.work.stroke.type.gf2001_2001."
 SUFFIX_RE = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")
 VISUALLY_VERIFIED_STATUS = "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED"
@@ -38,6 +43,49 @@ def load_json(path: Path) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise ValueError(f"{path} must contain a JSON object")
     return value
+
+
+def normalize_stroke_name(value: Any) -> str | None:
+    """Normalize whitespace and a trailing parenthetical qualifier only."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    value = re.sub(r"[（(][^（）()]*[）)]$", "", value).strip()
+    return re.sub(r"\s+", "", value)
+
+
+def validate_kaishu_catalogue(catalogue: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    concepts = catalogue.get("concepts")
+    if not isinstance(concepts, list) or not concepts:
+        return ["Kaishu catalogue must contain a non-empty concepts list"]
+    seen_ids: set[str] = set()
+    for index, concept in enumerate(concepts):
+        if not isinstance(concept, dict):
+            errors.append(f"Kaishu concepts[{index}] must be an object")
+            continue
+        concept_id = concept.get("id")
+        if not isinstance(concept_id, str) or not concept_id.startswith(KAISHU_ID_PREFIX):
+            errors.append(f"Kaishu concepts[{index}] has an invalid canonical ID")
+        elif concept_id in seen_ids:
+            errors.append(f"duplicate Kaishu concept ID: {concept_id}")
+        else:
+            seen_ids.add(concept_id)
+        name = concept.get("name")
+        if not isinstance(name, dict) or normalize_stroke_name(name.get("zh")) is None:
+            errors.append(f"Kaishu concepts[{index}] requires name.zh")
+    return errors
+
+
+def build_kaishu_name_index(catalogue: dict[str, Any]) -> dict[str, list[dict[str, str]]]:
+    index: dict[str, list[dict[str, str]]] = {}
+    for concept in catalogue["concepts"]:
+        normalized = normalize_stroke_name(concept["name"]["zh"])
+        if normalized is not None:
+            index.setdefault(normalized, []).append({
+                "id": concept["id"],
+                "name_zh": concept["name"]["zh"],
+            })
+    return index
 
 
 def validate_source(source: dict[str, Any]) -> list[str]:
@@ -103,7 +151,7 @@ def validate_source(source: dict[str, Any]) -> list[str]:
     return errors
 
 
-def build_catalogue(source: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+def build_catalogue(source: dict[str, Any], kaishu_catalogue: dict[str, Any] | None = None) -> tuple[dict[str, Any], list[str]]:
     concepts: list[dict[str, Any]] = []
     skipped: list[str] = []
     for row in source["entries"]:
@@ -177,6 +225,43 @@ def build_catalogue(source: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     if len(ids) != len(set(ids)):
         raise ValueError("generated canonical IDs are not unique")
 
+    # Exact normalized Chinese-name matching only; no fuzzy, substring,
+    # phonetic or structural equivalence is inferred.
+    kaishu_catalogue = kaishu_catalogue or {"concepts": []}
+    kaishu_index = build_kaishu_name_index(kaishu_catalogue)
+    source_rows = {row["source_entry_number"]: row for row in source["entries"]}
+    candidate_match_count = 0
+    unmatched_entries: list[str] = []
+    for concept in concepts:
+        row = source_rows[concept["source_entry_number"]]
+        matches: dict[str, dict[str, Any]] = {}
+        for field in ("full_name_zh", "short_name_zh"):
+            source_name = row.get(field)
+            normalized = normalize_stroke_name(source_name)
+            if normalized is None:
+                continue
+            for target in kaishu_index.get(normalized, []):
+                record = matches.setdefault(target["id"], {
+                    "target_id": target["id"],
+                    "target_name_zh": target["name_zh"],
+                    "matched_names": [],
+                    "matched_source_fields": [],
+                })
+                if source_name not in record["matched_names"]:
+                    record["matched_names"].append(source_name)
+                if field not in record["matched_source_fields"]:
+                    record["matched_source_fields"].append(field)
+        concept["relations"] = [{
+            "type": "candidate_match",
+            **match,
+            "target_catalogue": "kaishu",
+            "status": "PENDING_SEMANTIC_REVIEW",
+            "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs.",
+        } for match in matches.values()]
+        candidate_match_count += len(concept["relations"])
+        if not concept["relations"]:
+            unmatched_entries.append(concept["source_entry_number"])
+
     catalogue = {
         "format": "CWSR GF 2001—2001 source-specific WORK stroke-type catalogue",
         "format_version": "1.0.0",
@@ -189,6 +274,13 @@ def build_catalogue(source: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
         "status": "PROPOSED",
         "concept_count": len(concepts),
         "source_entry_count": 25,
+        "kaishu_reference_catalogue": {
+            "path": "layer2_notation/notation_system/taxonomy/stroke/work/stroke_types/kaishu.json",
+            "concept_count": len(kaishu_catalogue["concepts"]),
+            "matching_method": "exact_normalized_chinese_name_only",
+        },
+        "kaishu_candidate_match_count": candidate_match_count,
+        "kaishu_unmatched_source_entries": unmatched_entries,
         "source_document_rights_status": source.get("source_document_rights_status"),
         "derived_data_distribution_policy": source.get("derived_data_distribution_policy"),
         "concepts": concepts,
@@ -198,7 +290,8 @@ def build_catalogue(source: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
             "Canonical IDs use the prefix cwsr.work.stroke.type.gf2001_2001. plus a proposed semantic suffix.",
             "Representative glyphs are referenced by official PDF page and row; no approximate Unicode glyph is substituted.",
             "The catalogue remains PROPOSED and ontology/semantic review is unresolved.",
-            "No automatic equivalence with the separate Kaishu catalogue is asserted.",
+            "Exact normalized Chinese-name matches to Kaishu concepts are emitted only as candidate_match relations pending semantic review; no automatic equivalence or ID merging is asserted.",
+            "Unmatched GF entries remain independent concepts; no fuzzy, substring, phonetic or structural matching is performed.",
             "The supplemental 卧钩 mention is not part of the 25 numbered entries.",
             "GF 2001 describes printed stroke forms, not brush movement, pressure, speed, angle or trajectory.",
             "This independently authored structured Layer-2 representation is distributed under the project data policy with attribution; this does not grant or claim redistribution rights in the source standard or PDF."
@@ -211,6 +304,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--kaishu-catalogue", type=Path, default=DEFAULT_KAISHU_CATALOGUE, help="Kaishu stroke-type catalogue used for exact-name candidate matching")
     parser.add_argument("--write", action="store_true", help="write the generated catalogue; otherwise dry-run only")
     parser.add_argument("--overwrite", action="store_true", help="allow replacing an existing output file; requires --write")
     args = parser.parse_args(argv)
@@ -226,10 +320,20 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: {error}", file=sys.stderr)
         return 2
 
-    catalogue, skipped = build_catalogue(source)
+    kaishu_catalogue = load_json(args.kaishu_catalogue)
+    kaishu_errors = validate_kaishu_catalogue(kaishu_catalogue)
+    if kaishu_errors:
+        for error in kaishu_errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 2
+
+    catalogue, skipped = build_catalogue(source, kaishu_catalogue)
     print(f"GF 2001—2001 rows: {catalogue['source_entry_count']}")
     print(f"Visually verified concepts ready for preview: {catalogue['concept_count']}")
     print(f"Unverified rows skipped: {len(skipped)}")
+    print(f"Kaishu concepts checked: {catalogue['kaishu_reference_catalogue']['concept_count']}")
+    print(f"Kaishu candidate relations: {catalogue['kaishu_candidate_match_count']}")
+    print(f"GF entries without an exact-name candidate: {len(catalogue['kaishu_unmatched_source_entries'])}")
     if skipped:
         print("Skipped source entries: " + ", ".join(skipped))
     print(f"Target: {args.output}")
