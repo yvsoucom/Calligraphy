@@ -45,6 +45,8 @@ def build_portable_concept_reference(
         "labels": name,
         "semantic_definition": semantic_definition,
         "ontology": ontology,
+        "semantic_review_status": concept.get("semantic_review", {}).get("status", "UNRESOLVED"),
+        "review_required": bool(concept.get("semantic_review", {}).get("review_required", True)),
     }
 
 
@@ -102,6 +104,14 @@ def load_domain_taxonomy(domain: str) -> dict[str, Any]:
                         "UNRESOLVED", "CANDIDATE", "PENDING_DOMAIN_REVIEW",
                         "REVIEWED", "APPROVED", "REJECTED"}):
                 raise ValueError(f"Concept has invalid semantic review status: {cid}")
+            for relation in concept.get("relations", []):
+                predicate = relation.get("predicate") if isinstance(relation, dict) else None
+                target = relation.get("target") if isinstance(relation, dict) else None
+                if (not isinstance(predicate, dict) or not isinstance(predicate.get("term"), str)
+                        or not isinstance(predicate.get("definition"), dict)
+                        or not isinstance(target, dict) or not isinstance(target.get("labels"), dict)
+                        or not isinstance(target.get("semantic_definition"), dict)):
+                    raise ValueError(f"Concept has a non-portable or untyped semantic relation: {cid}")
             seen.add(cid)
             concepts.append(concept)
     if len(concepts) != manifest.get("concept_count"):
