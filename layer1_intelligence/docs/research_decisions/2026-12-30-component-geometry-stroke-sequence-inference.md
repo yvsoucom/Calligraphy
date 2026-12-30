@@ -96,3 +96,46 @@ Measure exact sequence accuracy only against an independent, cited standard or r
 ## 9. Next review steps (not yet approved for implementation)
 
 Audit the current CRS/CRP data contracts and compiler to identify where component occurrence IDs, geometric relations, provenance-bearing candidate constraints and inference diagnostics should connect. Then propose a minimal design and tests. Do not change code, schemas, canonical data, simulator or scores until the user reviews and approves that implementation scope.
+
+
+## 10. Script-dependent independent characters and corpus organization
+
+The follow-up discussion established that **独体字 (independent characters) do not have one universal written realization or stroke sequence**. Their forms and sequences can vary across Chinese calligraphic scripts (楷书、行书、草书、隶书、篆书), across calligraphic schools/profiles and historical standards, and between calligraphic writing and general writing (for example, print-oriented or ordinary handwriting conventions). A character that is independent in one context may also appear as a component in another glyph, where its form may be positionally transformed.
+
+Therefore, Unicode character identity must not be conflated with a particular glyph form, decomposition, component allograph or stroke sequence. A sequence belongs to an exact written-form/profile scope, not to the Unicode code point alone. The same rule applies to compound characters and their components.
+
+### Proposed separation of corpus knowledge
+
+Retain the approved corpus package layout and its existing responsibilities:
+
+- `entities/`: separately curated character identity records; do not duplicate the generated shard records here.
+- `components/`: separately curated component identities and component-level knowledge; include non-standalone components such as 扌、氵、艹 as well as components that also occur as independent characters.
+- `shards/`: generated complete Unicode character records, as already approved. These are identity/source-property records, not a place to store every script-specific glyph or inferred sequence.
+- `indexes/` and `manifests/`: retain their approved index and source/generation-manifest roles.
+
+For future review, consider adding distinct, profile-scoped resource areas rather than multiplying the base character record:
+
+- `forms/{writing_context}/{script}/{profile}/`: exact glyph realizations and their source-specific visual/form metadata. The writing context distinguishes general writing from calligraphic practice; the script/profile fields distinguish script, school, region, period or standard when known.
+- `decompositions/{writing_context}/{script}/{profile}/`: recursive exact-glyph component trees, including operator, component occurrence IDs, positional allographs, alternatives and unresolved nodes.
+- `stroke_sequences/{writing_context}/{script}/{profile}/`: component-local and whole-character sequence records, each with source, standard/profile applicability, provenance and epistemic status.
+- `indexes/`: add indexes for these profile-scoped records only when needed for reliable lookup; keep stable IDs and paths explicit.
+
+These are **proposed logical subdirectories**, not an approved filesystem migration. The precise naming, schema boundaries and whether the resources should be sharded need a separate audit before implementation. Do not move or regenerate the existing 102,999-character corpus as part of this discussion.
+
+### Reusable independent-character and component libraries
+
+A scalable default-sequence proposal can draw on three separate knowledge resources:
+
+1. **Independent-character reference sequences:** exact, source-backed examples indexed by written-form/profile. They provide reusable examples, but are not universal templates across scripts or writing contexts.
+2. **Component library:** standalone and non-standalone components, including positional variants/allographs and component-local sequences. Component occurrence identity must remain separate from component glyph/type identity.
+3. **Ordering-rule library:** explicit precedence rules with applicability conditions (writing context, script, profile/standard, region or period), evidence, version and review status. A geometric relation alone is not an ordering rule.
+
+A future Layer-1 proposal generator may combine exact-glyph decomposition, component-local sequences, applicable ordering rules and geometry-supported candidate constraints. It must not simply concatenate component sequences or transfer a sequence from one script/profile to another without evidence. Whole-character reference sequences should be independent validation targets, not generated from the same rules being evaluated.
+
+### Sequence status and safety boundary
+
+Keep source-verified and reviewed sequences distinct from generated defaults. Suggested statuses include `SOURCE_VERIFIED`, `REVIEWED`, `DEFAULT_INFERRED`, `AMBIGUOUS` and `UNRESOLVED`. Every inferred default should record its input component records, exact glyph/profile, rule-set version, evidence and confidence/diagnostics. If multiple valid orders remain, retain ambiguity rather than selecting an arbitrary order.
+
+Layer 1 owns acquisition, extraction, inference proposals and review orchestration. Layer 2 owns canonical accepted character/component identities and profile-scoped notation knowledge. Layer 3 consumes a selected sequence and realizes geometry/rendering; it must not invent missing orthographic or calligraphic knowledge.
+
+This section records a research direction only. It does not authorize changes to corpus directories, schemas, importer, existing corpus data, sequence inference code or canonical records.
