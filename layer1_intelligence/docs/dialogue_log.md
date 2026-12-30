@@ -162,3 +162,25 @@ Run: https://github.com/yvsoucom/Calligraphy/actions/runs/52645609082
 - Before moving schema files, complete the path-by-path audit of every current schema ID, transitive `$ref`, loader, validator, Composer, renderer, consumer, test and CI reference; then move/update atomically and provide crosswalks. Preserve frozen/legacy schemas.
 - The full repository-wide schema integration is not yet complete. Other Layer-1 learning/feedback/source vocabularies and all 15 level/domain schema families remain to be migrated/validated.
 - All changes remain on `research/three-layer-agi`; `master` remains untouched. No merge or pull request to master was made.
+
+
+## 2026-12-30 — CWSR v1.2.2 remains the top-level entry schema; relocate references and archive unused schemas
+
+The user refined and approved the directory reorganization with the following binding requirements:
+
+1. **Keep the CWSR v1.2.2 schema at the CWSR top level** as the stable top-level score/entry contract and public validation entry point. Do not move it into one of the five level/domain directories or replace it with a newly invented wrapper.
+2. Its internal references must be updated to the new level-first schema locations. The top-level v1.2.2 schema composes the five structural levels (whole, page, line, character, stroke) and each level's WORK, RHYTHM and PERFORMANCE schemas as appropriate.
+3. Reorganize the active supporting schemas under the approved 5 × 3 layout:
+   - whole/{work,rhythm,performance}
+   - page/{work,rhythm,performance}
+   - line/{work,rhythm,performance}
+   - character/{work,rhythm,performance}
+   - stroke/{work,rhythm,performance}
+4. Keep only genuinely cross-level/domain contracts in the top-level CWSR shared directory. Do not put generic domain schemas there.
+5. **Move unused schemas to a clearly named legacy directory** rather than leaving obsolete active schemas alongside the new architecture or deleting historical contracts. Determine "unused" through repository-wide evidence: schema references, $id/$ref dependency closure, loaders, validators, Composer, renderer, score data, tests, documentation and CI workflows. A schema is not unused merely because no other schema directly references it; it may be a public entry point or be loaded dynamically.
+6. Preserve historical schema versions and historical validation. Legacy relocation must retain schema IDs or provide explicit versioned crosswalks/compatibility resolution so old scores and tests remain valid.
+7. Keep the v1.2.2 external-reference resolution offline/local where currently required. Update resolver mappings and tests when paths change.
+8. Perform moves and reference updates atomically; ensure no dangling references, duplicate authoritative schemas, or accidental change to v1.2.2 semantics.
+9. Run schema validation, full transitive reference checks, loader/Composer/renderer tests, legacy fixture validation and CI. Report exact moved/archived files and proof of usage analysis. Do not claim success until verified.
+
+This refines the previously approved level-first schema layout; it does not supersede the 5 × 3 structure. The top-level v1.2.2 CWSR schema remains in place as the entry contract. Implementation is authorized on research/three-layer-agi only; master remains untouched. This record saves the requirement and does not itself claim that moves or ref updates have been performed.
