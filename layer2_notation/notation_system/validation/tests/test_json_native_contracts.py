@@ -20,6 +20,10 @@ class JsonNativeContractTests(unittest.TestCase):
             for path in SCHEMA_DIR.glob("cwsr-*.schema.json")
             if path.name not in {"cwsr-score-v1.2.1.schema.json", "cwsr-domain-taxonomy.schema.json", "cwsr-character-notation-record.schema.json"}
         }
+        cls.registry = Registry().with_resources([
+            (schema["$id"], Resource.from_contents(schema))
+            for schema in cls.schemas.values() if isinstance(schema.get("$id"), str)
+        ])
 
     def test_new_schemas_are_valid_draft_2020_12_schemas(self):
         self.assertGreaterEqual(len(self.schemas), 4)
@@ -31,6 +35,13 @@ class JsonNativeContractTests(unittest.TestCase):
         instance = {
             "schema_id": "cwsr.character", "schema_version": "1.2.0", "record_id": "char:example-001",
             "identity": {"glyph": "𠮷", "unicode_codepoints": ["20BB7"], "identity_kind": "encoded_character"},
+            "entity_semantics": {
+                "entity_id": "char:example-001", "entity_type": "CJK_GRAPHEMIC_CHARACTER",
+                "identity_definition": {"en": "The encoded character identity designated by its Unicode code point; readings and glyph forms are separate.", "zh": "由 Unicode 码位标识的编码字符身份；读音和具体字形分别建模。"},
+                "names": [{"value": "𠮷", "representation_kind": "glyph_form", "language": "und"}],
+                "status": "SOURCE_SUPPORTED",
+                "evidence": [{"source_ref": "unihan:U+20BB7", "evidence_role": "unicode_encoded_character_identity"}]
+            }, 
             "forms": [{
                 "form_id": "form:example:kaishu", "glyph": "𠮷", "script_profile": "Japanese kanji",
                 "form_kind": "standard_form", "status": "candidate",
@@ -45,15 +56,21 @@ class JsonNativeContractTests(unittest.TestCase):
             "language_profiles": [{"language_tag": "ja", "readings": [{"value": "よし", "reading_type": "kun"}]}],
             "component_refs": [{"component_entity_id": "component:wood", "role": "left"}],
             "notation_record_refs": [{"record_id": "notation:example:1"}], "epistemic_status": "candidate"}
-        validate(instance, self.schemas["cwsr-character.schema.json"])
+        Draft202012Validator(self.schemas["cwsr-character.schema.json"], registry=self.registry).validate(instance)
 
     def test_independent_form_can_be_classified_without_decomposition(self):
         instance = {"schema_id": "cwsr.character", "schema_version": "1.2.0", "record_id": "char:water",
-            "identity": {"glyph": "水"}, "forms": [{
+            "identity": {"glyph": "水"}, "entity_semantics": {
+                "entity_id": "char:water", "entity_type": "CJK_GRAPHEMIC_CHARACTER",
+                "identity_definition": {"en": "The encoded character identity designated by its Unicode code point; readings and glyph forms are separate.", "zh": "由 Unicode 码位标识的编码字符身份；读音和具体字形分别建模。"},
+                "names": [{"value": "水", "representation_kind": "glyph_form", "language": "und"}],
+                "status": "SOURCE_SUPPORTED",
+                "evidence": [{"source_ref": "unihan:U+6C34", "evidence_role": "unicode_encoded_character_identity"}]
+            }, "forms": [{
                 "form_id": "form:water:regular", "glyph": "水", "form_kind": "standard_form", "status": "reviewed",
                 "structure_classification": {"value": "independent", "basis": "declared_glyph_structure", "status": "reviewed"}}],
             "epistemic_status": "reviewed"}
-        validate(instance, self.schemas["cwsr-character.schema.json"])
+        Draft202012Validator(self.schemas["cwsr-character.schema.json"], registry=self.registry).validate(instance)
 
     def test_component_entity_contains_its_own_forms(self):
         entity = {"schema_id": "cwsr.component_entity", "schema_version": "1.1.0",
