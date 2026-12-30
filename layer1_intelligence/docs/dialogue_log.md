@@ -378,3 +378,18 @@ The corrected concept-by-concept migration map is maintained at:
 ### Delivery and validation boundary
 
 All data moves, manifests, loader changes, tests, documentation and this decision record are to be included in one atomic Git commit based on `eb2d192be2d781bb74d670698c1e88772395bdf0`, targeting only `research/three-layer-agi`. No intermediate commits are authorized. No passing CI or test result is claimed until GitHub Actions reports the result for the resulting commit.
+
+
+## 2026-12-30 — Taxonomy root cleanup and supporting-resource separation
+
+The user approved the taxonomy top-directory cleanup after review. Implement the cleanup as one atomic commit on `research/three-layer-agi`; do not modify `master`.
+
+### Placement rules
+
+1. Keep the taxonomy root focused on the canonical entry-point manifest, domain manifests/directories, shared scope resource, source register and README.
+2. Keep the canonical 5×3 concept partitions unchanged.
+3. Move the five Chinese-script supporting component/stroke-realization/exemplar catalogues to `taxonomy/supporting/script_catalogues/{kaishu,xingshu,caoshu,lishu,zhuanshu}/`. They remain candidate research catalogues, not approved canonical concepts.
+4. Move Japanese Kanji and Korean Hangul comparative resources to `taxonomy/comparative/{japanese_kanji,korean_hangul}/`; do not treat them as additional Chinese calligraphy script profiles.
+5. Move the cross-script exemplar annotation batch and record-level taxonomy semantic migration map into Layer-1 research locations.
+6. Move the old monolithic `taxonomy.json`, standalone `symbols.json`, and superseded Kaishu v1.0 stroke registry to `taxonomy/legacy/`. The existing Kaishu v1.0 component registry remains archived there.
+7. Update active authoring, validation, schema comments, legacy renderer, notation descriptor and documentation. Preserve the content and IDs of moved data; no concept promotion or semantic rewrite is part of this relocation.

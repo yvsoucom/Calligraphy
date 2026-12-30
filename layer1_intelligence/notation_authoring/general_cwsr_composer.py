@@ -360,11 +360,11 @@ def _apply_character_form_classification(
 
 
 SCRIPT_COMPONENT_REGISTRY_FILES = {
-    "kaishu": "kaishu_component_registry_v1.1.json",
-    "xingshu": "xingshu_component_registry_v1.0.json",
-    "caoshu": "caoshu_component_registry_v1.0.json",
-    "lishu": "lishu_component_registry_v1.0.json",
-    "zhuanshu": "zhuanshu_component_registry_v1.0.json",
+    "kaishu": "supporting/script_catalogues/kaishu/kaishu_component_registry_v1.1.json",
+    "xingshu": "supporting/script_catalogues/xingshu/xingshu_component_registry_v1.0.json",
+    "caoshu": "supporting/script_catalogues/caoshu/caoshu_component_registry_v1.0.json",
+    "lishu": "supporting/script_catalogues/lishu/lishu_component_registry_v1.0.json",
+    "zhuanshu": "supporting/script_catalogues/zhuanshu/zhuanshu_component_registry_v1.0.json",
 }
 
 

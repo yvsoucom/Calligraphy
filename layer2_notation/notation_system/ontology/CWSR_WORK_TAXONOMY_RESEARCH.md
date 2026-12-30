@@ -344,13 +344,13 @@ A focused branch-file audit located the following existing candidate inventories
 
 | Script | Stroke-realization catalogue | Component catalogue | Current evidence/review status |
 |---|---|---|---|
-| 楷书 | A separate detailed v1.1 stroke catalogue is mentioned in the taxonomy README, but its exact path was not established in this pass | `kaishu_component_registry_v1.1.json`: 67 components | `expanded_candidate_inventory_pending_review`; component set includes standalone forms and positional variants |
-| 行书 | `xingshu_stroke_realization_registry_v1.0.json`: 12 realizations, 4 sources | `xingshu_component_registry_v1.0.json`: 12 candidates | Transmitted Lanting Xu / Shenlong witness tradition; direct image annotation and practitioner review pending |
-| 草书 | `caoshu_stroke_realization_registry_v1.0.json`: 12 realizations, 3 sources | `caoshu_component_registry_v1.0.json`: 12 candidates | Huaisu 《自叙帖》 / 今草 model family; image annotation and practitioner review pending |
-| 隶书 | `lishu_stroke_realization_registry_v1.0.json`: 12 realizations, 3 sources | `lishu_component_registry_v1.0.json`: 12 candidates | 《曹全碑》 stele/rubbing witness; carved trace must not be treated as direct brush-motion evidence |
-| 篆书 | `zhuanshu_stroke_realization_registry_v1.0.json`: 12 realizations, 4 sources | `zhuanshu_component_registry_v1.0.json`: 12 candidates | 《石鼓文》 large-seal and Qin small-seal are explicitly separated; carved/cast/rubbing limitations recorded |
+| 楷书 | Stroke types are represented canonically in `taxonomy/stroke/work/stroke_types/kaishu.json`; the earlier v1.0 catalogue is archived | `taxonomy/supporting/script_catalogues/kaishu/kaishu_component_registry_v1.1.json`: candidate inventory | Candidate inventory; expert/exemplar review remains distinct from canonical concept status |
+| 行书 | `taxonomy/supporting/script_catalogues/xingshu/xingshu_stroke_realization_registry_v1.0.json` | `taxonomy/supporting/script_catalogues/xingshu/xingshu_component_registry_v1.0.json` | Transmitted Lanting Xu / Shenlong witness tradition; direct image annotation and practitioner review pending |
+| 草书 | `taxonomy/supporting/script_catalogues/caoshu/caoshu_stroke_realization_registry_v1.0.json` | `taxonomy/supporting/script_catalogues/caoshu/caoshu_component_registry_v1.0.json` | Huaisu 《自叙帖》 / 今草 model family; image annotation and practitioner review pending |
+| 隶书 | `taxonomy/supporting/script_catalogues/lishu/lishu_stroke_realization_registry_v1.0.json` | `taxonomy/supporting/script_catalogues/lishu/lishu_component_registry_v1.0.json` | 《曹全碑》 stele/rubbing witness; carved trace must not be treated as direct brush-motion evidence |
+| 篆书 | `taxonomy/supporting/script_catalogues/zhuanshu/zhuanshu_stroke_realization_registry_v1.0.json` | `taxonomy/supporting/script_catalogues/zhuanshu/zhuanshu_component_registry_v1.0.json` | 《石鼓文》 large-seal and Qin small-seal are explicitly separated; carved/cast/rubbing limitations recorded |
 
-The four located non-Kaishu stroke catalogues contain 48 realization records in total. The located component catalogues contain 115 candidates in total (67 Kaishu + 12 for each of the other four scripts). These are existing candidate records, not 115 verified universal components and not a complete five-script inventory. The separate Kaishu stroke file remains to be located and inspected.
+The current supporting catalogues are stored outside the canonical 5×3 partitions. Their counts are catalogue-local and must not be confused with the 248 canonical concepts. They remain candidate/research records pending their own evidence and review gates.
 
 ### Important content-level observations
 
@@ -376,12 +376,7 @@ Where a current record describes a brush action (e.g. lift/restart, exposed entr
 
 ### 14.1 Kaishu stroke catalogue located
 
-The previously missing file is:
-`layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json`
-
-- Version 1.1.0; status: `expanded_reference_catalogue_pending_practitioner_and_glyph_review`.
-- Contains 32 named stroke-type records, 8 brush-vocabulary records, 5 qualitative-pressure labels, 6 qualitative-ink labels, 3 references and 4 cautions.
-- The older v1.0.0 file contains 9 stroke-type records and is explicitly marked as an initial vocabulary. Treat v1.1 as the expanded candidate catalogue, but preserve v1.0 as history rather than deleting it.
+The 2026-12-22 research note referred to a Kaishu stroke-type registry v1.1.0. That filename is not present in the current branch tree. The only standalone v1.0.0 registry is now archived under `taxonomy/legacy/`; the current canonical Kaishu stroke-type concepts are maintained under `taxonomy/stroke/work/stroke_types/kaishu.json`.
 
 The 32 v1.1 stroke-type entries are:
 点、横、竖、撇、捺、提、横折、横撇、横钩、横折钩、横折提、横折弯、横折折、横斜钩、横折弯钩、横撇弯钩、横折折撇、横折折折钩、横折折折、竖提、竖折、竖钩、竖弯、竖弯钩、竖折撇、竖折折、竖折折钩、撇点、撇折、斜钩、弯钩、卧钩。

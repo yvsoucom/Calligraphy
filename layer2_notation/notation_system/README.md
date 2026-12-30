@@ -32,7 +32,7 @@ New score authoring targets v1.2.2. v1.2.1 remains a frozen historical validatio
 
 ## Legacy taxonomy and production resources
 
-The older `notation.json`, `taxonomy/taxonomy.json` and `taxonomy/symbols.json` resources remain in the legacy production path pending coordinated migration of scores, authoring, renderers, validators and consumers. They are intentionally not deleted by the taxonomy packaging update.
+The older `notation.json`, `taxonomy/legacy/taxonomy.json` and `taxonomy/legacy/symbols.json` resources are retained as historical production artifacts. The legacy PDF renderer reads the archived symbol registry explicitly; new v1.2.2 authoring and rendering use the manifest-loaded three-domain taxonomy.
 
 ## Character notation records
 

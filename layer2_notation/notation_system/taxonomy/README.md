@@ -65,7 +65,13 @@ RHYTHM and PERFORMANCE are each distributed across the applicable level director
 
 ## Five script profiles and supporting catalogues
 
-The five profiles (楷书、行书、草书、隶书、篆书) remain supporting WORK resources under `work/script_profiles/`; they do not form additional notation domains and are not canonical concept partitions. The Kaishu stroke-type concept partition is stored at `stroke/work/stroke_types/kaishu.json`. Script-specific realization/component/exemplar catalogues elsewhere in this directory remain supporting research catalogues and are not silently promoted into the canonical concept taxonomy.
+The five profiles (楷书、行书、草书、隶书、篆书) remain supporting WORK resources under `work/script_profiles/`; they do not form additional notation domains and are not canonical concept partitions. The Kaishu stroke-type concept partition is stored at `stroke/work/stroke_types/kaishu.json`.
+
+Script-specific research catalogues are kept outside the canonical 5×3 partitions under `supporting/script_catalogues/{kaishu,xingshu,caoshu,lishu,zhuanshu}/`. They contain candidate component vocabularies, stroke-realization records and exemplar character studies. They are supporting research inputs, not canonical concept partitions and not automatically approved semantic concepts. Their evidence and review status must be preserved.
+
+Japanese Kanji and Korean Hangul resources are separated under `comparative/{japanese_kanji,korean_hangul}/`; they are comparative writing-system resources, not additional Chinese calligraphy script profiles.
+
+Cross-script exemplar annotation batches and taxonomy migration records belong to Layer 1 research, not this Layer-2 taxonomy directory. The older monolithic `taxonomy.json`, standalone `symbols.json`, and superseded Kaishu v1.0 stroke registry are retained under `legacy/`. The Kaishu v1.0 component registry was already archived there.
 
 `sources.json` remains the supporting WORK source register. `shared/scopes.json` remains the shared structural scope resource. Neither is a fourth domain or a concept partition.
 
@@ -75,6 +81,6 @@ Use `layer2_notation.notation_system.validation.taxonomy_loader` to load complet
 
 The taxonomy schemas mirror the five structural levels and three semantic domains under `schemas/taxonomy/{whole,page,line,character,stroke}/{work,rhythm,performance}/`. Shared contracts are in `schemas/taxonomy/shared/`. The directory `whole/` corresponds to the canonical scope value `whole_work`.
 
-## Legacy production resources
+## Legacy resources
 
-The older `taxonomy.json` and `symbols.json` files remain legacy production resources until the coordinated score/schema/authoring/renderer migration is completed. They are not part of the modular taxonomy and are not loaded by the modular taxonomy loader.
+Historical flat resources are retained under `legacy/`: `taxonomy.json`, `symbols.json`, the superseded Kaishu v1.0 stroke-type registry and the earlier Kaishu v1.0 component registry. They are not canonical taxonomy inputs and are not loaded by the modular taxonomy loader. The old pre-v1.2 renderer may read `legacy/symbols.json` for historical score exports; the current v1.2.2 renderer resolves symbols from concept records.

@@ -136,7 +136,7 @@
     }
   ],
   "visual_symbols": {
-    "note": "Legacy compatibility copy. The canonical symbol registry is taxonomy/symbols.json; keep this field synchronized until consumers migrate.",
+    "note": "Legacy compatibility copy. The historical standalone symbol registry is archived at taxonomy/legacy/symbols.json; active v1.2.2 consumers resolve embedded concept symbols from the manifest-loaded taxonomies.",
     "symbols": [
       {
         "id": "accent",
@@ -512,18 +512,18 @@
     "Every declared stroke is a distinct ordered event; untranscribed placeholders must remain marked unverified.",
     "Parent-level intentions contextualize child-level performance; child-level refinements must not silently contradict parent intent.",
     "Human PDF scores are symbol-first: structural, rhythmic and performance meaning is expressed primarily with canonical CWSR glyphs and nested delimiters, in the manner of a music score.",
-    "Every glyph shown in a score must resolve to a stable ID in taxonomy/symbols.json; prose is limited to identity, evidence, legend and unresolved annotations.",
+    "For historical score exports, glyphs resolve through the archived taxonomy/legacy/symbols.json registry. Active v1.2.2 scores resolve glyphs through concept IDs in the manifest-loaded domain taxonomies.",
     "Use distinct symbols for unspecified, unknown and unverified; these states must never be conflated.",
     "Stroke rows remain individually ordered and use the stroke-event symbol; an untranscribed stroke must also carry the unverified marker."
   ],
   "taxonomy_registry": {
-    "path": "taxonomy/taxonomy.json",
+    "path": "taxonomy/legacy/taxonomy.json",
     "version": "0.3.0",
     "status": "PROVISIONAL",
     "description": "Canonical CWSR classification taxonomy; shared stroke families are indexes, and script-specific variants require evidence and review."
   },
   "symbol_registry": {
-    "path": "taxonomy/symbols.json",
+    "path": "taxonomy/legacy/symbols.json",
     "version": "0.3.3",
     "status": "PROVISIONAL",
     "description": "Canonical semantic symbol IDs and glyphs for structure, rhythm, performance, and multi-scale composition."
