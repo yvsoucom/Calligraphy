@@ -600,3 +600,41 @@ The user asked to begin importing 独体字 for general printing from GF materia
 Before extraction/import, identify the exact GF standard or data file intended. GF 0011/0012 radical tables cannot be used as 独体字 classification. GF 0023—2020 appears relevant to Mainland standard regular-script stroke features, but the exact local artifact, row-level data, redistribution rights and per-character sequence availability still need verification.
 
 This records the direction to prepare the GF import, not a claim that import has happened. No importer code, schema, corpus directory, index, shard, manifest or canonical character data changed. Continue on `research/three-layer-agi`; leave `master` untouched.
+
+
+## 2026-12-31 — GF 2001—2001 turning-stroke importer: implementation and ID convention
+
+The user approved implementing the GF 2001—2001 importer and saving this discussion. The user clarified the canonical identifier convention:
+
+- Namespace/prefix: `cwsr.work.stroke.type.gf2001_2001.`
+- Each concept appends a semantic suffix, for example `cwsr.work.stroke.type.gf2001_2001.heng` or `...heng_zhe`.
+- Do not use the entire prefix as every record's ID.
+- Do not append source-row identifiers such as `.entry_5_1` to canonical IDs.
+- Preserve original GF table numbers `5.1`–`5.25` as source metadata (`source_entry_number`).
+
+### Implemented files
+
+1. Added `layer1_intelligence/knowledge/sources/calligraphy/foundations/gf2001_2001_stroke_table.json`.
+   - Contains the 25-row provisional transcription already present in `GF_2001-2001_web_contents.txt`.
+   - Each row is explicitly marked `UNVERIFIED_OCR`; glyph and canonical suffix are null.
+   - Records printed-page/table-row locators, official PDF path/URL, source scope, and unverified redistribution status.
+   - The additional `乚` / 卧钩 mention is recorded separately and is not counted as a numbered table entry.
+   - This is a structured staging transcription, not a verified transcription of the PDF.
+
+2. Added `layer1_intelligence/knowledge/importers/import_gf2001_2001_stroke_types.py`.
+   - Defaults to read-only dry-run behavior; `--write` is required to write the generated Layer 2 catalogue.
+   - Validates the complete 25-row source-number set, row structure, and uniqueness of verified concept suffixes.
+   - Only emits rows explicitly marked `VERIFIED_AGAINST_OFFICIAL_PDF`; verified rows must have an exact glyph, a semantic `concept_suffix`, and a printed-page/table-row locator.
+   - Builds IDs using `cwsr.work.stroke.type.gf2001_2001.{concept_suffix}`.
+   - Retains source entry numbers as metadata, keeps concepts `PROPOSED` and semantic ontology unresolved, and does not assert equivalence with the separate Kaishu catalogue.
+   - Refuses to write an empty catalogue. The intended output path is `layer2_notation/notation_system/taxonomy/stroke/work/stroke_types/gf2001_2001.json`.
+
+### Evidence and safeguards
+
+The companion text warns that OCR-derived names and original glyphs need checking against the scanned official table. The PDF's 25 rows have **not yet been visually verified** in this implementation. Consequently no semantic suffixes or glyphs have been guessed, and the importer currently skips all 25 provisional rows. No Layer 2 catalogue was generated or written.
+
+The importer has been committed, but it has **not been executed or tested** in a Python environment. Its syntax, path behavior, dry-run output and write mode still require local validation. No claims of passing tests or CI are made. Redistribution permission for the standard remains unverified.
+
+### Git activity
+
+All changes were made on `research/three-layer-agi`; `master` was not modified. The source transcription and importer were added in separate commits, followed by small importer corrections. This log entry records the implementation state and the remaining PDF-verification/testing work; it does not imply that the 25 entries have been approved or promoted.
