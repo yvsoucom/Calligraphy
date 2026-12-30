@@ -10,7 +10,8 @@
     "schema_version",
     "record_id",
     "identity",
-    "epistemic_status"
+    "epistemic_status",
+    "entity_semantics"
   ],
   "properties": {
     "schema_id": {
@@ -135,7 +136,8 @@
         "type": "string",
         "minLength": 1
       },
-      "uniqueItems": true
+      "uniqueItems": true,
+      "description": "Deprecated untyped alias strings; use entity_semantics.names with language/script-aware name representations."
     },
     "relationships": {
       "type": "array",
@@ -166,14 +168,7 @@
     },
     "entity_semantics": {
       "$ref": "cwsr-semantic-core.schema.json#/$defs/entityIdentity",
-      "description": "Portable identity/semantic contract for this character entity; separate from its glyph forms, language profiles, decomposition analyses and score occurrences."
-    },
-    "name_representations": {
-      "type": "array",
-      "items": {
-        "$ref": "cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
-      },
-      "description": "Language/script-tagged names and aliases for the character entity."
+      "description": "Required portable identity semantics for this canonical character entity. Keep graphemic identity distinct from glyph forms, language-specific readings, decomposition analyses and score occurrences."
     },
     "typed_relations": {
       "type": "array",
