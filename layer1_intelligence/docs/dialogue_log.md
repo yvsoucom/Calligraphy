@@ -476,3 +476,52 @@ A future pipeline should combine (1) exact-glyph recursive component structure, 
 ### Scope and preservation
 
 A detailed research note was added at `layer1_intelligence/docs/research_decisions/2026-12-30-component-geometry-stroke-sequence-inference.md`. This is documentation/research capture only. No inference code, schemas, taxonomy, corpus, simulator, authoritative score or reviewed evidence records were changed. Continue on `research/three-layer-agi`; do not modify `master`. Any implementation proposal requires a separate user review and approval.
+
+
+## 2026-12-30 — Discussion: script-specific 独体字 and character-corpus organization
+
+The user asked whether 独体字 differ across calligraphic scripts and between calligraphy and general writing, how to organize character-corpus subdirectories, and requested that the discussion be saved.
+
+### Research conclusion
+
+An independent character does not have one universal glyph realization or stroke sequence. Written forms and sequences may differ across 楷书、行书、草书、隶书、篆书, across schools/profiles and historical standards, and between calligraphic writing and general writing (including print-oriented and ordinary handwriting conventions). A character may also appear as a component in another glyph, with a positional allograph or other context-specific form.
+
+Therefore, Unicode character identity, exact glyph realization, decomposition, component occurrence/allograph and stroke sequence must be represented separately. A stroke sequence is scoped to an exact written form and applicable profile; it must not be stored as an unqualified property of the Unicode code point.
+
+### Preserve the approved corpus package
+
+Keep the current approved package responsibilities unchanged:
+
+- `entities/`: separately curated character identity records; do not duplicate generated shard records.
+- `components/`: separately curated component identities and component knowledge, including non-standalone components such as 扌、氵、艹 and components that can also occur as independent characters.
+- `shards/`: generated complete Unicode character records; these remain identity/source-property records, not a store for every script-specific form or inferred stroke sequence.
+- `indexes/` and `manifests/`: retain their approved lookup and source/generation metadata roles.
+
+### Proposed profile-scoped resource areas
+
+For future review, consider keeping distinct resources under:
+
+- `forms/{writing_context}/{script}/{profile}/` — exact glyph realizations and source-specific form metadata.
+- `decompositions/{writing_context}/{script}/{profile}/` — recursive exact-glyph component trees, occurrence IDs, positional allographs, alternatives and unresolved nodes.
+- `stroke_sequences/{writing_context}/{script}/{profile}/` — component-local and whole-character sequences with provenance, applicability and epistemic status.
+- `indexes/` — indexes for these resources when justified by lookup needs.
+
+The writing context distinguishes general writing from calligraphic practice; script/profile can further identify script, school, region, period or standard. These paths are a proposed logical organization only. Their exact names, schema boundaries and sharding policy require a separate audit. Do not move or regenerate the existing 102,999-character corpus as part of this discussion.
+
+### Reusable knowledge for default sequence proposals
+
+A future proposal generator should combine three distinct resources:
+
+1. Independent-character reference sequences, indexed by exact written-form/profile.
+2. A component library covering standalone and non-standalone components, positional variants/allographs and component-local sequences.
+3. An ordering-rule library with explicit applicability conditions and evidence.
+
+Do not assume independent-character sequences transfer unchanged across scripts or writing contexts. Do not simply concatenate component sequences. Geometry may support candidate constraints but does not independently establish temporal order. Whole-character source sequences should serve as independent validation references.
+
+Suggested sequence statuses: `SOURCE_VERIFIED`, `REVIEWED`, `DEFAULT_INFERRED`, `AMBIGUOUS` and `UNRESOLVED`. Every inferred default should retain its exact glyph/profile, input component records, rule-set version, evidence, confidence and diagnostics. Ambiguous results must remain ambiguous.
+
+### Layer ownership and approval boundary
+
+Layer 1 owns source acquisition, extraction, inference proposals and review orchestration. Layer 2 owns canonical accepted identities and profile-scoped notation knowledge. Layer 3 consumes selected sequences for geometry and rendering; it does not invent missing orthographic or calligraphic knowledge.
+
+A detailed section was appended to `layer1_intelligence/docs/research_decisions/2026-12-30-component-geometry-stroke-sequence-inference.md`. This is a research/documentation update only. No corpus directory, schema, importer, generated corpus data, inference code or canonical record was changed. Continue on `research/three-layer-agi`; leave `master` untouched. Any filesystem migration or implementation requires a separate audit and explicit approval.
