@@ -1,0 +1,58 @@
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+name: GF 0023-2020 hybrid extraction
+on:
+  push:
+    branches: [research/three-layer-agi]
+    paths:
+      - ".github/workflows/gf0023-2020-extraction.yml"
+      - "layer1_intelligence/knowledge/importers/import_gf0023_2020_stroke_sequences.py"
+      - "layer1_intelligence/knowledge/importers/tests/test_import_gf0023_2020_stroke_sequences.py"
+      - "layer1_intelligence/knowledge/sources/documents/gf0023_2020/**"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Extraction strategy
+        type: choice
+        options: [hybrid, text, ocr]
+        default: hybrid
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: gf0023-extraction-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install Poppler and Simplified Chinese OCR
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-chi-sim
+          tesseract --list-langs
+      - name: Run unit tests
+        run: python -m unittest layer1_intelligence.knowledge.importers.tests.test_import_gf0023_2020_stroke_sequences -v
+      - name: Extract and validate actual PDF
+        shell: bash
+        env:
+          MODE: ${{ inputs.mode || 'hybrid' }}
+        run: |
+          mkdir -p build/gf0023_2020
+          python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
+            --mode "$MODE" \
+            --output "$RUNNER_TEMP/gf0023_2020_review.json" \
+            --diagnostics build/gf0023_2020/extraction_diagnostics.json
+      - name: Upload diagnostics only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gf0023-2020-diagnostics-${{ github.run_id }}
+          path: build/gf0023_2020/extraction_diagnostics.json
+          if-no-files-found: warn
+          retention-days: 14

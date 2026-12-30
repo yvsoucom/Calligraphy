@@ -37,3 +37,18 @@ The importer never reads the legacy 17-character Li Bai sample or previous per-p
 ## Licensing boundary
 
 Importer code is MIT. Unihan data retain Unicode License v3; Yi Bai IDS data retain Yi Bai's MIT license and copyright notice. The generated corpus is **not represented as wholly MIT-licensed**: every source retains its own license, attribution, and provenance in `manifests/corpus_manifest.json`. Do not replace the source-specific terms with the root repository MIT license.
+
+
+## GF 0023—2020 hybrid extraction
+
+The official PDF is already checked into this repository under `layer1_intelligence/knowledge/sources/documents/gf0023_2020/`. The importer defaults to a text-first hybrid strategy: Poppler `pdftotext -layout` is used first; if the unique UCS coverage is incomplete, Tesseract (`chi_sim+eng`) OCR is run over all PDF pages to recover missing rows. Direct text rows take precedence. OCR-derived rows are marked `visual_review_required`; structural validation is not visual verification. Conflicts between text and OCR fail closed.
+
+Run locally with Poppler, Tesseract and Simplified Chinese language data installed:
+
+```bash
+python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
+  --mode hybrid \
+  --diagnostics build/gf0023_2020/extraction_diagnostics.json
+```
+
+Modes: `text`, `ocr`, `hybrid`. The dedicated workflow `.github/workflows/gf0023-2020-extraction.yml` runs unit tests and extraction on relevant pushes and supports manual dispatch. It uploads diagnostics only; the complete source-derived review package remains in the runner's temporary directory. It never writes Layer 2 or commits extracted table data. Redistribution permission for the source-derived table remains unverified.

@@ -735,3 +735,12 @@ The user clarified that the Layer-2 taxonomy is a separately structured CWSR rep
 4. `layer1_intelligence/docs/dialogue_log.md`
 
 Tests were updated to verify that source-document permission can remain unverified while an independently authored Layer-2 catalogue is written under the explicit project policy, and that writes remain blocked when that policy is absent or not approved. Runtime tests/importer execution are not claimed unless separately run. No Layer-2 output catalogue was generated in this documentation/code update. Changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-31 — GF 0023—2020 hybrid extraction workflow
+
+The user approved a text-first/OCR-fallback importer and a dedicated GitHub Actions workflow, with changes committed directly to the existing `research/three-layer-agi` branch from its latest HEAD. No new branch or pull request is intended; `master` remains untouched.
+
+The importer uses Poppler text extraction first. If coverage is incomplete, it OCRs all PDF pages with Tesseract Simplified Chinese and English data, uses OCR only to fill missing UCS rows, and fails on text/OCR conflicts. OCR rows remain marked for visual review. The workflow validates the checked-in PDF, uploads diagnostics only, keeps the full review package in runner temporary storage, and never writes Layer 2. Source redistribution permission remains unverified.
+
+Unit tests cover row parsing, OCR review marking, glyph/UCS mismatch and stroke-count mismatch. A successful real-PDF 8,105-row extraction and CI run must be recorded separately after Actions executes; synthetic tests are not evidence of real-PDF coverage.
