@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import unittest
-from pathlib import Path
+from pathlib import Path\nfrom jsonschema import Draft202012Validator\nfrom referencing import Registry, Resource
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +68,24 @@ class CalligraphyReferenceCorpusTests(unittest.TestCase):
                 creator = work["creator_entity_ref"]
                 self.assertEqual(creator["entity_id"], item["id"])
                 self.assertEqual(creator["labels"], {"zh": item["name_zh"], "en": item["name_latin"]})
+
+    def test_calligrapher_and_work_records_validate_against_reusable_entity_schemas(self) -> None:
+        schema_root = CORPUS_ROOT / "schemas"
+        core = read_json(REPOSITORY_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-semantic-core.schema.json")
+        calligrapher_schema = read_json(schema_root / "calligrapher.schema.json")
+        work_schema = read_json(schema_root / "work.schema.json")
+        catalogue_schema = read_json(schema_root / "calligrapher-catalogue.schema.json")
+        registry = Registry().with_resources([
+            (core["$id"], Resource.from_contents(core)),
+        ])
+        catalogue = read_json(CORPUS_ROOT / "catalogues" / "calligrapher_catalogue.json")
+        Draft202012Validator(catalogue_schema, registry=registry).validate(catalogue)
+        for person in catalogue["calligraphers"]:
+            calligrapher = read_json(CORPUS_ROOT / "calligraphers" / person["id"] / "calligrapher.json")
+            Draft202012Validator(calligrapher_schema, registry=registry).validate(calligrapher)
+            for work_id in person["work_ids"]:
+                work = read_json(CORPUS_ROOT / "calligraphers" / person["id"] / "works" / work_id / "work.json")
+                Draft202012Validator(work_schema, registry=registry).validate(work)
 
     def test_yan_corpus_asset_paths_and_hashes(self) -> None:
         yan_dir = CORPUS_ROOT / "calligraphers" / "yan_zhenqing"
