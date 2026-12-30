@@ -3,8 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import unittest
-from jsonschema import Draft202012Validator, validate
-from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies
+from jsonschema import Draft202012Validator, validate\nfrom referencing import Registry, Resource
+from layer2_notation.notation_system.validation.taxonomy_loader import (\n    build_portable_concept_reference, load_all_domain_taxonomies, load_domain_taxonomy,\n)
 
 ROOT = Path(__file__).resolve().parents[4]
 SCHEMA_DIR = ROOT / "layer2_notation" / "notation_system" / "schemas"
@@ -99,6 +99,64 @@ class JsonNativeContractTests(unittest.TestCase):
         self.assertIn("source_refs", schema["properties"]); self.assertIn("evidence_refs", decomposition["properties"])
         self.assertIn("treeNode", schema["$defs"])
         self.assertEqual(self.schemas["cwsr-component-entity.schema.json"]["properties"]["taxonomy_concept_id"]["pattern"], "^cwsr\\.work\\.")
+
+    def test_shared_scope_contract_is_complete_and_portable(self):
+        core = self.schemas["cwsr-semantic-core.schema.json"]
+        scope_schema = self.schemas["cwsr-shared-structural-scopes.schema.json"]
+        scope_data = json.loads((ROOT / "layer2_notation" / "notation_system" / "taxonomy" / "shared" / "scopes.json").read_text(encoding="utf-8"))
+        registry = Registry().with_resources([
+            (core["$id"], Resource.from_contents(core)),
+            (scope_schema["$id"], Resource.from_contents(scope_schema)),
+        ])
+        validator = Draft202012Validator(scope_schema, registry=registry)
+        self.assertEqual(list(validator.iter_errors(scope_data)), [])
+        scopes = {item["id"]: item for item in scope_data["scope_axis"]}
+        self.assertEqual(set(scopes), {"stroke", "character", "line", "page", "whole_work"})
+        self.assertEqual(scopes["stroke"]["parent_scope"], "character")
+        self.assertEqual(scopes["character"]["parent_scope"], "line")
+        self.assertEqual(scopes["line"]["parent_scope"], "page")
+        self.assertEqual(scopes["page"]["parent_scope"], "whole_work")
+        self.assertNotIn("parent_scope", scopes["whole_work"])
+
+    def test_all_248_taxonomy_concepts_have_explicit_semantic_contract(self):
+        domains = load_all_domain_taxonomies()
+        self.assertEqual({name: len(data["concepts"]) for name, data in domains.items()},
+                         {"WORK": 179, "RHYTHM": 37, "PERFORMANCE": 32})
+        for domain, data in domains.items():
+            for concept in data["concepts"]:
+                with self.subTest(concept=concept["id"]):
+                    self.assertTrue(concept["semantic_definition"])
+                    self.assertIn(concept["ontology"]["kind"], {
+                        "class", "relation", "attribute", "process", "event", "role",
+                        "artifact", "method", "model", "other", "unresolved"})
+                    self.assertEqual(set(concept["ontology"]["scope"]), set(concept["scope"]))
+                    self.assertTrue(concept["semantic_review"]["review_required"])
+
+    def test_domain_taxonomy_schema_resolves_shared_semantic_refs(self):
+        schema = json.loads((SCHEMA_DIR / "cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8"))
+        resources = []
+        for path in SCHEMA_DIR.glob("*.schema.json"):
+            document = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(document.get("$id"), str):
+                resources.append((document["$id"], Resource.from_contents(document)))
+        registry = Registry().with_resources(resources)
+        validator = Draft202012Validator(schema, registry=registry)
+        for domain in ("WORK", "RHYTHM", "PERFORMANCE"):
+            with self.subTest(domain=domain):
+                payload = load_domain_taxonomy(domain)
+                self.assertEqual(list(validator.iter_errors(payload)), [])
+
+    def test_portable_concept_reference_contains_definition_and_ontology(self):
+        domains = load_all_domain_taxonomies()
+        concept = domains["WORK"]["concepts"][0]
+        ref = build_portable_concept_reference("WORK", concept, domains["WORK"]["taxonomy_version"])
+        self.assertEqual(ref["concept_id"], concept["id"])
+        self.assertEqual(ref["semantic_definition"], concept["semantic_definition"])
+        self.assertEqual(ref["ontology"], concept["ontology"])
+        core = self.schemas["cwsr-semantic-core.schema.json"]
+        schema = {"$ref": core["$id"] + "#/$defs/conceptReference"}
+        registry = Registry().with_resource(core["$id"], Resource.from_contents(core))
+        self.assertEqual(list(Draft202012Validator(schema, registry=registry).iter_errors(ref)), [])
 
 if __name__ == "__main__":
     unittest.main()
