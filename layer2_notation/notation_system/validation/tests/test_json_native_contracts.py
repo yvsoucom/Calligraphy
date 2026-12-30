@@ -3,8 +3,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import unittest
-from jsonschema import Draft202012Validator, validate\nfrom referencing import Registry, Resource
-from layer2_notation.notation_system.validation.taxonomy_loader import (\n    build_portable_concept_reference, load_all_domain_taxonomies, load_domain_taxonomy,\n)
+from jsonschema import Draft202012Validator, validate
+from referencing import Registry, Resource
+from layer2_notation.notation_system.validation.taxonomy_loader import (
+    build_portable_concept_reference, load_all_domain_taxonomies, load_domain_taxonomy,
+)
 
 ROOT = Path(__file__).resolve().parents[4]
 SCHEMA_DIR = ROOT / "layer2_notation" / "notation_system" / "schemas"
