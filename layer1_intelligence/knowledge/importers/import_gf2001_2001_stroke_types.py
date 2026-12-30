@@ -6,7 +6,7 @@
 The importer deliberately does not treat provisional OCR text as canonical data.
 Each source row must be checked against the official PDF and supplied with a
 stable semantic concept_suffix before it can be emitted. The default is a
-read-only dry run; --write is required to create/replace the output file.
+read-only dry run; --write is required to create output, and --overwrite is additionally required to replace an existing file.
 """
 from __future__ import annotations
 
@@ -50,6 +50,7 @@ def validate_source(source: dict[str, Any]) -> list[str]:
         return errors
     seen_numbers: set[str] = set()
     seen_suffixes: set[str] = set()
+    has_verified_rows = False
     for index, row in enumerate(entries):
         if not isinstance(row, dict):
             errors.append(f"entries[{index}] must be an object")
@@ -65,6 +66,7 @@ def validate_source(source: dict[str, Any]) -> list[str]:
             if not isinstance(row.get(field), str) or not row[field].strip():
                 errors.append(f"entries[{index}].{field} must be a non-empty string")
         if row.get("transcription_status") == "VERIFIED_AGAINST_OFFICIAL_PDF":
+            has_verified_rows = True
             glyph = row.get("glyph")
             suffix = row.get("concept_suffix")
             if not isinstance(glyph, str) or not glyph.strip():
@@ -80,6 +82,8 @@ def validate_source(source: dict[str, Any]) -> list[str]:
                 errors.append(f"verified entry {number} requires a printed page and row locator")
     if seen_numbers and seen_numbers != {f"5.{n}" for n in range(1, 26)}:
         errors.append("source entry numbers must cover 5.1 through 5.25 exactly")
+    if has_verified_rows and source.get("rights_status") != "redistribution_permission_cleared":
+        errors.append("verified rows cannot be exported until source redistribution permission is cleared")
     return errors
 
 
@@ -176,7 +180,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--write", action="store_true", help="write the generated catalogue; otherwise dry-run only")
+    parser.add_argument("--overwrite", action="store_true", help="allow replacing an existing output file; requires --write")
     args = parser.parse_args(argv)
+
+    if args.overwrite and not args.write:
+        print("ERROR: --overwrite requires --write.", file=sys.stderr)
+        return 2
 
     source = load_json(args.source)
     errors = validate_source(source)
@@ -197,6 +206,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not catalogue["concepts"]:
         print("ERROR: refusing to write an empty catalogue; verify source rows first.", file=sys.stderr)
+        return 2
+    if source.get("rights_status") != "redistribution_permission_cleared":
+        print("ERROR: refusing export until source redistribution permission is cleared.", file=sys.stderr)
+        return 2
+    if args.output.exists() and not args.overwrite:
+        print("ERROR: output already exists; pass --overwrite to replace it.", file=sys.stderr)
         return 2
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
