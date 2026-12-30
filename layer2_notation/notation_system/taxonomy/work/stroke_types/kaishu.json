@@ -118,7 +118,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.wan_gou",
@@ -190,7 +191,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.na",
@@ -257,7 +259,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.ti",
@@ -323,7 +326,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.pie",
@@ -390,7 +394,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.pie_zhe",
@@ -461,7 +466,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.pie_dian",
@@ -532,7 +538,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.xie_gou",
@@ -604,7 +611,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng",
@@ -671,7 +679,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe",
@@ -743,7 +752,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan",
@@ -814,7 +824,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan_gou",
@@ -886,7 +897,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe",
@@ -958,7 +970,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe",
@@ -1029,7 +1042,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe_gou",
@@ -1100,7 +1114,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_pie",
@@ -1171,7 +1186,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_ti",
@@ -1242,7 +1258,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_gou",
@@ -1314,7 +1331,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_pie",
@@ -1385,7 +1403,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_pie_wan_gou",
@@ -1456,7 +1475,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_xie_gou",
@@ -1527,7 +1547,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_gou",
@@ -1599,7 +1620,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.dian",
@@ -1665,7 +1687,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu",
@@ -1732,7 +1755,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_wan",
@@ -1804,7 +1828,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_wan_gou",
@@ -1876,7 +1901,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_zhe",
@@ -1948,7 +1974,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe",
@@ -2019,7 +2046,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe_gou",
@@ -2091,7 +2119,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_zhe_pie",
@@ -2162,7 +2191,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_ti",
@@ -2233,7 +2263,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_gou",
@@ -2305,7 +2336,8 @@
         ],
         "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       },
-      "family": "script_specific_stroke_type"
+      "family": "script_specific_stroke_type",
+      "relations": []
     }
   ],
   "feature_names_present": [
