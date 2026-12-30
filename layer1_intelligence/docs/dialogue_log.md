@@ -75,3 +75,49 @@ All affected JSON documents were fetched from the branch and parsed as JSON; all
 ### Remaining approved work
 
 Continue by composing entity/name/occurrence contracts into active character, component, calligrapher, work and resource schemas; type score concept references; integrate the CRS implementation binding; migrate consumers/loaders/validators; perform evidence-based semantic review and ontology authoring for all 248 concepts; add conformance/reference-integrity tests; and run full CI. Frozen and legacy schemas remain unchanged. Keep changes on `research/three-layer-agi`; do not merge to `master`.
+
+
+## 2026-12-30 — CWSR schema directory reorganization: level-first, domain-specific schemas
+
+The user specified and approved a level-first CWSR schema directory architecture. The five structural levels are whole, page, line, character and stroke. Each level must own its own three domain schemas: WORK, RHYTHM and PERFORMANCE. These are not one shared set of domain schemas applied indiscriminately to every level.
+
+### Target directory structure
+
+```text
+schemas/
+└── cwsr/
+    ├── shared/
+    │   ├── semantic-core.schema.json
+    │   ├── structural-scope.schema.json
+    │   ├── entity-identity.schema.json
+    │   ├── name-representation.schema.json
+    │   ├── typed-relation.schema.json
+    │   ├── occurrence-reference.schema.json
+    │   └── evidence-provenance.schema.json
+    ├── whole/{work,rhythm,performance}/
+    ├── page/{work,rhythm,performance}/
+    ├── line/{work,rhythm,performance}/
+    ├── character/{work,rhythm,performance}/
+    └── stroke/{work,rhythm,performance}/
+```
+
+Each domain subdirectory contains its level-specific schema(s). Filenames are illustrative and must be finalized after auditing existing schema IDs and consumers.
+
+### Normative architectural rules
+
+1. Level first: every CWSR domain schema belongs to exactly one structural level and one domain.
+2. Three domain subdirectories per level: whole, page, line, character and stroke each contain WORK, RHYTHM and PERFORMANCE directories.
+3. No generic domain schema in shared: shared contains genuinely cross-level primitives/contracts only. It must not contain generic WORK, RHYTHM or PERFORMANCE schemas that obscure level-specific semantics.
+4. Meaning is level-specific: WORK at whole-work level describes whole-work written organization; WORK at page level describes page-level written organization, and likewise for line, character and stroke. Apply this independently to RHYTHM and PERFORMANCE. Similar concepts may reuse invariant primitives, but each level/domain schema must state its own meaning and constraints.
+5. Shared means genuinely invariant: semantic ontology primitives, localized text/name representation, identity, typed relation, evidence/provenance, common identifiers and reference mechanics may be shared. Shared definitions must not erase level, domain, scope, event granularity or constraints.
+6. Hierarchy is explicit: whole → page → line → character → stroke. Parent/child containment and ordering are typed relations. Stroke detail remains optional within a character when source/score granularity does not provide it; the stroke-level schema still exists.
+7. WORK, RHYTHM and PERFORMANCE remain the only CWSR domains. The five levels are structural scopes, not extra domains.
+8. Schema vs data: schema directories contain contracts. Canonical taxonomy concepts, character/component entities and score occurrences remain in their respective data/ontology locations.
+9. Versioning and migration: inventory every schema, $id, $ref, loader, validator, Composer, renderer, test and CI reference before moving files. Update references atomically; preserve frozen/legacy schemas and historical validation; provide explicit crosswalks for renamed/replaced active schemas.
+10. Validation: validate all 15 level/domain schemas, shared reference closure, level/domain compatibility, data conformance, loader dispatch and historical validation. Do not claim success until tests and CI are run.
+
+### Intended outcome
+
+CWSR is a 5 × 3 schema matrix: five structural levels, each with three independent domain-specific schema families. The shared directory provides reusable technical and semantic primitives only. This makes each domain's meaning explicit at each level and prevents a generic cross-level schema from flattening important differences.
+
+The user requested that this architecture discussion be saved and that schema directories be reorganized accordingly. Implementation remains on research/three-layer-agi; master must remain untouched. This record does not claim that any directory move or schema mutation has already occurred.
