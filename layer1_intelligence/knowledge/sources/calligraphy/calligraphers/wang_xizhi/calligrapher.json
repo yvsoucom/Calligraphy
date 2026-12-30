@@ -4,5 +4,27 @@
   "name_zh": "王羲之",
   "name_latin": "Wang Xizhi",
   "identity_status": "historical_calligrapher",
-  "works": ["kuai_xue_shi_qing"]
+  "works": [
+    "kuai_xue_shi_qing"
+  ],
+  "name_representations": [
+    {
+      "value": "王羲之",
+      "representation_kind": "preferred_name",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/wang_xizhi/calligrapher.json"
+      ]
+    },
+    {
+      "value": "Wang Xizhi",
+      "representation_kind": "transliteration",
+      "language": "und",
+      "script": "Latn",
+      "scheme": "catalogue_latin_form",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/wang_xizhi/calligrapher.json"
+      ]
+    }
+  ]
 }
