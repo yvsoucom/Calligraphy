@@ -301,6 +301,27 @@ def build_records(unihan: dict[int, dict[str, str]],
                 "identity_kind": "encoded_character",
                 "notes": "Unicode code point identifies the encoded character; glyph forms and structural analyses remain separate.",
             },
+            "entity_semantics": {
+                "entity_id": record_id,
+                "entity_type": "CJK_GRAPHEMIC_CHARACTER",
+                "identity_definition": {
+                    "en": f"The encoded CJK character identity designated by Unicode code point U+{cp:04X}. Language-specific readings and lexical meanings, glyph forms, historical variants and calligraphic realizations are modeled separately and are not inferred from this identity record.",
+                    "zh": f"由 Unicode 码位 U+{cp:04X} 标识的编码 CJK 字符身份。语言特定的读音与词义、字形形式、历史异体及书法实现分别建模，不由此身份记录推断。"
+                },
+                "names": [{
+                    "value": glyph,
+                    "representation_kind": "glyph_form",
+                    "language": "und",
+                    "source_refs": [f"unihan:{unihan_ref['locator']}"]
+                }],
+                "status": "SOURCE_SUPPORTED",
+                "evidence": [{
+                    "source_ref": f"unihan:{unihan_ref['locator']}",
+                    "evidence_role": "unicode_encoded_character_identity",
+                    "locator": unihan_ref["locator"],
+                    "notes": "Unicode Unihan source supports encoded character identity only; it does not establish script-specific glyph form, reading, decomposition or calligraphic semantics."
+                }]
+            },
             "epistemic_status": "candidate",
             "source_refs": [unihan_ref],
             "source_properties": props,
@@ -358,9 +379,13 @@ def validate_records(records: list[dict[str, Any]]) -> None:
     source_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-source-reference.schema.json"
     character_schema = json.loads(character_path.read_text(encoding="utf-8"))
     source_schema = json.loads(source_path.read_text(encoding="utf-8"))
-    registry = Registry().with_resource(
-        character_schema["$id"], Resource.from_contents(character_schema)
-    ).with_resource(source_schema["$id"], Resource.from_contents(source_schema))
+    core_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-semantic-core.schema.json"
+    core_schema = json.loads(core_path.read_text(encoding="utf-8"))
+    registry = Registry().with_resources([
+        (character_schema["$id"], Resource.from_contents(character_schema)),
+        (source_schema["$id"], Resource.from_contents(source_schema)),
+        (core_schema["$id"], Resource.from_contents(core_schema)),
+    ])
     validator = Draft202012Validator(character_schema, registry=registry)
     errors = []
     for index, record in enumerate(records):
@@ -381,11 +406,14 @@ def validate_corpus_files(output: Path) -> None:
     shard_schema = json.loads((schema_dir / "cwsr-character-shard.schema.json").read_text(encoding="utf-8"))
     character_schema = json.loads((schema_dir / "cwsr-character.schema.json").read_text(encoding="utf-8"))
     source_schema = json.loads((schema_dir / "cwsr-source-reference.schema.json").read_text(encoding="utf-8"))
+    core_schema = json.loads((schema_dir / "cwsr-semantic-core.schema.json").read_text(encoding="utf-8"))
     index = json.loads((output / "index.json").read_text(encoding="utf-8"))
     Draft202012Validator(index_schema).validate(index)
-    registry = Registry().with_resource(
-        character_schema["$id"], Resource.from_contents(character_schema)
-    ).with_resource(source_schema["$id"], Resource.from_contents(source_schema))
+    registry = Registry().with_resources([
+        (character_schema["$id"], Resource.from_contents(character_schema)),
+        (source_schema["$id"], Resource.from_contents(source_schema)),
+        (core_schema["$id"], Resource.from_contents(core_schema)),
+    ])
     shard_validator = Draft202012Validator(shard_schema, registry=registry)
     indexed: dict[str, str] = {}
     for entry in index["entries"]:
