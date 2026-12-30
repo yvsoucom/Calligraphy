@@ -49,15 +49,12 @@ def load_schema_bundle(
             if structure is None:
                 raise ValueError("Shared v1.2.2 structural schema is missing")
             character = structure.get("$defs", {}).get("characterNode")
-            if not isinstance(character, dict) or not character.get("allOf"):
+            if not isinstance(character, dict):
                 raise ValueError("Shared v1.2.2 schema is missing $defs.characterNode")
-            base = character["allOf"][0]
-            if not isinstance(base, dict):
-                raise ValueError("Shared character base schema is malformed")
-            base["required"] = [
-                key for key in base.get("required", []) if key != "stroke_plan"
+            character["required"] = [
+                key for key in character.get("required", []) if key != "stroke_plan"
             ]
-            base.setdefault("properties", {})["stroke_plan"] = {}
+            character.setdefault("properties", {})["stroke_plan"] = {}
         for path, document in documents.items():
             schema_id = document.get("$id")
             if not isinstance(schema_id, str) or not schema_id:
