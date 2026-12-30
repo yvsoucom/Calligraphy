@@ -7,7 +7,7 @@
   "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
   "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
   "table_printed_page": 6,
-  "transcription_basis": "Chinese name fields cross-checked against the Ministry of Education PDF text extraction for the table on printed page 6. PDF text extraction is not a visual verification of the scanned glyphs.",
+  "transcription_basis": "Full-name and short/common-name fields transcribed from the official scanned table and visually checked on printed pages 6–7. Representative glyphs were visually inspected on the same pages; they are not digitized as Unicode characters.",
   "rights_status": "redistribution_permission_not_verified",
   "entries": [
     {
@@ -15,350 +15,475 @@
       "full_name_zh": "横折竖",
       "short_name_zh": "横折",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_shu",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.1"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.2",
       "full_name_zh": "横折撇",
       "short_name_zh": "横撇",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_pie",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.2"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.3",
       "full_name_zh": "横钩",
       "short_name_zh": null,
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_gou",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.3"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.4",
       "full_name_zh": "竖折横",
       "short_name_zh": "竖折",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "shu_zhe_heng",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.4"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.5",
       "full_name_zh": "竖弯横",
       "short_name_zh": "竖弯",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "shu_wan_heng",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.5"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.6",
       "full_name_zh": "竖折提",
       "short_name_zh": "竖提",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "shu_zhe_ti",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.6"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.7",
       "full_name_zh": "撇折横",
       "short_name_zh": "撇折",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "pie_zhe_heng",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.7"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.8",
       "full_name_zh": "撇折点",
       "short_name_zh": "撇点",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "pie_zhe_dian",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.8"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.9",
       "full_name_zh": "撇钩",
-      "short_name_zh": "撇钩",
+      "short_name_zh": null,
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "pie_gou",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.9"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.10",
       "full_name_zh": "弯竖钩",
       "short_name_zh": "弯钩（俗称）",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "wan_shu_gou",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.10"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.11",
-      "full_name_zh": "斜钩",
+      "full_name_zh": "捺钩",
       "short_name_zh": "斜钩（俗称）",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "na_gou",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.11"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.12",
       "full_name_zh": "横折竖折横",
       "short_name_zh": "横折折",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_shu_zhe_heng",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.12"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.13",
-      "full_name_zh": "横折竖弯钩",
-      "short_name_zh": "横折弯钩",
+      "full_name_zh": "横折竖弯横",
+      "short_name_zh": "横折弯",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_shu_wan_heng",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.13"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.14",
-      "full_name_zh": "横折竖提",
+      "full_name_zh": "横折竖折提",
       "short_name_zh": "横折提",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_shu_zhe_ti",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.14"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.15",
       "full_name_zh": "横折竖钩",
       "short_name_zh": "横折钩",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_shu_gou",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.15"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.16",
-      "full_name_zh": "横折折钩",
-      "short_name_zh": "横折钩（俗称）",
+      "full_name_zh": "横折捺钩",
+      "short_name_zh": "横斜钩（俗称）",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_na_gou",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.16"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.17",
-      "full_name_zh": "竖折横",
-      "short_name_zh": "竖折横",
+      "full_name_zh": "竖折横折竖",
+      "short_name_zh": "竖折折",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "shu_zhe_heng_zhe_shu",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.17"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.18",
-      "full_name_zh": "竖折横撇",
+      "full_name_zh": "竖折横折撇",
       "short_name_zh": "竖折撇",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "shu_zhe_heng_zhe_pie",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.18"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.19",
-      "full_name_zh": "竖弯钩",
+      "full_name_zh": "竖弯横钩",
       "short_name_zh": "竖弯钩",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "shu_wan_heng_gou",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.19"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.20",
-      "full_name_zh": "横折横折",
-      "short_name_zh": "横折折",
+      "full_name_zh": "横折竖折横折竖",
+      "short_name_zh": "横折折折",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_shu_zhe_heng_zhe_shu",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.20"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.21",
-      "full_name_zh": "横折竖横撇",
+      "full_name_zh": "横折竖折横折撇",
       "short_name_zh": "横折折撇",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_shu_zhe_heng_zhe_pie",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.21"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.22",
-      "full_name_zh": "横折竖弯钩",
+      "full_name_zh": "横折竖弯横钩",
       "short_name_zh": "横折弯钩",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_shu_wan_heng_gou",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.22"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.23",
-      "full_name_zh": "横折撇弯钩",
-      "short_name_zh": "横折弯钩",
+      "full_name_zh": "横折撇折弯竖钩",
+      "short_name_zh": "横撇弯钩（俗称）",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_pie_zhe_wan_shu_gou",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.23"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.24",
-      "full_name_zh": "竖折横钩",
+      "full_name_zh": "竖折横折竖钩",
       "short_name_zh": "竖折折钩",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "shu_zhe_heng_zhe_shu_gou",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.24"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     },
     {
       "source_entry_number": "5.25",
-      "full_name_zh": "横折竖横折钩",
-      "short_name_zh": "横折折钩",
+      "full_name_zh": "横折竖折横折竖钩",
+      "short_name_zh": "横折折折钩",
       "glyph": null,
-      "concept_suffix": null,
-      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
+      "concept_suffix": "heng_zhe_shu_zhe_heng_zhe_shu_gou",
+      "transcription_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
       "source_locator": {
-        "printed_page": 6,
+        "printed_page": 7,
         "table": "Turning-stroke table",
         "row": "5.25"
       },
-      "verification_note": "Name fields checked against the official PDF text extraction; exact representative glyph has not been visually verified and remains null. This row is not import-eligible."
+      "verification_note": "Full name, short/common name, and representative glyph visually checked against the scanned official table. The glyph image remains represented by the cited source PDF rather than an approximate Unicode substitution. Semantic suffix is proposed and awaits ontology review; this row is not import-eligible.",
+      "glyph_verification": {
+        "status": "VISUALLY_CHECKED_NOT_DIGITIZED",
+        "note": "Representative glyph visually checked against the scanned official table. The source glyph is a drawn stroke-form image, not a reliable single Unicode character; glyph remains null rather than substituting an approximation."
+      },
+      "concept_suffix_status": "PROPOSED_SEMANTIC_ID"
     }
   ],
   "supplemental_notes": [
@@ -369,5 +494,10 @@
       "transcription_status": "UNVERIFIED_SUPPLEMENTAL_NOTE"
     }
   ],
-  "verification_method": "Official PDF text extraction at printed page 6; not a visual glyph verification. Source glyph values are intentionally left null."
+  "verification_method": "Direct visual inspection of the scanned official PDF table on printed pages 6–7. Names and representative glyph forms visually checked; glyph images intentionally remain null pending a faithful digital glyph representation.",
+  "table_printed_pages": [
+    6,
+    7
+  ],
+  "glyph_representation_policy": "Do not substitute approximate Unicode characters for the standard's drawn representative glyphs. Preserve the official PDF as the visual source until a faithful image/vector representation is prepared."
 }
