@@ -184,3 +184,27 @@ The user refined and approved the directory reorganization with the following bi
 9. Run schema validation, full transitive reference checks, loader/Composer/renderer tests, legacy fixture validation and CI. Report exact moved/archived files and proof of usage analysis. Do not claim success until verified.
 
 This refines the previously approved level-first schema layout; it does not supersede the 5 × 3 structure. The top-level v1.2.2 CWSR schema remains in place as the entry contract. Implementation is authorized on research/three-layer-agi only; master remains untouched. This record saves the requirement and does not itself claim that moves or ref updates have been performed.
+
+
+## 2026-12-30 — CWSR 5×3 schema migration: live-branch audit checkpoint
+
+The user asked to continue the approved CWSR schema reorganization and save this discussion. The audit was performed against the live `research/three-layer-agi` branch at baseline commit `3b02fc43739fe9302c1b3d3cae9cc67c60b64dcb`. The repository default branch is `master`; no changes were made to it.
+
+### Confirmed current state
+
+- The v1.2.2 public entry schema is currently `layer2_notation/notation_system/schemas/cwsr-score-v1.2.2.schema.json`; it must remain at the CWSR schema top level.
+- The current v1.2.2 entry schema directly references the flat-file support modules `cwsr-score-reusable-v1.2.2.schema.json`, `cwsr-whole-work-v1.2.2.schema.json`, `cwsr-rhythm-dimension-v1.2.2.schema.json` and `cwsr-performance-dimension-v1.2.2.schema.json`.
+- The five flat-file level wrappers (whole-work, page, line, character-occurrence, stroke) currently delegate to named definitions in the reusable schema library. They do not yet form five independently composed WORK/RHYTHM/PERFORMANCE schema families.
+- The three flat-file domain wrappers (WORK, RHYTHM, PERFORMANCE) likewise delegate to generic domain definitions in the reusable library. This is the legacy organization to be decomposed; simply copying these wrappers into 15 directories would not meet the approved level-specific semantics requirement.
+- The reusable v1.2.2 library currently combines shared primitives, all five structural occurrence definitions, and generic WORK/RHYTHM/PERFORMANCE structures. It therefore cannot simply be relabeled as a shared-only contract.
+- The current offline loader at `layer2_notation/notation_system/validation/cwsr_schema_loader.py` loads v1.2.2 support schemas using `SCHEMA_DIR.glob("*.schema.json")`. It will need recursive discovery or an explicit schema manifest once active support modules move into nested level/domain directories. Its historical v1.2.1 loading path must remain supported.
+- The existing CWSR schema README documents the flat compositional modules and must be updated after the migration.
+- Existing historical schemas already reside under `schemas/legacy/`; those and the still-supported v1.2.1 entry schema must not be treated as unused merely because they are not the current authoring target.
+
+### Migration implications and safety boundary
+
+The next implementation unit is to split the existing monolithic reusable definitions into (a) genuinely cross-level shared primitives/contracts and (b) fifteen level-specific domain modules: whole/work, whole/rhythm, whole/performance; page/work, page/rhythm, page/performance; line/work, line/rhythm, line/performance; character/work, character/rhythm, character/performance; stroke/work, stroke/rhythm, stroke/performance. Each module must express that level's own domain meaning and constraints. Shared structural identity and common primitive contracts may be referenced across modules, but no generic domain schema may remain as an active shared authority.
+
+Before moving or retiring any flat support schema, trace all schema IDs and transitive references plus loader/validator, Composer, renderer, stored score, test, documentation and CI consumers. Preserve stable public schema IDs where possible; where a canonical path changes, provide explicit local resolver mappings/crosswalks so the historical identifiers continue to resolve offline. Keep the v1.2.2 top-level schema in place and change only its references/composition as required by the new modules. Move a file to `legacy/` only after this usage and compatibility analysis demonstrates that it is no longer an active authority.
+
+No production schema files, loader, Composer, renderer, data instances or tests were changed in this audit checkpoint. This is deliberate: the existing reusable library intermixes all five levels and all three domains, so a directory-only move or superficial wrapper duplication would create the appearance of compliance without implementing the approved architecture. Continue with the semantic split and dependency crosswalk before atomic path migration; then validate schema closure, v1.2.1/v1.2.2 score fixtures, Composer, renderer and CI.
