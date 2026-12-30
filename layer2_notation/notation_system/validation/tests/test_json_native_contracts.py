@@ -83,9 +83,18 @@ class JsonNativeContractTests(unittest.TestCase):
     def test_component_entity_contains_its_own_forms(self):
         entity = {"schema_id": "cwsr.component_entity", "schema_version": "1.1.0",
             "component_entity_id": "source-a:component-001", "canonical_label": "木", "component_type": "component",
-            "identity_status": "candidate", "forms": [{"form_id": "source-a:form-001", "glyph": "木",
+            "identity_status": "candidate",
+            "entity_semantics": {
+                "entity_id": "source-a:component-001", "entity_type": "CJK_COMPONENT_ENTITY",
+                "identity_definition": {"en": "A source-scoped component entity represented by this fixture; component identity is distinct from a glyph occurrence.", "zh": "此测试夹具表示的来源范围部件实体；部件身份与字形出现实例不同。"},
+                "names": [{"value": "木", "representation_kind": "glyph_form", "language": "und"}],
+                "ontology": {"kind": "individual", "subject_area": {"en": "CJK component entity"}, "scope": ["component"], "attributes": [], "constraints": [], "relations": []},
+                "status": "PROVISIONAL",
+                "evidence": [{"source_ref": "fixture:component", "evidence_role": "synthetic_test_fixture"}]
+            },
+            "forms": [{"form_id": "source-a:form-001", "glyph": "木",
                 "script_profile": "CJK", "form_kind": "registry_form", "form_status": "candidate"}]}
-        validate(entity, self.schemas["cwsr-component-entity.schema.json"])
+        Draft202012Validator(self.schemas["cwsr-component-entity.schema.json"], registry=self.registry).validate(entity)
         self.assertNotIn("cwsr-character-form.schema.json", self.schemas)
         self.assertNotIn("cwsr-component-form.schema.json", self.schemas)
 
