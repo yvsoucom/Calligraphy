@@ -13,5 +13,31 @@
   "license": "National Palace Museum offers 1MP CC0 and 6MP CC BY 4.0 image options; verify the selected file's applicable license.",
   "attribution": "清何紹基隸書橫幅。國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw",
   "asset_status": "metadata_only; download pending",
-  "limitations": "Prefer the official NPM download page if the Wikimedia mirror is unavailable."
+  "limitations": "Prefer the official NPM download page if the Wikimedia mirror is unavailable.",
+  "title_representations": [
+    {
+      "value": "清何紹基隸書橫幅",
+      "representation_kind": "title",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/he_shaoji/works/clerical_script_horizontal/work.json"
+      ]
+    },
+    {
+      "value": "Calligraphy in Clerical Script",
+      "representation_kind": "title",
+      "language": "en",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/he_shaoji/works/clerical_script_horizontal/work.json"
+      ]
+    }
+  ],
+  "creator_entity_ref": {
+    "entity_id": "he_shaoji",
+    "entity_type": "calligrapher",
+    "identity_definition": {
+      "en": "The individual represented by the linked calligrapher catalogue record. This reference identifies the catalogue entity and does not independently establish the authenticity or authorship of this work.",
+      "zh": "由所链接书法家目录记录表示的个人实体。此引用用于标识目录人物实体，并不独立证明本作品的真伪或作者归属。"
+    }
+  }
 }
