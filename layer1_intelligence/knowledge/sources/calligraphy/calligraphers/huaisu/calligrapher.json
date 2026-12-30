@@ -4,5 +4,27 @@
   "name_zh": "懷素",
   "name_latin": "Huaisu",
   "identity_status": "historical_calligrapher",
-  "works": ["autobiography"]
+  "works": [
+    "autobiography"
+  ],
+  "name_representations": [
+    {
+      "value": "懷素",
+      "representation_kind": "preferred_name",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/huaisu/calligrapher.json"
+      ]
+    },
+    {
+      "value": "Huaisu",
+      "representation_kind": "transliteration",
+      "language": "und",
+      "script": "Latn",
+      "scheme": "catalogue_latin_form",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/huaisu/calligrapher.json"
+      ]
+    }
+  ]
 }
