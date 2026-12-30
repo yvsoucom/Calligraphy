@@ -677,3 +677,39 @@ Updated the importer to:
 - retain dry-run as the default and continue refusing empty catalogues.
 
 Added unit tests covering name-only/unverified row skipping, glyph/suffix requirements, rights gating, semantic-suffix IDs, overwrite protection, and argument validation. No Layer-2 catalogue was generated or written. The existing 32-entry Kaishu catalogue was inspected; no equivalence mapping or taxonomy merge was performed. Runtime tests still require CI or a repository checkout.
+
+## 2026-12-31 — GF 2001—2001 visual transcription and importer update
+
+The user confirmed that the table transcription is checked and approved proceeding with the official PDF already stored under `layer1_intelligence/knowledge/sources/documents/gf2001_2001/`. The scanned table images for printed pages 6 and 7 were inspected. All 25 numbered entries' full names, short/common names and representative glyph forms were checked against the printed table. The verified transcription includes corrections such as 5.11 `捺钩`, 5.13 `横折竖弯横`, 5.16 `横折捺钩`, 5.17 `竖折横折竖`, 5.20 `横折竖折横折竖`, 5.23 `横折撇折弯竖钩`, and 5.25 `横折竖折横折竖钩`. Printed short/common names remain separate from full names.
+
+### Layer-1 staging update
+
+Updated `layer1_intelligence/knowledge/sources/calligraphy/foundations/gf2001_2001_stroke_table.json`:
+- all 25 full/short names reflect the visually checked printed table;
+- all 25 representative glyph forms are marked visually checked;
+- source locators distinguish printed page 6 (5.1–5.11) and page 7 (5.12–5.25);
+- 25 unique semantic suffixes are recorded as proposed IDs, not expert-approved ontology;
+- `glyph` remains null because the drawn source forms are not safely representable by approximate Unicode characters; the official PDF page/row is retained as the visual reference;
+- the separate supplemental `乚` / 卧钩 note remains outside the 25 numbered rows;
+- redistribution permission remains `redistribution_permission_not_verified`.
+
+### Importer changes
+
+Updated `layer1_intelligence/knowledge/importers/import_gf2001_2001_stroke_types.py` to recognize the new status `NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED`. It now:
+- validates all 25 source row numbers and uniqueness/format of proposed semantic suffixes;
+- requires explicit visual-verification metadata and exact printed-page/row locators;
+- rejects approximate Unicode glyph substitutions and preserves `symbol.glyph: null`;
+- builds a Layer-2 preview with source PDF/page/row references for each representative glyph;
+- retains concepts as `PROPOSED`, ontology as unresolved and semantic review required;
+- keeps dry-run as default;
+- permits preview generation while rights are uncleared, but blocks all persistent writes until `rights_status` is `redistribution_permission_cleared`;
+- retains overwrite protection.
+
+Updated `layer1_intelligence/knowledge/importers/tests/test_import_gf2001_2001_stroke_types.py` for the visually verified/non-digitized glyph workflow, skipped rows, source locators, unique suffixes, rights-gated writes and overwrite protection.
+
+### Validation and boundaries
+
+The importer is designed to preview 25 concepts and skip none for the current staging record. A persistent Layer-2 catalogue was **not** generated because redistribution permission remains unverified. The Python test suite and importer dry-run have not been executed in this environment; tests are added but not claimed to pass. No CI result has been verified.
+
+Changes are on `research/three-layer-agi`; `master` remains untouched. No equivalence with the Kaishu catalogue is asserted, and no stroke-performance semantics are inferred from the printed glyph forms.
+
