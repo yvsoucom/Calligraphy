@@ -1405,6 +1405,20 @@
         },
         "resource_type_concept_ref": {
           "$ref": "cwsr-semantic-core.schema.json#/$defs/conceptReference"
+        },
+        "entity_semantics": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/entityIdentity",
+          "description": "Optional identity semantics for a particular reusable material/resource entity; distinct from this score's resource occurrence."
+        },
+        "resource_entity_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/entityReference",
+          "description": "Portable reference to a canonical brush, ink, paper/support or other resource entity."
+        },
+        "name_representations": {
+          "type": "array",
+          "items": {
+            "$ref": "cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+          }
         }
       }
     },
