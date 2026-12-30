@@ -38,6 +38,10 @@ class JsonNativeContractTests(unittest.TestCase):
             "entity_semantics": {
                 "entity_id": "char:example-001", "entity_type": "CJK_GRAPHEMIC_CHARACTER",
                 "identity_definition": {"en": "The encoded character identity designated by its Unicode code point; readings and glyph forms are separate.", "zh": "由 Unicode 码位标识的编码字符身份；读音和具体字形分别建模。"},
+                "ontology": {
+                    "kind": "individual", "subject_area": {"en": "CJK graphemic character entity"},
+                    "scope": ["character"], "attributes": [], "constraints": [], "relations": []
+                },
                 "names": [{"value": "𠮷", "representation_kind": "glyph_form", "language": "und"}],
                 "status": "SOURCE_SUPPORTED",
                 "evidence": [{"source_ref": "unihan:U+20BB7", "evidence_role": "unicode_encoded_character_identity"}]
@@ -63,6 +67,10 @@ class JsonNativeContractTests(unittest.TestCase):
             "identity": {"glyph": "水"}, "entity_semantics": {
                 "entity_id": "char:water", "entity_type": "CJK_GRAPHEMIC_CHARACTER",
                 "identity_definition": {"en": "The encoded character identity designated by its Unicode code point; readings and glyph forms are separate.", "zh": "由 Unicode 码位标识的编码字符身份；读音和具体字形分别建模。"},
+                "ontology": {
+                    "kind": "individual", "subject_area": {"en": "CJK graphemic character entity"},
+                    "scope": ["character"], "attributes": [], "constraints": [], "relations": []
+                },
                 "names": [{"value": "水", "representation_kind": "glyph_form", "language": "und"}],
                 "status": "SOURCE_SUPPORTED",
                 "evidence": [{"source_ref": "unihan:U+6C34", "evidence_role": "unicode_encoded_character_identity"}]
@@ -98,6 +106,10 @@ class JsonNativeContractTests(unittest.TestCase):
             "entity_semantics": {
                 "entity_id": "char:test", "entity_type": "CJK_GRAPHEMIC_CHARACTER",
                 "identity_definition": {"en": "A test fixture character identity; glyph forms and readings are modeled separately.", "zh": "测试夹具中的字符身份；字形形式与读音分别建模。"},
+                "ontology": {
+                    "kind": "individual", "subject_area": {"en": "CJK graphemic character entity"},
+                    "scope": ["character"], "attributes": [], "constraints": [], "relations": []
+                },
                 "names": [{"value": "測", "representation_kind": "glyph_form", "language": "und"}],
                 "status": "PROVISIONAL",
                 "evidence": [{"source_ref": "fixture:character-test", "evidence_role": "synthetic_test_fixture"}]
