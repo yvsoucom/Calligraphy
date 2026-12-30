@@ -605,6 +605,17 @@
         },
         "labels": {
           "$ref": "#/$defs/localizedText"
+        },
+        "status": {
+          "enum": [
+            "PROPOSED",
+            "PROVISIONAL",
+            "SOURCE_SUPPORTED",
+            "REVIEWED",
+            "VALIDATED",
+            "REJECTED",
+            "UNRESOLVED"
+          ]
         }
       },
       "additionalProperties": false
@@ -646,6 +657,19 @@
         "uri": {
           "type": "string",
           "format": "uri"
+        },
+        "semantic_review_status": {
+          "enum": [
+            "UNRESOLVED",
+            "CANDIDATE",
+            "PENDING_DOMAIN_REVIEW",
+            "REVIEWED",
+            "APPROVED",
+            "REJECTED"
+          ]
+        },
+        "review_required": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
