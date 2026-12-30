@@ -1,0 +1,38 @@
+{
+  "data_license_policy": "Importer code is MIT. Imported data retain source-specific licenses; the generated corpus is not wholly MIT-licensed.",
+  "excluded_inputs": [
+    "CHISE IDS (GPL-2.0-or-later)",
+    "cjkvi-ids ids.txt (CHISE-derived; GPL/CHISE lineage)",
+    "hfhchan/ids (deferred pending separate coverage and data-lineage review)",
+    "CJK Decomposition Data (not selected: archived and conflicting repository-level license statements)",
+    "Li Bai / 17-character sample",
+    "legacy per-poem character files"
+  ],
+  "generated_at": "2026-12-30T07:13:42.853208+00:00",
+  "importer_version": "2.1.0",
+  "parser_policy": "Only plain IDC expressions with dot separators are parsed. Custom annotations or unsupported syntax are preserved verbatim as unresolved nodes.",
+  "schema_version": "1.1.0",
+  "sources": [
+    {
+      "license": "Unicode License v3 (SPDX: Unicode-3.0)",
+      "license_file_sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "license_url": "https://www.unicode.org/license.txt",
+      "sha256": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e",
+      "source_id": "unihan",
+      "url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
+      "version": "18.0.0"
+    },
+    {
+      "copyright": "Copyright (c) 2021 Yi Bai",
+      "format": "Three tab-separated columns: character, primary IDS sequences, alternative IDS sequences; semicolon-separated entries.",
+      "license": "MIT License; Copyright (c) 2021 Yi Bai",
+      "license_file_sha256": "f1d89fe379529df4166f75142ff82c7cc302795ec992e2a64c189aa8733da419",
+      "license_url": "https://raw.githubusercontent.com/yi-bai/ids/2f5edf58fe49e4a0dcaba73097756c5f0172da07/LICENSE",
+      "provenance_assessment": "Repository README does not document upstream data lineage; retain as candidate source and do not claim independent corroboration.",
+      "revision": "2f5edf58fe49e4a0dcaba73097756c5f0172da07",
+      "sha256": "46fb58c7c0a90358830dd5e0ee980134b7aa02101a9a91387a501d64e9b42052",
+      "source_id": "yi_bai_ids",
+      "url": "https://raw.githubusercontent.com/yi-bai/ids/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt"
+    }
+  ]
+}
