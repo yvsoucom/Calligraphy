@@ -49,3 +49,10 @@ New scores are authored against `cwsr-score-v1.2.2.schema.json`. The local
 schema loader resolves its modular references offline. Historical v1.2.1
 scores remain supported by the semantic validator and version-specific PDF
 renderer.
+
+
+## Canonical character corpus
+
+The reusable CJK character corpus is a Layer-2 resource at `character_corpus/`, separate from the notation-system taxonomy. The taxonomy's `taxonomy/character/{work,rhythm,performance}/` directories contain character-level semantic concepts, not individual character entities.
+
+The corpus package contains curated `entities/` and `components/` areas, `indexes/index.json`, generated `shards/`, and `manifests/corpus_manifest.json`. Generated complete character records live only in shards; entity records are not duplicated. Index file paths are relative to the corpus root. Layer-1 source acquisition and generation remain in `layer1_intelligence/knowledge/importers/import_cjk_character_corpus.py`.

@@ -1,0 +1,17 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://yvsoucom.github.io/Calligraphy/schemas/cwsr-character-corpus-manifest.schema.json",
+  "title":"CWSR Character Corpus Source Manifest","type":"object","additionalProperties":true,
+  "required":["schema_version","importer_version","generated_at","sources","data_license_policy","excluded_inputs","parser_policy"],
+  "properties":{
+    "schema_version":{"const":"1.1.0"},
+    "importer_version":{"type":"string","minLength":1},
+    "generated_at":{"type":"string","format":"date-time"},
+    "sources":{"type":"array","minItems":1,"items":{"type":"object","required":["source_id","sha256","license"],"properties":{
+      "source_id":{"type":"string","minLength":1},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"license":{"type":"string","minLength":1}
+    },"additionalProperties":true}},
+    "data_license_policy":{"type":"string","minLength":1},
+    "excluded_inputs":{"type":"array","items":{"type":"string"}},
+    "parser_policy":{"type":"string","minLength":1}
+  }
+}

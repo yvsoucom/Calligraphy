@@ -55,7 +55,7 @@ Source trust, rights clearance, document review, claim verification, exact-glyph
 
 ## CJK character ontology corpus
 
-The canonical character corpus is stored under `layer2_notation/notation_system/taxonomy/character/` as JSON shards of at most 1,000 records plus `index.json`. Each index entry contains exactly two fields: `unicode` and `file`.
+The canonical character corpus is stored under `layer2_notation/character_corpus/`. Complete generated character records live in `shards/` (at most 1,000 per shard); `indexes/index.json` contains exactly `unicode` and corpus-root-relative `file` paths. `manifests/corpus_manifest.json` stores source provenance and licensing once. `entities/` and `components/` are reserved for separately curated records; generated shard records are not duplicated there.
 
 The active Layer-1 importer is `knowledge/importers/import_cjk_character_corpus.py`. It acquires Unicode Unihan 18.0 for encoded-character identity and verbatim Unicode properties, plus the pinned Yi Bai IDS dataset for separate structural decomposition candidates. Unihan readings are retained as source properties and normalized language-profile readings; they do not establish lexical meanings or calligraphic forms. Yi Bai expressions remain source-scoped candidates because their upstream lineage is not documented; primary and alternative expressions are kept distinct, raw expressions and locators are preserved, and unsupported custom syntax remains unresolved.
 

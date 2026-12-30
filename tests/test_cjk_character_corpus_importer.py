@@ -100,13 +100,17 @@ class CJKCharacterCorpusImporterTests(unittest.TestCase):
             result = write_corpus(records, Path(tmp), manifest)
             self.assertEqual(result["characters"], 1001)
             self.assertEqual(result["shards"], 2)
-            index = json.loads((Path(tmp) / "index.json").read_text(encoding="utf-8"))
+            index = json.loads((Path(tmp) / "indexes" / "index.json").read_text(encoding="utf-8"))
             self.assertEqual(set(index["entries"][0]), {"unicode", "file"})
-            self.assertEqual(index["entries"][0]["file"], "characters_0001.json")
-            shard1 = json.loads((Path(tmp) / "characters_0001.json").read_text(encoding="utf-8"))
-            shard2 = json.loads((Path(tmp) / "characters_0002.json").read_text(encoding="utf-8"))
+            self.assertEqual(index["entries"][0]["file"], "shards/characters_0001.json")
+            shard1 = json.loads((Path(tmp) / "shards" / "characters_0001.json").read_text(encoding="utf-8"))
+            shard2 = json.loads((Path(tmp) / "shards" / "characters_0002.json").read_text(encoding="utf-8"))
             self.assertEqual(len(shard1["records"]), 1000)
             self.assertEqual(len(shard2["records"]), 1)
+            self.assertNotIn("source_manifest", shard1)
+            self.assertTrue((Path(tmp) / "manifests" / "corpus_manifest.json").is_file())
+            self.assertTrue((Path(tmp) / "entities").is_dir())
+            self.assertTrue((Path(tmp) / "components").is_dir())
 
     def test_corpus_index_and_shards_validate_cross_references(self):
         records = build_records(
@@ -119,16 +123,35 @@ class CJKCharacterCorpusImporterTests(unittest.TestCase):
             {"unihan": "a" * 64, "yi_bai_ids": "b" * 64},
         )
         manifest = {
+            "importer_version": "2.1.0",
+            "generated_at": "2026-12-30T00:00:00+00:00",
             "sources": [
                 {"source_id": "unihan", "license": "Unicode-3.0", "sha256": "a" * 64},
                 {"source_id": "yi_bai_ids", "license": "MIT", "sha256": "b" * 64},
             ],
             "data_license_policy": "source-specific",
             "excluded_inputs": [],
+            "parser_policy": "Conservative IDS parsing; unsupported syntax remains unresolved.",
         }
         with tempfile.TemporaryDirectory() as tmp:
             write_corpus(records, Path(tmp), manifest)
             validate_corpus_files(Path(tmp))
+
+    def test_overwrite_preserves_curated_entity_and_component_records(self):
+        record = {"identity": {"unicode_codepoints": ["4E00"], "glyph": "一"}}
+        manifest = {"sources": [{"source_id": "unihan", "license": "Unicode-3.0", "sha256": "a" * 64}], "data_license_policy": "source-specific"}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_corpus([record], root, manifest)
+            entity, component = root / "entities" / "curated.json", root / "components" / "curated.json"
+            entity.write_text("curated entity", encoding="utf-8")
+            component.write_text("curated component", encoding="utf-8")
+            stale = root / "shards" / "characters_9999.json"
+            stale.write_text("stale generated shard", encoding="utf-8")
+            write_corpus([record], root, manifest, overwrite=True)
+            self.assertFalse(stale.exists())
+            self.assertEqual(entity.read_text(encoding="utf-8"), "curated entity")
+            self.assertEqual(component.read_text(encoding="utf-8"), "curated component")
 
     def test_importer_excludes_gpl_sources_and_legacy_sample(self):
         source = Path(__file__).resolve().parents[1] / "layer1_intelligence" / "knowledge" / "importers" / "import_cjk_character_corpus.py"

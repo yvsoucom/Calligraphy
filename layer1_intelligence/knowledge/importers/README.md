@@ -11,7 +11,18 @@ Run from the repository root:
 
     python -m layer1_intelligence.knowledge.importers.import_cjk_character_corpus
 
-Downloads are cached outside the repository under `~/.cache/calligraphy-character-corpus`. Output defaults to `layer2_notation/notation_system/taxonomy/character/`. Each shard has at most 1,000 records. `index.json` entries contain exactly two fields: `unicode` and `file`.
+Downloads are cached outside the repository under `~/.cache/calligraphy-character-corpus`. Output defaults to `layer2_notation/character_corpus/`:
+
+```text
+character_corpus/
+├── entities/       # reserved for separately curated entity records
+├── components/     # reserved for separately curated component records
+├── indexes/index.json
+├── shards/characters_0001.json, ...
+└── manifests/corpus_manifest.json
+```
+
+Generated complete character records are stored only in shards (at most 1,000 records each), not duplicated under `entities/`. Index entries contain exactly `unicode` and `file`, where `file` is corpus-root-relative (for example, `shards/characters_0001.json`). The provenance manifest is stored once at `manifests/corpus_manifest.json`, not repeated in each shard. The importer creates all five directories but does not populate the reserved `entities/` or `components/` directories.
 
 ## Provenance and interpretation
 
@@ -25,4 +36,4 @@ The importer never reads the legacy 17-character Li Bai sample or previous per-p
 
 ## Licensing boundary
 
-Importer code is MIT. Unihan data retain Unicode License v3; Yi Bai IDS data retain Yi Bai's MIT license and copyright notice. The generated corpus is **not represented as wholly MIT-licensed**: every source retains its own license, attribution, and provenance in the source manifest. Do not replace the source-specific terms with the root repository MIT license.
+Importer code is MIT. Unihan data retain Unicode License v3; Yi Bai IDS data retain Yi Bai's MIT license and copyright notice. The generated corpus is **not represented as wholly MIT-licensed**: every source retains its own license, attribution, and provenance in `manifests/corpus_manifest.json`. Do not replace the source-specific terms with the root repository MIT license.

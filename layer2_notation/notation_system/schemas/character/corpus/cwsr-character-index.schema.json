@@ -10,7 +10,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "entries": {
       "type": "array",
@@ -28,7 +28,7 @@
           },
           "file": {
             "type": "string",
-            "pattern": "^characters_[0-9]{4}\\.json$"
+            "pattern": "^shards/characters_[0-9]{4}\\.json$"
           }
         }
       }

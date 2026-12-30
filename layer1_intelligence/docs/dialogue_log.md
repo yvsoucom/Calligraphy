@@ -431,3 +431,17 @@ The active CJK corpus importer already targets the canonical Layer-2 character c
 3. Run corpus generation only after those checks pass; validate every shard and index cross-reference.
 4. Inspect counts, duplicates, unresolved IDS coverage and representative records before accepting generated corpus data.
 5. Keep this work on `research/three-layer-agi`; do not modify `master`.
+
+
+## 2026-12-30 — Approved CJK character corpus package layout and importer update
+
+The user approved this revised corpus layout and requested that the discussion be saved. This decision supersedes the earlier importer note that placed canonical character entities under `layer2_notation/notation_system/taxonomy/character/`.
+
+- The importer remains Layer 1 at `layer1_intelligence/knowledge/importers/import_cjk_character_corpus.py`; the canonical corpus is a Layer-2 sibling of `notation_system/`, at `layer2_notation/character_corpus/`.
+- `entities/` is reserved for separately curated/individually maintained character entity records. Do not duplicate complete records generated in shards there.
+- `components/` is reserved for separately curated component records.
+- `shards/` contains complete generated character entity records, at most 1,000 per shard.
+- `indexes/index.json` is the index. Each entry contains exactly `unicode` and `file`; the file value is corpus-root-relative, e.g. `shards/characters_0001.json`.
+- `manifests/corpus_manifest.json` stores source revisions, checksums, licenses, generation metadata and parser policy once, not inside every shard.
+
+Approved implementation: change the importer default output to `layer2_notation/character_corpus/`; create the five subdirectories; write index, shards and manifest at the paths above; store only `schema_version` and `records` in shards; validate the standalone manifest against its own schema; update the index and shard schemas and bump the corpus package schema version to 1.1.0; update tests and documentation. Preserve Unihan 18.0 and pinned Yi Bai IDS source policy and provenance. Do not generate/download/overwrite corpus data during this code migration. Explicit `--overwrite` may affect only importer-managed index, manifest and shard files, never curated `entities/` or `components/` content. Keep the work on `research/three-layer-agi` and leave `master` untouched.

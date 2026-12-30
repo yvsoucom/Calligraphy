@@ -25,11 +25,11 @@ from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_OUTPUT = ROOT / "layer2_notation" / "notation_system" / "taxonomy" / "character"
+DEFAULT_OUTPUT = ROOT / "layer2_notation" / "character_corpus"
 DEFAULT_CACHE = Path.home() / ".cache" / "calligraphy-character-corpus"
 SHARD_SIZE = 1000
-VERSION = "2.0.0"
-CORPUS_SCHEMA_VERSION = "1.0.0"
+VERSION = "2.1.0"
+CORPUS_SCHEMA_VERSION = "1.1.0"
 
 UNIHAN_VERSION = "18.0.0"
 UNIHAN_URL = f"https://www.unicode.org/Public/{UNIHAN_VERSION}/ucd/Unihan.zip"
@@ -358,29 +358,34 @@ def build_records(unihan: dict[int, dict[str, str]],
 
 def write_corpus(records: list[dict[str, Any]], output: Path, source_manifest: dict[str, Any],
                  overwrite: bool = False) -> dict[str, int]:
+    """Write the corpus package without duplicating entity records or its manifest."""
     output.mkdir(parents=True, exist_ok=True)
-    ordered = sorted(records, key=lambda r: int(r["identity"]["unicode_codepoints"][0], 16))
-    expected = {"index.json"} | {f"characters_{i:04d}.json"
-        for i in range(1, (len(ordered) + SHARD_SIZE - 1) // SHARD_SIZE + 1)}
-    existing = {p.name for p in output.iterdir() if p.is_file() and
-                (p.name == "index.json" or re.fullmatch(r"characters_\d{4}\.json", p.name))}
+    directories = {name: output / name for name in ("entities", "components", "indexes", "shards", "manifests")}
+    for directory in directories.values():
+        directory.mkdir(parents=True, exist_ok=True)
+    index_path = directories["indexes"] / "index.json"
+    manifest_path = directories["manifests"] / "corpus_manifest.json"
+    shard_dir = directories["shards"]
+    existing_shards = {x for x in shard_dir.iterdir() if x.is_file() and re.fullmatch(r"characters_\d{4}\.json", x.name)}
+    existing = {x for x in (index_path, manifest_path) if x.exists()} | existing_shards
     if existing and not overwrite:
-        raise FileExistsError("Character corpus output already exists; pass --overwrite after review.")
-    entries = []
+        raise FileExistsError("Character corpus output already contains generated index, manifest, or shard files; pass --overwrite only after reviewing them.")
+    ordered = sorted(records, key=lambda r: int(r["identity"]["unicode_codepoints"][0], 16))
+    expected_shards, entries = set(), []
     for offset in range(0, len(ordered), SHARD_SIZE):
-        shard_no = offset // SHARD_SIZE + 1
-        filename = f"characters_{shard_no:04d}.json"
+        number = offset // SHARD_SIZE + 1
+        filename = f"characters_{number:04d}.json"
+        relpath = f"shards/{filename}"
+        expected_shards.add(shard_dir / filename)
         chunk = ordered[offset:offset + SHARD_SIZE]
-        payload = {"schema_version": CORPUS_SCHEMA_VERSION, "source_manifest": source_manifest, "records": chunk}
-        _atomic_json(output / filename, payload, overwrite)
-        entries.extend({"unicode": f"U+{int(r['identity']['unicode_codepoints'][0],16):04X}",
-                        "file": filename} for r in chunk)
-    _atomic_json(output / "index.json", {"schema_version": CORPUS_SCHEMA_VERSION, "entries": entries}, overwrite)
-    for stale in existing - expected:
-        (output / stale).unlink()
-    return {"characters": len(ordered), "shards": (len(ordered) + SHARD_SIZE - 1) // SHARD_SIZE,
-            "index_entries": len(entries)}
-
+        _atomic_json(shard_dir / filename, {"schema_version": CORPUS_SCHEMA_VERSION, "records": chunk}, overwrite)
+        entries.extend({"unicode": f"U+{int(r['identity']['unicode_codepoints'][0], 16):04X}", "file": relpath} for r in chunk)
+    manifest = {**source_manifest, "schema_version": CORPUS_SCHEMA_VERSION}
+    _atomic_json(index_path, {"schema_version": CORPUS_SCHEMA_VERSION, "entries": entries}, overwrite)
+    _atomic_json(manifest_path, manifest, overwrite)
+    for stale in existing_shards - expected_shards:
+        stale.unlink()
+    return {"characters": len(ordered), "shards": (len(ordered) + SHARD_SIZE - 1) // SHARD_SIZE, "index_entries": len(entries)}
 
 def _atomic_json(path: Path, value: Any, overwrite: bool) -> None:
     if path.exists() and not overwrite:
@@ -421,18 +426,22 @@ def validate_records(records: list[dict[str, Any]]) -> None:
 
 
 def validate_corpus_files(output: Path) -> None:
-    """Validate the index, every shard, and their Unicode-to-file cross-references."""
+    """Validate manifest, index, every shard, and Unicode-to-shard cross-references."""
     from jsonschema import Draft202012Validator
     from referencing import Registry, Resource
 
     schema_dir = ROOT / "layer2_notation" / "notation_system" / "schemas"
-    index_schema = json.loads((schema_dir / "character" / "corpus" / "cwsr-character-index.schema.json").read_text(encoding="utf-8"))
-    shard_schema = json.loads((schema_dir / "character" / "corpus" / "cwsr-character-shard.schema.json").read_text(encoding="utf-8"))
+    corpus_dir = schema_dir / "character" / "corpus"
+    index_schema = json.loads((corpus_dir / "cwsr-character-index.schema.json").read_text(encoding="utf-8"))
+    shard_schema = json.loads((corpus_dir / "cwsr-character-shard.schema.json").read_text(encoding="utf-8"))
+    manifest_schema = json.loads((corpus_dir / "cwsr-character-corpus-manifest.schema.json").read_text(encoding="utf-8"))
     character_schema = json.loads((schema_dir / "character" / "entity" / "cwsr-character.schema.json").read_text(encoding="utf-8"))
     source_schema = json.loads((schema_dir / "shared" / "provenance" / "cwsr-source-reference.schema.json").read_text(encoding="utf-8"))
     core_schema = json.loads((schema_dir / "shared" / "semantics" / "cwsr-semantic-core.schema.json").read_text(encoding="utf-8"))
-    index = json.loads((output / "index.json").read_text(encoding="utf-8"))
+    index = json.loads((output / "indexes" / "index.json").read_text(encoding="utf-8"))
+    manifest = json.loads((output / "manifests" / "corpus_manifest.json").read_text(encoding="utf-8"))
     Draft202012Validator(index_schema).validate(index)
+    Draft202012Validator(manifest_schema).validate(manifest)
     registry = Registry().with_resources([
         (character_schema["$id"], Resource.from_contents(character_schema)),
         (source_schema["$id"], Resource.from_contents(source_schema)),
@@ -445,28 +454,26 @@ def validate_corpus_files(output: Path) -> None:
         if unicode_id in indexed:
             raise ValueError(f"Duplicate Unicode entry in character index: {unicode_id}")
         indexed[unicode_id] = entry["file"]
-        if not (output / entry["file"]).is_file():
+        relative = Path(entry["file"])
+        if relative.is_absolute() or ".." in relative.parts or relative.parts[:1] != ("shards",):
+            raise ValueError(f"Character index contains an unsafe shard path: {entry['file']}")
+        if not (output / relative).is_file():
             raise ValueError(f"Index points to a missing character shard: {entry['file']}")
     observed: dict[str, str] = {}
-    for shard_path in sorted(output.glob("characters_*.json")):
+    for shard_path in sorted((output / "shards").glob("characters_*.json")):
         shard = json.loads(shard_path.read_text(encoding="utf-8"))
         shard_validator.validate(shard)
+        relative = shard_path.relative_to(output).as_posix()
         for record in shard["records"]:
             cp = record["identity"]["unicode_codepoints"][0]
             unicode_id = f"U+{int(cp, 16):04X}"
             if unicode_id in observed:
                 raise ValueError(f"Duplicate character record across shards: {unicode_id}")
-            observed[unicode_id] = shard_path.name
+            observed[unicode_id] = relative
     if indexed != observed:
-        missing = sorted(set(observed) - set(indexed))
-        dangling = sorted(set(indexed) - set(observed))
-        wrong_file = sorted(key for key in set(indexed) & set(observed)
-                            if indexed[key] != observed[key])
-        raise ValueError(
-            f"Character index/shard mismatch: missing={missing[:5]}, "
-            f"dangling={dangling[:5]}, wrong_file={wrong_file[:5]}"
-        )
-
+        missing, dangling = sorted(set(observed)-set(indexed)), sorted(set(indexed)-set(observed))
+        wrong = sorted(k for k in set(indexed)&set(observed) if indexed[k] != observed[k])
+        raise ValueError(f"Character index/shard mismatch: missing={missing[:5]}, dangling={dangling[:5]}, wrong_file={wrong[:5]}")
 
 def run(output: Path, cache: Path, overwrite: bool = False) -> dict[str, int]:
     acquired = acquire(cache)
