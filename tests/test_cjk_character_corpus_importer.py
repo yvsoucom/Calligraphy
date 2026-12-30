@@ -68,6 +68,12 @@ class CJKCharacterCorpusImporterTests(unittest.TestCase):
         )
         validate_records(records)
         self.assertEqual(records[0]["source_properties"]["kMandarin"], "míng")
+        entity = records[0]["entity_semantics"]
+        self.assertEqual(entity["entity_id"], records[0]["record_id"])
+        self.assertEqual(entity["entity_type"], "CJK_GRAPHEMIC_CHARACTER")
+        self.assertEqual(entity["status"], "SOURCE_SUPPORTED")
+        self.assertEqual(entity["evidence"][0]["evidence_role"], "unicode_encoded_character_identity")
+        self.assertEqual(entity["names"][0]["value"], "明")
         decompositions = records[0]["forms"][0]["decompositions"]
         self.assertEqual([d["raw_expression"] for d in decompositions], ["⿰日月", "⿱日月"])
         self.assertTrue(all(d["status"] == "candidate" for d in decompositions))
