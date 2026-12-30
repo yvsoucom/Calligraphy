@@ -55,15 +55,12 @@ Source trust, rights clearance, document review, claim verification, exact-glyph
 
 ## CJK character ontology corpus
 
-The canonical character corpus is stored under layer2_notation/notation_system/taxonomy/character/ as approximately 1,000-record JSON shards plus index.json. Every index entry has exactly two fields: unicode and file.
+The canonical character corpus is stored under `layer2_notation/notation_system/taxonomy/character/` as JSON shards of at most 1,000 records plus `index.json`. Each index entry contains exactly two fields: `unicode` and `file`.
 
-Layer 1 owns acquisition, source revision pinning, source-license assessment, extraction, IDS parsing, lineage/conflict reconciliation, provenance and corpus generation. The importer is knowledge/importers/import_cjk_character_corpus.py. It acquires exactly three sources: Unicode Unihan 18.0, cjkvi-ids and CHISE-IDS. The legacy 17-character Li Bai sample is explicitly excluded from all inputs and outputs.
+The active Layer-1 importer is `knowledge/importers/import_cjk_character_corpus.py`. It acquires Unicode Unihan 18.0 for encoded-character identity and verbatim Unicode properties, plus the pinned Yi Bai IDS dataset for separate structural decomposition candidates. Unihan readings are retained as source properties and normalized language-profile readings; they do not establish lexical meanings or calligraphic forms. Yi Bai expressions remain source-scoped candidates because their upstream lineage is not documented; primary and alternative expressions are kept distinct, raw expressions and locators are preserved, and unsupported custom syntax remains unresolved.
 
-CJKVI ids.txt is CHISE-derived. Matching entries are retained with both source references but are not treated as independent corroboration. Alternative IDS expressions remain separate candidate analyses. Original expressions and source locators are preserved.
+CHISE IDS and CHISE-derived CJKVI IDS are excluded from this permissive-source importer because of their GPL/CHISE lineage. The archived CJK Decomposition Data resource and optional `hfhchan/ids` source are also excluded pending separate rights/lineage assessment. The legacy 17-character Li Bai sample is not an input to this corpus importer.
 
-The corpus contains third-party data under source-specific terms (Unicode License v3 and CHISE GPL-2.0-or-later terms for the IDS datasets). The root MIT license covers importer code only and does not relicense the generated corpus. Keep the generated corpus and its source notices distinct from MIT-only derived score packages; do not silently redistribute corpus records as MIT.
+Layer 1 owns acquisition, pinned revisions, rights assessment, extraction, parser behavior, source provenance, conflicts and review state. Layer 2 owns canonical character identity records and source-scoped glyph/decomposition candidates. The corpus does not infer calligraphic stroke order or stroke types; any future source-backed stroke annotation must reference existing canonical Layer-2 WORK stroke-type IDs and remain unresolved without justified evidence.
 
-Unihan, CJKVI IDS and CHISE IDS do not provide a verified per-character calligraphic stroke sequence/type mapping. The importer therefore does not invent stroke assignments. Any future stroke-type annotation must reference existing canonical Layer-2 WORK stroke-type concept IDs; unresolved mappings remain unresolved.
-
-
-The importer stores all Unihan property/value pairs verbatim in the character record's source_properties object, in addition to normalized language-profile readings. This prevents loss of properties not yet modeled by the ontology; raw values remain source data, not silently interpreted semantic facts.
+The importer code is MIT. Generated records retain each source's own license and attribution; the repository MIT license does not relicense third-party source data. Corpus generation is a separate operation and must follow schema/parser tests and source-license validation.

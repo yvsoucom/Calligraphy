@@ -393,3 +393,41 @@ The user approved the taxonomy top-directory cleanup after review. Implement the
 5. Move the cross-script exemplar annotation batch and record-level taxonomy semantic migration map into Layer-1 research locations.
 6. Move the old monolithic `taxonomy.json`, standalone `symbols.json`, and superseded Kaishu v1.0 stroke registry to `taxonomy/legacy/`. The existing Kaishu v1.0 component registry remains archived there.
 7. Update active authoring, validation, schema comments, legacy renderer, notation descriptor and documentation. Preserve the content and IDs of moved data; no concept promotion or semantic rewrite is part of this relocation.
+
+
+## 2026-12-30 — First importer work item: Unihan to canonical character corpus
+
+The user requested that importers be updated one at a time, beginning with the Unicode/Unihan character importer, and that this discussion and decision be saved.
+
+### Scope and ownership
+
+1. The first importer in scope is `layer1_intelligence/knowledge/importers/import_cjk_character_corpus.py`.
+2. Its direction is Layer 1 source acquisition and evidence-aware extraction → Layer 2 canonical character corpus at `layer2_notation/notation_system/taxonomy/character/`.
+3. The corpus is not a copy of the source archive and is not a score-occurrence store. Each character entity is keyed by its encoded identity; source-specific readings, properties, glyph forms and decomposition analyses remain separately qualified.
+4. The current importer already implements this target and writes JSON shards (maximum 1,000 records) plus an `index.json` with exactly `unicode` and `file` fields. The current branch contains importer code and tests; the corpus data-generation step has not been run as part of this work item.
+
+### Approved source policy to preserve
+
+- Unicode Unihan 18.0: encoded character identity and verbatim Unicode properties; Unicode License v3.
+- Yi Bai IDS at the pinned revision: primary and alternative structural decomposition candidates; MIT attribution retained. Because upstream data lineage is undocumented, these remain candidate analyses, not independently corroborated facts.
+- Preserve source revisions, checksums, license text/checksums, record locators, raw expressions, alternatives, conflicts and parser status.
+- Unsupported Yi Bai custom syntax remains verbatim and unresolved; do not guess its grammar.
+- Exclude CHISE IDS and CHISE-derived CJKVI IDS from this permissive-source importer because of GPL/CHISE lineage. Keep the archived CJK Decomposition Data and optional `hfhchan/ids` source out pending separate rights and lineage assessment.
+- Exclude the legacy 17-character Li Bai sample and all per-poem fixtures from corpus inputs and outputs.
+- Do not infer calligraphic stroke order or stroke type. Any future justified annotation must reference existing canonical Layer-2 WORK stroke-type IDs; do not duplicate stroke taxonomy concepts.
+
+### Separation from the old seed importer
+
+`layer1_intelligence/knowledge/import_character_knowledge_seed.py` is a different historical workflow: it imports the 17-character Li Bai knowledge seed into the former Layer-1 SQLite store. It is not the Unihan importer and must not be silently repurposed as the canonical character-corpus generator. The legacy sample remains excluded from the new corpus. Review and disposition of that historical SQLite seed workflow is a separate importer work item.
+
+### Current review finding
+
+The active CJK corpus importer already targets the canonical Layer-2 character corpus and has parser/schema/corpus tests. However, `layer1_intelligence/knowledge/README.md` and `layer2_notation/notation_system/README.md` contained stale statements describing the superseded Unihan + CJKVI + CHISE source combination. Those descriptions are synchronized with the current Unihan + Yi Bai policy in this documentation update. No corpus data are generated or overwritten by this documentation-only step.
+
+### Next validation sequence
+
+1. Run the focused importer tests and schema validation.
+2. Review the complete source manifest and rights metadata.
+3. Run corpus generation only after those checks pass; validate every shard and index cross-reference.
+4. Inspect counts, duplicates, unresolved IDS coverage and representative records before accepting generated corpus data.
+5. Keep this work on `research/three-layer-agi`; do not modify `master`.
