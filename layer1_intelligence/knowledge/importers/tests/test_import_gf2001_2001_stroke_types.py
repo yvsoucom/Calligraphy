@@ -12,6 +12,7 @@ from layer1_intelligence.knowledge.importers.import_gf2001_2001_stroke_types imp
     build_catalogue,
     main,
     validate_source,
+    validate_kaishu_catalogue,
 )
 
 
@@ -45,6 +46,16 @@ def sample_source() -> dict:
     }
 
 
+def sample_kaishu_catalogue() -> dict:
+    return {
+        "concepts": [
+            {"id": "cwsr.work.stroke.type.kaishu.heng_zhe", "name": {"zh": "横折"}},
+            {"id": "cwsr.work.stroke.type.kaishu.heng_pie", "name": {"zh": "横撇"}},
+            {"id": "cwsr.work.stroke.type.kaishu.wan_gou", "name": {"zh": "弯钩"}},
+        ]
+    }
+
+
 class GF2001ImporterTests(unittest.TestCase):
     def test_visually_verified_rows_are_included_in_dry_run_catalogue(self):
         source = sample_source()
@@ -66,6 +77,32 @@ class GF2001ImporterTests(unittest.TestCase):
         catalogue, skipped = build_catalogue(source)
         self.assertEqual(catalogue["concept_count"], 24)
         self.assertEqual(skipped, ["5.1"])
+
+    def test_exact_kaishu_name_match_is_candidate_only_and_keeps_distinct_ids(self):
+        source = sample_source()
+        source["entries"][0]["short_name_zh"] = "横折"
+        source["entries"][1]["short_name_zh"] = "横撇"
+        source["entries"][2]["short_name_zh"] = "弯钩（俗称）"
+        catalogue, _ = build_catalogue(source, sample_kaishu_catalogue())
+        relations = catalogue["concepts"][0]["relations"]
+        self.assertEqual(len(relations), 1)
+        self.assertEqual(relations[0]["type"], "candidate_match")
+        self.assertEqual(relations[0]["target_id"], "cwsr.work.stroke.type.kaishu.heng_zhe")
+        self.assertEqual(relations[0]["status"], "PENDING_SEMANTIC_REVIEW")
+        self.assertNotEqual(catalogue["concepts"][0]["id"], relations[0]["target_id"])
+        self.assertEqual(catalogue["kaishu_candidate_match_count"], 3)
+        self.assertEqual(len(catalogue["kaishu_unmatched_source_entries"]), 22)
+
+    def test_matching_is_exact_not_fuzzy_or_substring_based(self):
+        source = sample_source()
+        source["entries"][0]["short_name_zh"] = "横折"
+        source["entries"][1]["short_name_zh"] = "横折钩"
+        kaishu = {"concepts": [
+            {"id": "cwsr.work.stroke.type.kaishu.heng_zhe", "name": {"zh": "横折"}}
+        ]}
+        catalogue, _ = build_catalogue(source, kaishu)
+        self.assertEqual(len(catalogue["concepts"][0]["relations"]), 1)
+        self.assertEqual(catalogue["concepts"][1]["relations"], [])
 
     def test_visual_verification_requires_source_locator_and_no_fake_glyph(self):
         source = sample_source()
