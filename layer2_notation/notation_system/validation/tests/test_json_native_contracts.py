@@ -106,11 +106,11 @@ class JsonNativeContractTests(unittest.TestCase):
                        "decompositions": [valid]}],
             "epistemic_status": "candidate"
         }
-        validate(instance, schema)
+        Draft202012Validator(schema, registry=self.registry).validate(instance)
         invalid = json.loads(json.dumps(instance))
         invalid["forms"][0]["decompositions"][0]["tree"]["children"].pop()
         with self.assertRaises(Exception):
-            validate(invalid, schema)
+            Draft202012Validator(schema, registry=self.registry).validate(invalid)
 
     def test_taxonomy_loader_includes_work_partitions_without_duplicate_ids(self):
         domains = load_all_domain_taxonomies()
@@ -171,7 +171,10 @@ class JsonNativeContractTests(unittest.TestCase):
         for domain in ("WORK", "RHYTHM", "PERFORMANCE"):
             with self.subTest(domain=domain):
                 payload = load_domain_taxonomy(domain)
-                self.assertEqual(list(validator.iter_errors(payload)), [])
+                errors = list(validator.iter_errors(payload))
+                self.assertEqual(errors, [], "\\n".join(
+                    f"{list(error.absolute_path)}: {error.message}" for error in errors[:20]
+                ))
 
     def test_portable_concept_reference_contains_definition_and_ontology(self):
         domains = load_all_domain_taxonomies()
