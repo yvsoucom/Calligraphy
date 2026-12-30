@@ -220,6 +220,25 @@
             },
             "parameters": {
               "type": "object"
+            },
+            "scheme": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Presentation or symbol encoding scheme identifier."
+            },
+            "status": {
+              "enum": [
+                "PROVISIONAL",
+                "REVIEWED",
+                "CANONICAL",
+                "DEPRECATED",
+                "UNRESOLVED"
+              ],
+              "description": "Review state of the presentation symbol; does not assert semantic validity of the concept."
+            },
+            "note": {
+              "type": "string",
+              "description": "Evidence or review note about the symbol representation."
             }
           },
           "additionalProperties": false
