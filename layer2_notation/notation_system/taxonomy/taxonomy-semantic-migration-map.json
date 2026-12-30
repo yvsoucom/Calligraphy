@@ -9967,7 +9967,7 @@
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.wo_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "卧钩",
@@ -10049,14 +10049,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.wan_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "弯钩",
@@ -10138,14 +10139,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.na",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "ATOMIC",
       "name": {
         "zh": "捺",
@@ -10223,14 +10225,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.ti",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "ATOMIC",
       "name": {
         "zh": "提",
@@ -10307,14 +10310,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.pie",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "ATOMIC",
       "name": {
         "zh": "撇",
@@ -10392,14 +10396,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.pie_zhe",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "撇折",
@@ -10480,14 +10485,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.pie_dian",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "撇点",
@@ -10568,14 +10574,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.xie_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "斜钩",
@@ -10657,14 +10664,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "ATOMIC",
       "name": {
         "zh": "横",
@@ -10742,14 +10750,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_zhe",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横折",
@@ -10831,14 +10840,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横折弯",
@@ -10919,14 +10929,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横折弯钩",
@@ -11008,14 +11019,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横折折",
@@ -11097,14 +11109,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横折折折",
@@ -11185,14 +11198,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横折折折钩",
@@ -11273,14 +11287,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_pie",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横折折撇",
@@ -11361,14 +11376,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_zhe_ti",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横折提",
@@ -11449,14 +11465,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_zhe_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横折钩",
@@ -11538,14 +11555,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_pie",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横撇",
@@ -11626,14 +11644,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_pie_wan_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横撇弯钩",
@@ -11714,14 +11733,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_xie_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横斜钩",
@@ -11802,14 +11822,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.heng_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "横钩",
@@ -11891,14 +11912,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.dian",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "ATOMIC",
       "name": {
         "zh": "点",
@@ -11975,14 +11997,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.shu",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "ATOMIC",
       "name": {
         "zh": "竖",
@@ -12060,14 +12083,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.shu_wan",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "竖弯",
@@ -12149,14 +12173,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.shu_wan_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "竖弯钩",
@@ -12238,14 +12263,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.shu_zhe",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "竖折",
@@ -12327,14 +12353,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "竖折折",
@@ -12415,14 +12442,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "竖折折钩",
@@ -12504,14 +12532,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.shu_zhe_pie",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "竖折撇",
@@ -12592,14 +12621,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.shu_ti",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "竖提",
@@ -12680,14 +12710,15 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
       "source_file": "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json",
       "concept_id": "cwsr.work.stroke.type.kaishu.shu_gou",
       "domain": "WORK",
-      "family": null,
+      "family": "script_specific_stroke_type",
       "type_kind": "COMPOUND",
       "name": {
         "zh": "竖钩",
@@ -12769,7 +12800,8 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "UNRESOLVED",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "family_status": "ASSIGNED_FROM_SOURCE_PARTITION_ROLE"
       }
     },
     {
