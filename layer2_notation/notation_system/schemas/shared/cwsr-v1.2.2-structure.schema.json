@@ -365,6 +365,9 @@
         },
         "performance": {
           "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/stroke/performance/cwsr-stroke-performance-v1.2.2.schema.json"
+        },
+        "information": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/scopeInformation"
         }
       },
       "allOf": [
