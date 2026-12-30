@@ -19,5 +19,31 @@
   "existing_asset": "images/yan_family_temple_stele_met.jpg",
   "asset_sha256": "cddd29cfe88163bb2c4e57b95632cf8d013c5b687418f08fdb891248063941fd",
   "asset_bytes": 9238599,
-  "retrieved_at_utc": "2026-12-11T19:44:30.774658+00:00"
+  "retrieved_at_utc": "2026-12-11T19:44:30.774658+00:00",
+  "title_representations": [
+    {
+      "value": "顏家廟碑",
+      "representation_kind": "title",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/works/yan_family_temple_stele_met/work.json"
+      ]
+    },
+    {
+      "value": "Yan Family Temple Stele",
+      "representation_kind": "title",
+      "language": "en",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/works/yan_family_temple_stele_met/work.json"
+      ]
+    }
+  ],
+  "creator_entity_ref": {
+    "entity_id": "yan_zhenqing",
+    "entity_type": "calligrapher",
+    "identity_definition": {
+      "en": "The individual represented by the linked calligrapher catalogue record. This reference identifies the catalogue entity and does not independently establish the authenticity or authorship of this work.",
+      "zh": "由所链接书法家目录记录表示的个人实体。此引用用于标识目录人物实体，并不独立证明本作品的真伪或作者归属。"
+    }
+  }
 }
