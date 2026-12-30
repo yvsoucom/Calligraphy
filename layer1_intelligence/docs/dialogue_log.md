@@ -445,3 +445,34 @@ The user approved this revised corpus layout and requested that the discussion b
 - `manifests/corpus_manifest.json` stores source revisions, checksums, licenses, generation metadata and parser policy once, not inside every shard.
 
 Approved implementation: change the importer default output to `layer2_notation/character_corpus/`; create the five subdirectories; write index, shards and manifest at the paths above; store only `schema_version` and `records` in shards; validate the standalone manifest against its own schema; update the index and shard schemas and bump the corpus package schema version to 1.1.0; update tests and documentation. Preserve Unihan 18.0 and pinned Yi Bai IDS source policy and provenance. Do not generate/download/overwrite corpus data during this code migration. Explicit `--overwrite` may affect only importer-managed index, manifest and shard files, never curated `entities/` or `components/` content. Keep the work on `research/three-layer-agi` and leave `master` untouched.
+
+
+## 2026-12-30 — Discussion: component geometry as evidence for stroke-sequence inference
+
+The user asked whether known character parts and geometric directives relating those parts can be used to infer stroke sequences, and requested that the discussion be saved.
+
+### Research conclusion
+
+Component structure and relative geometry can constrain stroke-sequence inference, but do not generally determine a unique temporal order. Geometry is spatial evidence; stroke order is temporal/orthographic evidence. The system must not assume universal left-to-right, top-to-bottom, enclosure-first or outside-in ordering from component positions alone.
+
+Geometry may validate component placement, support stroke-to-component association, reject impossible partitions, and contribute candidate precedence constraints when a documented writing rule or exact-glyph source explicitly supports the relation. IDS operators are structural decomposition notation, not measured coordinate blueprints. Static font/glyph geometry does not establish brush movement, pen lifts, pressure, speed, timing or artist intent.
+
+### Existing implementation reviewed on `research/three-layer-agi`
+
+- Relative-geometry ownership is already specified in `2026-12-27-crs-relative-geometry-contract-and-character-plan-ir.md`: Layer 2 owns human-usable semantic directives; Layer 3 owns coordinate frames, numeric constraints and solved geometry.
+- Recursive exact-glyph component decomposition and conservative operator mapping are documented in `2026-12-28-recursive-character-decomposition-composer.md`.
+- `layer1_intelligence/notation_authoring/component_stroke_sequence_inference.py` already combines verified component-local stroke chains with explicitly sourced cross-component precedence constraints, then uses topological sorting to return `unique`, `ambiguous` or `unresolved`.
+- The existing inference function does not itself derive cross-component order from geometry. The tests explicitly confirm that relative position without order evidence remains ambiguous.
+- Reviewed exact-scope component/stroke evidence remains limited; other glyphs must remain unresolved until evidence is reviewed.
+
+### Code-review finding
+
+The current inference function keys component sequences by component glyph and rejects duplicate leaf glyphs. It therefore cannot distinguish repeated occurrences of the same component (for example, two 木 occurrences in 林). A future design should assign stable component-occurrence IDs and key stroke nodes by occurrence ID plus local stroke index, keeping component glyph/type identity separate. This is a review finding only; no code change is authorized by this discussion.
+
+### Proposed direction
+
+A future pipeline should combine (1) exact-glyph recursive component structure, (2) authored/reviewed relative-geometry relations, (3) sourced component-local stroke sequences, and (4) provenance-bearing cross-component order constraints. Geometry-derived rules must be explicit, versioned and evidence-backed. The solver must abstain when multiple topological orders remain, and surface missing prerequisites, conflicts and cycles rather than inventing an order.
+
+### Scope and preservation
+
+A detailed research note was added at `layer1_intelligence/docs/research_decisions/2026-12-30-component-geometry-stroke-sequence-inference.md`. This is documentation/research capture only. No inference code, schemas, taxonomy, corpus, simulator, authoritative score or reviewed evidence records were changed. Continue on `research/three-layer-agi`; do not modify `master`. Any implementation proposal requires a separate user review and approval.
