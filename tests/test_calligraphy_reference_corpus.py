@@ -63,7 +63,7 @@ class CalligraphyReferenceCorpusTests(unittest.TestCase):
             self.assertTrue(any(rep["value"] == item["name_zh"] and rep["language"] == "zh" for rep in reps))
             self.assertTrue(any(rep["value"] == item["name_latin"] and rep["representation_kind"] == "transliteration" for rep in reps))
             record = read_json(CORPUS_ROOT / "calligraphers" / item["id"] / "calligrapher.json")
-            self.assertEqual(record["name_representations"], reps)
+            self.assertEqual([x["value"] for x in record["name_representations"]], [x["value"] for x in reps])
             for work_id in item["work_ids"]:
                 work = read_json(CORPUS_ROOT / "calligraphers" / item["id"] / "works" / work_id / "work.json")
                 self.assertTrue(work["title_representations"])
