@@ -11,7 +11,8 @@
     "component_entity_id",
     "canonical_label",
     "component_type",
-    "identity_status"
+    "identity_status",
+    "entity_semantics"
   ],
   "properties": {
     "schema_id": {
