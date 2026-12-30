@@ -19396,7 +19396,8 @@
         "status": "STRUCTURALLY_MIGRATED_PENDING_SEMANTIC_REVIEW",
         "semantic_definition_status": "CANDIDATE",
         "ontology_kind": "unresolved",
-        "review_required": true
+        "review_required": true,
+        "typed_relations": "GENERIC_LEGACY_ASSOCIATION_PRESERVED_WITH_EXPLICIT_UNRESOLVED_PREDICATE"
       }
     }
   ]
