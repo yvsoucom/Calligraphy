@@ -525,3 +525,48 @@ Suggested sequence statuses: `SOURCE_VERIFIED`, `REVIEWED`, `DEFAULT_INFERRED`, 
 Layer 1 owns source acquisition, extraction, inference proposals and review orchestration. Layer 2 owns canonical accepted identities and profile-scoped notation knowledge. Layer 3 consumes selected sequences for geometry and rendering; it does not invent missing orthographic or calligraphic knowledge.
 
 A detailed section was appended to `layer1_intelligence/docs/research_decisions/2026-12-30-component-geometry-stroke-sequence-inference.md`. This is a research/documentation update only. No corpus directory, schema, importer, generated corpus data, inference code or canonical record was changed. Continue on `research/three-layer-agi`; leave `master` untouched. Any filesystem migration or implementation requires a separate audit and explicit approval.
+
+## 2026-12-30 — Proposed character-corpus split: 独体字 and components by script
+
+The user proposed two top-level corpus branches, `dulizi/` and `components/`, with script-specific subdirectories, and asked how to include general writing.
+
+### Proposed logical directory layout
+
+```text
+character_corpus/
+├── dulizi/
+│   ├── script/
+│   │   ├── kaishu/
+│   │   ├── xingshu/
+│   │   ├── caoshu/
+│   │   ├── lishu/
+│   │   └── zhuanshu/
+│   └── general_writing/
+│       ├── standard_print/
+│       └── handwriting/
+└── components/
+    ├── script/
+    │   ├── kaishu/
+    │   ├── xingshu/
+    │   ├── caoshu/
+    │   ├── lishu/
+    │   └── zhuanshu/
+    └── general_writing/
+        ├── standard_print/
+        └── handwriting/
+```
+
+### Meaning and constraints
+
+- `dulizi/` holds independent-character reference knowledge and context-specific forms, decompositions and stroke sequences.
+- `components/` holds reusable component knowledge, including non-independent forms such as 扌、氵、艹 and components that are also independent characters.
+- `script/` contains the five calligraphic script profiles: 楷书、行书、草书、隶书、篆书.
+- `general_writing/` is a separate writing context, not another calligraphic script; `standard_print/` and `handwriting/` distinguish general printed/standard forms and ordinary handwriting when evidence supports the distinction.
+
+Script-specific records must reference stable character/component identities rather than duplicate them. Keep identity separate from exact glyph realization, positional allograph, decomposition and stroke sequence. Preserve source/profile provenance and sequence epistemic status.
+
+The precise nesting of forms, decompositions and sequences remains to be audited against current schemas and importer consumers. This layout is a proposed logical structure, not an approved filesystem migration.
+
+### Scope boundary
+
+This discussion is saved as documentation only. No directories, schemas, importer behavior, corpus records or inference code are changed. Continue on `research/three-layer-agi`; leave `master` untouched.
