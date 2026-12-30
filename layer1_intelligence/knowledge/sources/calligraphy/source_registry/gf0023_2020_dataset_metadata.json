@@ -28,10 +28,10 @@
     ]
   },
   "local_dataset_status": {
-    "path": "layer1_intelligence/knowledge/sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
-    "coverage": "curated character records for current project exemplars; not a complete transcription of all 8,105 standard entries",
-    "record_status": "reviewed_local_transcriptions_with_individual_source_locators",
-    "warning": "Do not describe the local JSON file as the complete GF 0023-2020 dataset."
+    "local_copy_retained": false,
+    "disposition": "removed_from_repository_pending_verified_redistribution_permission",
+    "coverage_note": "No source-derived GF 0023-2020 character transcription is bundled in this repository. The official standard covers 8,105 standardized characters; consult the official source directly.",
+    "prior_local_transcription": "A curated 19-character project transcription was removed because redistribution permission was not verified; it must not be treated as an available local dataset."
   },
   "data_interpretation": {
     "code_map": {
