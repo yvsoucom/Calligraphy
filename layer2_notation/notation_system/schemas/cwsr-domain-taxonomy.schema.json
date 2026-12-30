@@ -96,6 +96,28 @@
     "semantic_contract_version": {
       "type": "string",
       "const": "1.0.0"
+    },
+    "stroke_types": {
+      "type": "object",
+      "description": "Optional WORK-domain registry metadata for script-specific stroke-type concept partitions.",
+      "properties": {
+        "directory": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "catalogue_files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
     }
   },
   "$defs": {
