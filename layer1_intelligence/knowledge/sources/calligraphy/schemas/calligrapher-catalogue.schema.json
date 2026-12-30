@@ -18,22 +18,32 @@
           "id",
           "name_zh",
           "name_latin",
-          "work_ids"
+          "work_ids",
+          "name_representations"
         ],
         "properties": {
           "id": {
             "type": "string"
           },
           "name_zh": {
-            "type": "string"
+            "type": "string",
+            "description": "Deprecated legacy Chinese name string; name_representations is authoritative."
           },
           "name_latin": {
-            "type": "string"
+            "type": "string",
+            "description": "Deprecated legacy Latin name string; name_representations is authoritative."
           },
           "work_ids": {
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "name_representations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
             }
           }
         },
