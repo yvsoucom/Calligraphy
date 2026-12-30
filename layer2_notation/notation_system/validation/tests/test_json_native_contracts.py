@@ -95,6 +95,13 @@ class JsonNativeContractTests(unittest.TestCase):
         instance = {
             "schema_id": "cwsr.character", "schema_version": "1.2.0", "record_id": "char:test",
             "identity": {"glyph": "測"},
+            "entity_semantics": {
+                "entity_id": "char:test", "entity_type": "CJK_GRAPHEMIC_CHARACTER",
+                "identity_definition": {"en": "A test fixture character identity; glyph forms and readings are modeled separately.", "zh": "测试夹具中的字符身份；字形形式与读音分别建模。"},
+                "names": [{"value": "測", "representation_kind": "glyph_form", "language": "und"}],
+                "status": "PROVISIONAL",
+                "evidence": [{"source_ref": "fixture:character-test", "evidence_role": "synthetic_test_fixture"}]
+            },
             "forms": [{"form_id": "form:test", "glyph": "測", "form_kind": "standard_form", "status": "candidate",
                        "decompositions": [valid]}],
             "epistemic_status": "candidate"
