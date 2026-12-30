@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/crs-vocabulary.schema.json",
+  "$id": "https://yvsoucom.github.io/Calligraphy/crs/schemas/crs-vocabulary.schema.json",
   "title": "Character Realization System Controlled Vocabulary",
   "description": "Human-readable meanings for Layer-3 realization-plan statuses, coordinate-frame kinds, geometric relation kinds, operand kinds and coordinate conventions. These are implementation vocabulary terms, not new CWSR semantic domains.",
   "$defs": {
