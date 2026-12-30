@@ -7,7 +7,7 @@
   "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
   "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
   "table_printed_page": 6,
-  "transcription_basis": "GF_2001-2001_web_contents.txt; provisional OCR/text transcription only, not verified against the scanned official table.",
+  "transcription_basis": "Names and table structure checked against the official Ministry of Education PDF text extraction for printed page 6; exact glyph shapes remain pending visual inspection of the scanned table.",
   "rights_status": "redistribution_permission_not_verified",
   "entries": [
     {
@@ -16,13 +16,13 @@
       "short_name_zh": "横折",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.1"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.2",
@@ -30,13 +30,13 @@
       "short_name_zh": "横撇",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.2"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.3",
@@ -44,13 +44,13 @@
       "short_name_zh": null,
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.3"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.4",
@@ -58,13 +58,13 @@
       "short_name_zh": "竖折",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.4"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.5",
@@ -72,13 +72,13 @@
       "short_name_zh": "竖弯",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.5"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.6",
@@ -86,13 +86,13 @@
       "short_name_zh": "竖提",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.6"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.7",
@@ -100,13 +100,13 @@
       "short_name_zh": "撇折",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.7"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.8",
@@ -114,13 +114,13 @@
       "short_name_zh": "撇点",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.8"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.9",
@@ -128,41 +128,41 @@
       "short_name_zh": "撇钩",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.9"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.10",
       "full_name_zh": "弯竖钩",
-      "short_name_zh": "弯钩",
+      "short_name_zh": "弯钩（俗称）",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.10"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.11",
       "full_name_zh": "斜钩",
-      "short_name_zh": "斜钩",
+      "short_name_zh": "斜钩（俗称）",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.11"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.12",
@@ -170,27 +170,27 @@
       "short_name_zh": "横折折",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.12"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.13",
-      "full_name_zh": "横折竖弯钩",
-      "short_name_zh": "横折弯钩",
+      "full_name_zh": "横折竖弯横",
+      "short_name_zh": "横折弯",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.13"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.14",
@@ -198,13 +198,13 @@
       "short_name_zh": "横折提",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.14"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.15",
@@ -212,153 +212,153 @@
       "short_name_zh": "横折钩",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.15"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.16",
-      "full_name_zh": "横折折钩",
-      "short_name_zh": "横折钩",
+      "full_name_zh": "横折捺钩",
+      "short_name_zh": "横斜钩（俗称）",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.16"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.17",
-      "full_name_zh": "竖折横",
-      "short_name_zh": "竖折横",
+      "full_name_zh": "竖折横折竖",
+      "short_name_zh": "竖折折",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.17"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.18",
-      "full_name_zh": "竖折横撇",
+      "full_name_zh": "竖折横折撇",
       "short_name_zh": "竖折撇",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.18"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.19",
-      "full_name_zh": "竖弯钩",
+      "full_name_zh": "竖弯横钩",
       "short_name_zh": "竖弯钩",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.19"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.20",
-      "full_name_zh": "横折横折",
-      "short_name_zh": "横折折",
+      "full_name_zh": "横折竖折横折竖",
+      "short_name_zh": "横折折折",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.20"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.21",
-      "full_name_zh": "横折竖横撇",
+      "full_name_zh": "横折竖折横折撇",
       "short_name_zh": "横折折撇",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.21"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.22",
-      "full_name_zh": "横折竖弯钩",
+      "full_name_zh": "横折竖弯横钩",
       "short_name_zh": "横折弯钩",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.22"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.23",
-      "full_name_zh": "横折撇弯钩",
-      "short_name_zh": "横折弯钩",
+      "full_name_zh": "横折撇折弯竖钩",
+      "short_name_zh": "横撇弯钩（俗称）",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.23"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.24",
-      "full_name_zh": "竖折横钩",
+      "full_name_zh": "竖折横折竖钩",
       "short_name_zh": "竖折折钩",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.24"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     },
     {
       "source_entry_number": "5.25",
-      "full_name_zh": "横折竖横折钩",
-      "short_name_zh": "横折折钩",
+      "full_name_zh": "横折竖折横折竖钩",
+      "short_name_zh": "横折折折钩",
       "glyph": null,
       "concept_suffix": null,
-      "transcription_status": "UNVERIFIED_OCR",
+      "transcription_status": "NAME_VERIFIED_GLYPH_PENDING",
       "source_locator": {
         "printed_page": 6,
         "table": "Turning-stroke table",
         "row": "5.25"
       },
-      "verification_note": "Provisional text transcription only. Verify original glyph and name against the official PDF before assigning a canonical concept suffix."
+      "verification_note": "Chinese name fields checked against the official PDF text extraction; exact representative glyph still requires visual inspection. This row is not import-eligible."
     }
   ],
   "supplemental_notes": [
@@ -368,5 +368,6 @@
       "relation_to_table": "Mentioned separately as an additional printed Kai-style form; not one of the 25 numbered table entries.",
       "transcription_status": "UNVERIFIED_SUPPLEMENTAL_NOTE"
     }
-  ]
+  ],
+  "verification_method": "Official PDF text extraction at printed page 6; not a visual glyph verification. Source glyph values are intentionally left null."
 }
