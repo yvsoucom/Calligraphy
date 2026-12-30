@@ -139,3 +139,48 @@ Keep source-verified and reviewed sequences distinct from generated defaults. Su
 Layer 1 owns acquisition, extraction, inference proposals and review orchestration. Layer 2 owns canonical accepted character/component identities and profile-scoped notation knowledge. Layer 3 consumes a selected sequence and realizes geometry/rendering; it must not invent missing orthographic or calligraphic knowledge.
 
 This section records a research direction only. It does not authorize changes to corpus directories, schemas, importer, existing corpus data, sequence inference code or canonical records.
+
+## 11. Proposed corpus directory split: 独体字 and components
+
+The user proposed organizing the corpus with separate `dulizi/` and `components/` branches, each divided by script, and asked whether general writing should be included.
+
+The proposed logical structure is:
+
+```text
+character_corpus/
+├── dulizi/
+│   ├── script/
+│   │   ├── kaishu/
+│   │   ├── xingshu/
+│   │   ├── caoshu/
+│   │   ├── lishu/
+│   │   └── zhuanshu/
+│   └── general_writing/
+│       ├── standard_print/
+│       └── handwriting/
+└── components/
+    ├── script/
+    │   ├── kaishu/
+    │   ├── xingshu/
+    │   ├── caoshu/
+    │   ├── lishu/
+    │   └── zhuanshu/
+    └── general_writing/
+        ├── standard_print/
+        └── handwriting/
+```
+
+### Organization semantics
+
+- `dulizi/` contains independent-character reference records and their context-specific forms, decompositions and stroke-sequence knowledge.
+- `components/` contains reusable component records, including non-independent components such as 扌、氵、艹, as well as components that also occur as independent characters.
+- `script/` groups Chinese calligraphic script profiles. The directory names above are transliterations of 楷书、行书、草书、隶书、篆书.
+- `general_writing/` is a separate writing context, not a sixth calligraphic script. Its subdirectories distinguish standard/printed forms from ordinary handwriting where the source supports that distinction.
+
+The directory split is a proposed organizational model. It must not duplicate canonical character identity records or generated Unicode shards. Each script-specific record should refer back to the stable character/component identity and preserve exact-form provenance, decomposition scope, source, profile and sequence status. A component's identity is distinct from its script-specific realization or positional allograph.
+
+This proposal does not yet settle whether forms, decompositions and stroke sequences should be nested inside each profile directory or maintained as separate indexed resource types. That detail requires a focused audit of current corpus schemas and importer consumers before filesystem changes.
+
+### Approval boundary
+
+This is a saved design discussion only. No directories, schemas, importer behavior, corpus records or inference code are changed or authorized by this note. Continue on `research/three-layer-agi`; leave `master` untouched.
