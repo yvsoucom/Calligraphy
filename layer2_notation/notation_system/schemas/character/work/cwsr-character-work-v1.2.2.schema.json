@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/character/work/cwsr-character-work-v1.2.2.schema.json",
+  "title": "CWSR Character WORK Schema v1.2.2",
+  "description": "WORK semantics attached to the character structural occurrence. This module validates only the WORK-owned fields at this level; shared identity, containment and the other two domains are composed separately.",
+  "type": "object",
+  "properties": {
+    "work_concept_annotations": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+      }
+    },
+    "structure": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/workAnnotation"
+      }
+    },
+    "layout": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/layout"
+    },
+    "size": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/characterSize"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/component"
+      }
+    },
+    "geometry": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/relativeGeometry"
+    },
+    "component_tree": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/componentTree"
+    },
+    "character_form_type": {
+      "type": "string",
+      "enum": [
+        "independent",
+        "compound"
+      ],
+      "description": "Binary structural class of the exact modern glyph form. Evidence confidence and review status are recorded separately."
+    },
+    "character_form_evidence": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/characterFormEvidence"
+    },
+    "character_entity_ref": {
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
+      "description": "Portable reference to the canonical character identity; character_id remains the score-occurrence identifier."
+    }
+  },
+  "required": [
+    "character_form_type",
+    "character_form_evidence"
+  ],
+  "$comment": "Level=character; domain=WORK. WORK concepts are referenced as reusable semantic concepts, while this schema owns only this level's WORK annotations and relations."
+}

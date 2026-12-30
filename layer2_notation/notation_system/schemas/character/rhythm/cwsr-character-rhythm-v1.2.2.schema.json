@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/character/rhythm/cwsr-character-rhythm-v1.2.2.schema.json",
+  "title": "CWSR Character RHYTHM Schema v1.2.2",
+  "description": "RHYTHM event and annotation structure scoped to the character occurrence. Gap/event scopes are constrained to this level's own temporal boundary.",
+  "allOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "annotations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/rhythmAnnotation"
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/rhythmRelation"
+          }
+        },
+        "unit_system": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "unit",
+            "clock_based"
+          ],
+          "properties": {
+            "kind": {
+              "const": "relative"
+            },
+            "unit": {
+              "const": "relative_unit"
+            },
+            "clock_based": {
+              "const": false
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/rhythmEvent"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "properties": {
+              "scope": {
+                "enum": [
+                  "stroke"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$comment": "Level=character; domain=RHYTHM. Allowed event scopes: stroke."
+}

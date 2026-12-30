@@ -1,7 +1,8 @@
 """Local, offline loading and validation of versioned CWSR score schemas.
 
-All external v1.2.2 references are resolved from schema files shipped in this
-repository. No network retrieval is permitted during score validation.
+All external v1.2.2 references are resolved from recursively discovered local
+schema resources, including the active 5×3 modules and frozen legacy contracts.
+No network retrieval is permitted during score validation.
 """
 from __future__ import annotations
 
@@ -14,6 +15,10 @@ from referencing import Registry, Resource
 
 SCHEMA_DIR = Path(__file__).resolve().parents[1] / "schemas"
 SUPPORTED_SCORE_VERSIONS = {"1.2.1", "1.2.2"}
+STRUCTURE_SCHEMA_ID = (
+    "https://yvsoucom.github.io/Calligraphy/schemas/shared/"
+    "cwsr-v1.2.2-structure.schema.json"
+)
 
 
 def load_schema_bundle(
@@ -30,20 +35,29 @@ def load_schema_bundle(
 
     if version == "1.2.2":
         documents: dict[Path, dict[str, Any]] = {}
-        for path in sorted(SCHEMA_DIR.glob("*.schema.json")):
+        for path in sorted(SCHEMA_DIR.rglob("*.schema.json")):
             document = json.loads(path.read_text(encoding="utf-8"))
             documents[path] = document
         if relax_character_stroke_plan:
-            reusable_path = SCHEMA_DIR / "cwsr-score-reusable-v1.2.2.schema.json"
-            reusable = documents[reusable_path]
-            character = reusable.get("$defs", {}).get("character")
-            if not isinstance(character, dict):
-                raise ValueError("Reusable v1.2.2 schema is missing $defs.character")
-            character["required"] = [
-                key for key in character.get("required", [])
-                if key != "stroke_plan"
+            structure = next(
+                (
+                    document for document in documents.values()
+                    if document.get("$id") == STRUCTURE_SCHEMA_ID
+                ),
+                None,
+            )
+            if structure is None:
+                raise ValueError("Shared v1.2.2 structural schema is missing")
+            character = structure.get("$defs", {}).get("characterNode")
+            if not isinstance(character, dict) or not character.get("allOf"):
+                raise ValueError("Shared v1.2.2 schema is missing $defs.characterNode")
+            base = character["allOf"][0]
+            if not isinstance(base, dict):
+                raise ValueError("Shared character base schema is malformed")
+            base["required"] = [
+                key for key in base.get("required", []) if key != "stroke_plan"
             ]
-            character.setdefault("properties", {})["stroke_plan"] = {}
+            base.setdefault("properties", {})["stroke_plan"] = {}
         for path, document in documents.items():
             schema_id = document.get("$id")
             if not isinstance(schema_id, str) or not schema_id:

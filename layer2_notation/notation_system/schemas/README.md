@@ -2,61 +2,33 @@ Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the r
 
 # CWSR schemas
 
-- `cwsr-score-v1.2.2.schema.json` is the active canonical authoring schema. `cwsr-score-v1.2.1.schema.json` remains frozen and supported for historical score validation.
-- Domain taxonomy and character-notation schemas remain shared contracts used by the CWSR system.
-- Retired score schemas are preserved under `legacy/` for historical inspection only. In particular, v1.2.0 is no longer an active authoring, validation, or rendering target.
+- `cwsr-score-v1.2.2.schema.json` remains the active public score entry schema and canonical authoring/validation entry point. Its path and public `$id` are stable.
+- `cwsr-score-v1.2.1.schema.json` remains frozen and supported for historical score validation.
+- The v1.2.2 entry composes the five structural levels—whole work, page, line, character and stroke—with three distinct domains at each level: WORK, RHYTHM and PERFORMANCE.
+- Active level/domain modules live under `{whole,page,line,character,stroke}/{work,rhythm,performance}/`. There are fifteen separate modules; each describes the semantics attached to its own structural scope.
+- `shared/` contains only cross-level primitives and the structural hierarchy/composition contract. It contains no generic WORK, RHYTHM or PERFORMANCE collection schema.
+- Superseded flat v1.2.2 wrappers and the former monolithic reusable definition library are preserved under `legacy/`. Their original schema `$id` values are retained and are loaded into the offline registry for compatibility; the active v1.2.2 entry schema no longer references them.
 
-The v1.2.1 schema permits explicit WORK spatial relations between sibling characters or sibling lines, and explicit RHYTHM temporal relations between the same kinds of sibling occurrences. Semantic endpoint, scope, concept, uniqueness, unit, and provenance checks are enforced by the Layer-2 semantic validator.
+## Structural and semantic boundaries
 
-Do not infer relations from sibling adjacency, layout metrics, font rendering, or visual whitespace. Unknown or absent relations are not zero-distance measurements or zero-duration pauses.
+The hierarchy is whole work → page → line → character → stroke. Structural identity and containment are composed in the shared structural schema. The three semantic domains remain distinct and are attached at each level through separate modules. A structural level is not an additional semantic domain.
 
-## JSON-native character and component contracts
+The RHYTHM modules constrain event scopes to the boundary represented by their level: whole work permits stroke and character/line/page gap events; page permits stroke and character/line gaps; line permits stroke and character gaps; character and stroke permit stroke-unit events. WORK relations and annotations remain in the WORK modules. PERFORMANCE events, preparation and resources remain in PERFORMANCE modules.
 
-All schemas use JSON Schema Draft 2020-12. They define portable contracts; they do not certify the truth of records that validate against them.
+Stroke detail is represented by the character's stroke plan and the stroke-level schemas. The existing v1.2.2 required-field contract is retained in this migration; this path reorganization does not silently relax historical validation requirements.
 
-- `cwsr-character.schema.json` — the primary character knowledge record and retrieval entry point. It contains stable graphemic identity, optional embedded glyph forms, language-specific profiles/readings, aliases, relationships, and references to related records.
-- `cwsr-component-entity.schema.json` — the primary reusable component record, including its optional embedded glyph forms. Equal glyph strings do not establish equal component identity.
-- the nested `$defs/decomposition` in `cwsr-character.schema.json` — an optional recursive, ordered, source- and analysis-model-scoped decomposition attached to its exact glyph form. Alternative interpretations are stored as separate entries within that form.
-- `cwsr-character-notation-record.schema.json` — calligraphic notation, including optional spatial relations and whole-character stroke-event sequence; it is not a general character identity record.
+## Other JSON-native contracts
+
+- `cwsr-character.schema.json` — primary CJK-wide character identity record, including glyph forms, language-specific profiles/readings, aliases, relationships and optional decomposition.
+- `cwsr-component-entity.schema.json` — reusable component entity record.
+- `cwsr-character-notation-record.schema.json` — calligraphic notation and whole-character stroke-event sequence, not a general character identity record.
 - `cwsr-source-reference.schema.json` and `cwsr-evidence-reference.schema.json` — portable pointers to Layer-1 source/document/evidence records.
+- `cwsr-semantic-core.schema.json` — portable semantic primitives for concepts, entity identity/references, names, relations and structural scopes.
 
-Character and component glyph forms are nested structures in their owning primary records, not separate top-level record types or schemas. Script and language tags are open strings so the model is not limited to the five Chinese calligraphy scripts or to Han characters. Unicode code points support lookup; identity may also represent variation sequences, unencoded units, private-use characters and source-preserved tokens.
+All schemas use JSON Schema Draft 2020-12. They define portable contracts; they do not certify the truth of records that validate against them. Layer 1 owns source acquisition, evidence and review; Layer 2 owns notation schemas, taxonomies and promoted instances; Layer 3 owns executable interpretation, geometry, trajectories and rendering.
 
-## Character retrieval model
+## Offline runtime and historical compatibility
 
-A derived plain-text Unicode index maps a code point to the file containing the character instance. The character record is the authoritative entry point: it embeds its forms and language profiles, keeps optional structure classification and recursive decomposition inside each exact glyph form, and references reusable component records and calligraphic notation records. The index is a locator, not a second knowledge store.
+`layer2_notation/notation_system/validation/cwsr_schema_loader.py` recursively discovers local schemas, including nested active modules and `legacy/`. It performs no network retrieval. Original schema IDs for the archived v1.2.2 modules are retained, so older references remain resolvable. The v1.2.1 entry schema and historical score validation remain supported. The composer emits v1.2.2; renderer dispatch remains version-specific.
 
-## Ownership rules
-
-Taxonomy concepts describe reusable semantics; character and component records describe individual entities, while decomposition analyses are nested within the relevant character glyph form. The WORK analysis-model vocabulary remains in the manifest-declared WORK taxonomy. Decomposition node types and IDS operator arity are defined directly in the Character schema. Epistemic status, source trust, rights, review decisions and import provenance are governance data, not additional CWSR domains or character taxonomies.
-
-Layer 1 owns source acquisition, documents, claims, evidence payloads, research activity, trust/rights assessments, review decisions and audit history. Layer 2 owns notation schemas, taxonomies and promoted notation instances. Layer 3 owns executable interpretation, geometry, trajectories and rendering. JSON Schema validation does not replace semantic validation, cross-record referential checks, source review or expert approval.
-
-## CWSR v1.2.2 compositional schema modules
-
-- `cwsr-score-v1.2.2.schema.json` is the active compositional score contract. It composes reusable whole-work, RHYTHM and PERFORMANCE schemas and shared reusable definitions for the five-level hierarchy. Its `schema_version` accepts both `1.2.1` and `1.2.2` so an unchanged v1.2.1 score can be validated by the v1.2.2 contract; new composer output continues to declare `1.2.2`.
-- `cwsr-score-reusable-v1.2.2.schema.json` is the canonical reusable definition library. Character occurrence composes named character-structure, structure-classification, character-form-evidence and stroke-sequence definitions. Stroke occurrence composes reusable WORK, RHYTHM, PERFORMANCE, geometry, component-membership and compound-stroke-structure definitions. Standalone v1.2.2 schema files expose whole work, page, line, character occurrence, stroke, WORK, RHYTHM, PERFORMANCE, character structure/classification, decomposition, stroke sequence, brush, ink and paper/support schemas.
-- The five levels—whole work, page, line, character and stroke—each support WORK, RHYTHM and PERFORMANCE. Their detail is level-specific and optional where not applicable.
-- Multiple observations are represented as separate entries. Claims can retain identifiers, evidence, source/provenance references and review status independently.
-- CWSR v1.2.2 is the active composer target. The frozen v1.2.1 schema and version-specific PDF renderer remain available for historical scores. The v1.2.2 root also accepts unmodified v1.2.1 instances; this is validation compatibility, not a rewrite of their declared version.
-
-
-## Runtime integration (v1.2.2)
-
-The active composer and hierarchical analysis pipeline use
-`cwsr-score-v1.2.2.schema.json`. External references are resolved by
-`layer2_notation/notation_system/validation/cwsr_schema_loader.py` from
-local schema resources, including shared non-versioned character, source and
-evidence contracts; validation does not retrieve schemas over the network. The semantic validator accepts both v1.2.1 and v1.2.2 so
-historical scores remain checkable. The v1.2.1 PDF renderer remains available,
-and the dispatcher routes v1.2.2 scores to
-`cwsr_score_renderer_v1_2_2.py`.
-
-Schema activation does not imply that all downstream applications or stored
-score instances have been migrated. Any future runtime consumer must select
-the validator and renderer matching the score's declared `schema_version`.
-
-
-The Layer-3 CRS v0.4.0 compiler accepts both CWSR v1.2.1 and v1.2.2 source
-scores. This preserves downstream consumption of the shared five-level score
-hierarchy without implying that CRS infers geometry or trajectories.
+The v1.2.1 schema permits explicit WORK spatial relations between sibling characters or sibling lines, and explicit RHYTHM temporal relations between the same kinds of sibling occurrences. Do not infer relations from sibling adjacency, layout metrics, font rendering or visual whitespace. Unknown or absent relations are not zero-distance measurements or zero-duration pauses.

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/stroke/performance/cwsr-stroke-performance-v1.2.2.schema.json",
+  "title": "CWSR Stroke PERFORMANCE Schema v1.2.2",
+  "description": "PERFORMANCE events, preparation and resources attached to the stroke occurrence. Event targets are interpreted within this containing structural occurrence.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/performanceEvent"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "preparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resources",
+        "actions"
+      ],
+      "properties": {
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/performanceResource"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/performancePreparationAction"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$comment": "Level=stroke; domain=PERFORMANCE. Event target references are local to this occurrence's declared structural scope."
+}

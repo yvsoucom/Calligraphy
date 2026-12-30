@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-v1.2.2.schema.json",
   "title": "CWSR Unified Hierarchical Score v1.2.2",
-  "description": "CWSR v1.2.2 compositional score contract. Preserves the five-level whole-work, page, line, character and stroke hierarchy and composes reusable WORK, RHYTHM and PERFORMANCE definitions from cwsr-score-reusable-v1.2.2.schema.json. Each dimension supports multiple independently identified observations with source/provenance/evidence references and review status. The v1.2.1 contract remains unchanged and valid for historical scores. The root accepts unchanged v1.2.1 score instances as well as v1.2.2 instances; new authoring emits 1.2.2.",
+  "description": "CWSR v1.2.2 public score entry schema. The whole-work → page → line → character → stroke hierarchy composes fifteen level-specific WORK, RHYTHM and PERFORMANCE modules through the shared structural contract. Historical v1.2.1 instances remain accepted unchanged; new authoring emits v1.2.2.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -24,31 +24,31 @@
       ]
     },
     "score_id": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/id"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
     },
     "score_version": {
       "type": "string",
       "minLength": 1
     },
     "taxonomy_versions": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/taxonomyVersions"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/taxonomyVersions"
     },
     "metadata": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/metadata"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/metadata"
     },
     "work": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-whole-work-v1.2.2.schema.json"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-structure.schema.json#/$defs/wholeWorkNode"
     },
     "rhythm": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-rhythm-dimension-v1.2.2.schema.json"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/whole/rhythm/cwsr-whole-rhythm-v1.2.2.schema.json"
     },
     "performance": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-performance-dimension-v1.2.2.schema.json"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/whole/performance/cwsr-whole-performance-v1.2.2.schema.json"
     },
     "provenance": {
       "type": "array",
       "items": {
-        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/provenance"
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/provenance"
       }
     },
     "$comment": {

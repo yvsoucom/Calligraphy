@@ -89,6 +89,22 @@ class CWSRSchemaLoaderTests(unittest.TestCase):
             "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-character.schema.json#/$defs/decomposition"
         )
 
+    def test_v122_level_domain_modules_and_legacy_ids_are_registered_locally(self):
+        _, registry = load_schema_bundle("1.2.2")
+        for level in ("whole", "page", "line", "character", "stroke"):
+            for domain in ("work", "rhythm", "performance"):
+                uri = (
+                    "https://yvsoucom.github.io/Calligraphy/schemas/"
+                    f"{level}/{domain}/cwsr-{level}-{domain}-v1.2.2.schema.json"
+                )
+                with self.subTest(level=level, domain=domain):
+                    registry.resolver().lookup(uri)
+        # The old public reusable-schema ID remains resolvable from legacy/.
+        registry.resolver().lookup(
+            "https://yvsoucom.github.io/Calligraphy/schemas/"
+            "cwsr-score-reusable-v1.2.2.schema.json#/$defs/id"
+        )
+
     def test_unsupported_versions_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "Unsupported CWSR schema version"):
             build_score_validator("9.9.9")
