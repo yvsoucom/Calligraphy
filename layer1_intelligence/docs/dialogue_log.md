@@ -570,3 +570,33 @@ The precise nesting of forms, decompositions and sequences remains to be audited
 ### Scope boundary
 
 This discussion is saved as documentation only. No directories, schemas, importer behavior, corpus records or inference code are changed. Continue on `research/three-layer-agi`; leave `master` untouched.
+
+
+## 2026-12-30 — General-printing 独体字 import: Unicode index, stroke types and sequences
+
+The user asked to begin importing 独体字 for general printing from GF material already in the project, use Unicode as the character search/index key, include stroke types and stroke sequences, and save this discussion.
+
+### Agreed direction
+
+- Unicode code point is the primary character identity/search key.
+- A Unicode identity does not by itself identify one universal printed glyph, writing profile, stroke inventory or stroke sequence. Keep exact printed form and applicable GF standard/edition as separate profile-scoped fields.
+- Include stroke types when the source explicitly supports them. Reuse canonical Layer-2 WORK stroke-type IDs rather than duplicating taxonomy definitions.
+- Include ordered stroke sequences only when the exact source provides or supports them. Keep the sequence separate from the Unicode identity record and bind it to the exact printed form and standard/profile. Preserve alternatives, exceptions, ordering, source locators and review status.
+- Keep OCR/transcription candidates separate from human-reviewed/source-verified data. Do not infer stroke order from stroke count, radicals, IDS decomposition, component geometry or generic ordering rules.
+- Layer 1 performs source acquisition, rights review, extraction, provenance and validation; Layer 2 stores accepted character/form/stroke-type references/sequence records; Layer 3 consumes accepted sequences.
+
+### Audit findings before import
+
+1. The active importer `layer1_intelligence/knowledge/importers/import_cjk_character_corpus.py` currently imports Unihan 18.0 identity/properties and pinned Yi Bai IDS candidates. It does not import GF material or character-specific stroke sequences.
+2. The approved corpus package remains `layer2_notation/character_corpus/`, with generated complete Unicode records in `shards/`, a Unicode lookup in `indexes/index.json`, curated `entities/` and `components/`, and one provenance manifest.
+3. Existing GF 0011—2009 covers main radicals and associated forms; GF 0012—2009 covers character-to-radical assignments. The repository's own extraction note expressly says not to infer 独体字/compound status from GF 0012. These standards are not a direct independent-character catalogue.
+4. The existing GF 0011/0012 OCR workflow is candidate-only; accepted rows require page-level visual verification, exact PDF hash and locators, independent review and row-count reconciliation.
+5. The project already has a general stroke-knowledge baseline and a Kaishu 32-concept stroke-type catalogue, but the latter remains proposed/review-required. Reuse applicable canonical concepts without treating all entries as validated.
+6. The source registry describes GF 0023—2020 as a Mainland standard for 8,105 regular-script characters with five primary stroke features (横、竖、撇、点、折). It may be relevant to general-printing/regular-script stroke types, but the audit has not verified a complete, rights-cleared GF 0023 per-character ordered-sequence dataset in the repository.
+7. Other project sources (including Taiwan CNS11643 and APL-licensed Hanzi Writer geometry) have different scopes and licenses; they must not be silently merged into a GF dataset.
+
+### Required source clarification
+
+Before extraction/import, identify the exact GF standard or data file intended. GF 0011/0012 radical tables cannot be used as 独体字 classification. GF 0023—2020 appears relevant to Mainland standard regular-script stroke features, but the exact local artifact, row-level data, redistribution rights and per-character sequence availability still need verification.
+
+This records the direction to prepare the GF import, not a claim that import has happened. No importer code, schema, corpus directory, index, shard, manifest or canonical character data changed. Continue on `research/three-layer-agi`; leave `master` untouched.
