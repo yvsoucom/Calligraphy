@@ -11,5 +11,25 @@
     "magu_altar_song_rubbing",
     "yan_qinli_stele"
   ],
-  "corpus_manifest": "corpus.json"
+  "corpus_manifest": "corpus.json",
+  "name_representations": [
+    {
+      "value": "顏真卿",
+      "representation_kind": "preferred_name",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/calligrapher.json"
+      ]
+    },
+    {
+      "value": "Yan Zhenqing",
+      "representation_kind": "transliteration",
+      "language": "und",
+      "script": "Latn",
+      "scheme": "catalogue_latin_form",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/calligrapher.json"
+      ]
+    }
+  ]
 }
