@@ -1,0 +1,2130 @@
+{
+  "format": "CWSR GF 2001—2001 source-specific WORK stroke-type catalogue",
+  "format_version": "1.0.0",
+  "taxonomy_system": "CWSR",
+  "domain": "WORK",
+  "role": "standard_specific_turning_stroke_types",
+  "source_standard": "GF 2001—2001",
+  "id_namespace": "cwsr.work.stroke.type.gf2001_2001.",
+  "scope": "Printed Song-style Chinese characters in the GB13000.1 character set.",
+  "status": "PROPOSED",
+  "concept_count": 25,
+  "source_entry_count": 25,
+  "kaishu_reference_catalogue": {
+    "path": "layer2_notation/notation_system/taxonomy/stroke/work/stroke_types/kaishu.json",
+    "concept_count": 32,
+    "matching_method": "exact_normalized_chinese_name_only"
+  },
+  "kaishu_candidate_match_count": 24,
+  "kaishu_unmatched_source_entries": [
+    "5.9"
+  ],
+  "source_document_rights_status": "redistribution_permission_not_verified",
+  "derived_data_distribution_policy": {
+    "representation": "independently_authored_structured_factual_taxonomy",
+    "project_policy_status": "approved_for_project_layer2_distribution_with_attribution",
+    "attribution_required": true,
+    "source_document_content_reproduced": false,
+    "legal_review_status": "not_assessed",
+    "rationale": "The Layer-2 catalogue is a separately structured CWSR representation of factual stroke-type labels/classifications, with original standard entry numbers and precise references. This project policy does not assert permission to redistribute the standard or its PDF, and is not a legal determination."
+  },
+  "concepts": [
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_shu",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.1",
+      "name": {
+        "zh": "横折竖"
+      },
+      "source_names": {
+        "full_name_zh": "横折竖",
+        "short_name_zh": "横折"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.1"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.1 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.1, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.1",
+        "source_locator": {
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.1"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_zhe",
+          "target_name_zh": "横折",
+          "matched_names": [
+            "横折"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_pie",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.2",
+      "name": {
+        "zh": "横折撇"
+      },
+      "source_names": {
+        "full_name_zh": "横折撇",
+        "short_name_zh": "横撇"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.2"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.2 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.2, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.2",
+        "source_locator": {
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.2"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_pie",
+          "target_name_zh": "横撇",
+          "matched_names": [
+            "横撇"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_gou",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.3",
+      "name": {
+        "zh": "横钩"
+      },
+      "source_names": {
+        "full_name_zh": "横钩",
+        "short_name_zh": null
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.3"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.3 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.3, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.3",
+        "source_locator": {
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.3"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_gou",
+          "target_name_zh": "横钩",
+          "matched_names": [
+            "横钩"
+          ],
+          "matched_source_fields": [
+            "full_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.shu_zhe_heng",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.4",
+      "name": {
+        "zh": "竖折横"
+      },
+      "source_names": {
+        "full_name_zh": "竖折横",
+        "short_name_zh": "竖折"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.4"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.4 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.4, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.4",
+        "source_locator": {
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.4"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.shu_zhe",
+          "target_name_zh": "竖折",
+          "matched_names": [
+            "竖折"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.shu_wan_heng",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.5",
+      "name": {
+        "zh": "竖弯横"
+      },
+      "source_names": {
+        "full_name_zh": "竖弯横",
+        "short_name_zh": "竖弯"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.5"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.5 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.5, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.5",
+        "source_locator": {
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.5"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.shu_wan",
+          "target_name_zh": "竖弯",
+          "matched_names": [
+            "竖弯"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.shu_zhe_ti",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.6",
+      "name": {
+        "zh": "竖折提"
+      },
+      "source_names": {
+        "full_name_zh": "竖折提",
+        "short_name_zh": "竖提"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.6"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.6 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.6, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.6",
+        "source_locator": {
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.6"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.shu_ti",
+          "target_name_zh": "竖提",
+          "matched_names": [
+            "竖提"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.pie_zhe_heng",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.7",
+      "name": {
+        "zh": "撇折横"
+      },
+      "source_names": {
+        "full_name_zh": "撇折横",
+        "short_name_zh": "撇折"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.7"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.7 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.7, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.7",
+        "source_locator": {
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.7"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.pie_zhe",
+          "target_name_zh": "撇折",
+          "matched_names": [
+            "撇折"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.pie_zhe_dian",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.8",
+      "name": {
+        "zh": "撇折点"
+      },
+      "source_names": {
+        "full_name_zh": "撇折点",
+        "short_name_zh": "撇点"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.8"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.8 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.8, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.8",
+        "source_locator": {
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.8"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.pie_dian",
+          "target_name_zh": "撇点",
+          "matched_names": [
+            "撇点"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.pie_gou",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.9",
+      "name": {
+        "zh": "撇钩"
+      },
+      "source_names": {
+        "full_name_zh": "撇钩",
+        "short_name_zh": null
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.9"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.9 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.9, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.9",
+        "source_locator": {
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.9"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.wan_shu_gou",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.10",
+      "name": {
+        "zh": "弯竖钩"
+      },
+      "source_names": {
+        "full_name_zh": "弯竖钩",
+        "short_name_zh": "弯钩（俗称）"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.10"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.10 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.10, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.10",
+        "source_locator": {
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.10"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.wan_gou",
+          "target_name_zh": "弯钩",
+          "matched_names": [
+            "弯钩（俗称）"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.na_gou",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.11",
+      "name": {
+        "zh": "捺钩"
+      },
+      "source_names": {
+        "full_name_zh": "捺钩",
+        "short_name_zh": "斜钩（俗称）"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.11"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.11 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.11, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.11",
+        "source_locator": {
+          "printed_page": 6,
+          "table": "Turning-stroke table",
+          "row": "5.11"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.xie_gou",
+          "target_name_zh": "斜钩",
+          "matched_names": [
+            "斜钩（俗称）"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_shu_zhe_heng",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.12",
+      "name": {
+        "zh": "横折竖折横"
+      },
+      "source_names": {
+        "full_name_zh": "横折竖折横",
+        "short_name_zh": "横折折"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.12"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.12 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.12, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.12",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.12"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe",
+          "target_name_zh": "横折折",
+          "matched_names": [
+            "横折折"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_shu_wan_heng",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.13",
+      "name": {
+        "zh": "横折竖弯横"
+      },
+      "source_names": {
+        "full_name_zh": "横折竖弯横",
+        "short_name_zh": "横折弯"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.13"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.13 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.13, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.13",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.13"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan",
+          "target_name_zh": "横折弯",
+          "matched_names": [
+            "横折弯"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_shu_zhe_ti",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.14",
+      "name": {
+        "zh": "横折竖折提"
+      },
+      "source_names": {
+        "full_name_zh": "横折竖折提",
+        "short_name_zh": "横折提"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.14"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.14 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.14, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.14",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.14"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_zhe_ti",
+          "target_name_zh": "横折提",
+          "matched_names": [
+            "横折提"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_shu_gou",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.15",
+      "name": {
+        "zh": "横折竖钩"
+      },
+      "source_names": {
+        "full_name_zh": "横折竖钩",
+        "short_name_zh": "横折钩"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.15"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.15 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.15, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.15",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.15"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_zhe_gou",
+          "target_name_zh": "横折钩",
+          "matched_names": [
+            "横折钩"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_na_gou",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.16",
+      "name": {
+        "zh": "横折捺钩"
+      },
+      "source_names": {
+        "full_name_zh": "横折捺钩",
+        "short_name_zh": "横斜钩（俗称）"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.16"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.16 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.16, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.16",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.16"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_xie_gou",
+          "target_name_zh": "横斜钩",
+          "matched_names": [
+            "横斜钩（俗称）"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.shu_zhe_heng_zhe_shu",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.17",
+      "name": {
+        "zh": "竖折横折竖"
+      },
+      "source_names": {
+        "full_name_zh": "竖折横折竖",
+        "short_name_zh": "竖折折"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.17"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.17 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.17, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.17",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.17"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe",
+          "target_name_zh": "竖折折",
+          "matched_names": [
+            "竖折折"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.shu_zhe_heng_zhe_pie",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.18",
+      "name": {
+        "zh": "竖折横折撇"
+      },
+      "source_names": {
+        "full_name_zh": "竖折横折撇",
+        "short_name_zh": "竖折撇"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.18"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.18 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.18, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.18",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.18"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.shu_zhe_pie",
+          "target_name_zh": "竖折撇",
+          "matched_names": [
+            "竖折撇"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.shu_wan_heng_gou",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.19",
+      "name": {
+        "zh": "竖弯横钩"
+      },
+      "source_names": {
+        "full_name_zh": "竖弯横钩",
+        "short_name_zh": "竖弯钩"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.19"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.19 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.19, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.19",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.19"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.shu_wan_gou",
+          "target_name_zh": "竖弯钩",
+          "matched_names": [
+            "竖弯钩"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_shu_zhe_heng_zhe_shu",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.20",
+      "name": {
+        "zh": "横折竖折横折竖"
+      },
+      "source_names": {
+        "full_name_zh": "横折竖折横折竖",
+        "short_name_zh": "横折折折"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.20"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.20 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.20, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.20",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.20"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe",
+          "target_name_zh": "横折折折",
+          "matched_names": [
+            "横折折折"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_shu_zhe_heng_zhe_pie",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.21",
+      "name": {
+        "zh": "横折竖折横折撇"
+      },
+      "source_names": {
+        "full_name_zh": "横折竖折横折撇",
+        "short_name_zh": "横折折撇"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.21"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.21 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.21, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.21",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.21"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_pie",
+          "target_name_zh": "横折折撇",
+          "matched_names": [
+            "横折折撇"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_shu_wan_heng_gou",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.22",
+      "name": {
+        "zh": "横折竖弯横钩"
+      },
+      "source_names": {
+        "full_name_zh": "横折竖弯横钩",
+        "short_name_zh": "横折弯钩"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.22"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.22 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.22, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.22",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.22"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan_gou",
+          "target_name_zh": "横折弯钩",
+          "matched_names": [
+            "横折弯钩"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_pie_zhe_wan_shu_gou",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.23",
+      "name": {
+        "zh": "横折撇折弯竖钩"
+      },
+      "source_names": {
+        "full_name_zh": "横折撇折弯竖钩",
+        "short_name_zh": "横撇弯钩（俗称）"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.23"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.23 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.23, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.23",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.23"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_pie_wan_gou",
+          "target_name_zh": "横撇弯钩",
+          "matched_names": [
+            "横撇弯钩（俗称）"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.shu_zhe_heng_zhe_shu_gou",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.24",
+      "name": {
+        "zh": "竖折横折竖钩"
+      },
+      "source_names": {
+        "full_name_zh": "竖折横折竖钩",
+        "short_name_zh": "竖折折钩"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.24"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.24 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.24, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.24",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.24"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe_gou",
+          "target_name_zh": "竖折折钩",
+          "matched_names": [
+            "竖折折钩"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    },
+    {
+      "id": "cwsr.work.stroke.type.gf2001_2001.heng_zhe_shu_zhe_heng_zhe_shu_gou",
+      "domain": "WORK",
+      "source_standard": "GF 2001—2001",
+      "source_entry_number": "5.25",
+      "name": {
+        "zh": "横折竖折横折竖钩"
+      },
+      "source_names": {
+        "full_name_zh": "横折竖折横折竖钩",
+        "short_name_zh": "横折折折钩"
+      },
+      "symbol": {
+        "glyph": null,
+        "scheme": "gf2001_2001_official_turning_stroke_table",
+        "status": "SOURCE_VISUALLY_VERIFIED_NOT_DIGITIZED",
+        "source_visual_reference": {
+          "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
+          "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.25"
+        },
+        "note": "The representative source form was visually checked. Its image is not encoded as Unicode; do not substitute an approximate character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "semantic_definition": {
+        "zh": "GF 2001—2001 第 5.25 项折笔笔形；适用范围限于该标准规定的 GB13000.1 字符集宋体印刷字形。",
+        "en": "GF 2001—2001 turning-stroke form, entry 5.25, within the standard's printed Song-style GB13000.1 character scope."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "zh": "WORK 领域的标准定义折笔笔形；更细的本体分类待审查。",
+          "en": "A standard-defined turning-stroke form in the WORK domain; finer ontology classification remains unresolved."
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "evidence": {
+        "source_ids": [
+          "gf2001_2001"
+        ],
+        "source_entry_number": "5.25",
+        "source_locator": {
+          "printed_page": 7,
+          "table": "Turning-stroke table",
+          "row": "5.25"
+        },
+        "source_status": "NAME_AND_GLYPH_VISUALLY_VERIFIED_SOURCE_FORM_NOT_DIGITIZED",
+        "applicability": "Printed Song-style Chinese characters in the GB13000.1 character set only.",
+        "review_required": true
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "concept_suffix_status": "PROPOSED_SEMANTIC_ID",
+        "source_definition_status": "SOURCE_TRANSCRIBED_NOT_EXPERT_REVIEWED",
+        "note": "Visual source verification does not establish cross-standard equivalence, script-general validity, stroke segmentation, or brush-performance semantics."
+      },
+      "relations": [
+        {
+          "type": "candidate_match",
+          "target_id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe_gou",
+          "target_name_zh": "横折折折钩",
+          "matched_names": [
+            "横折折折钩"
+          ],
+          "matched_source_fields": [
+            "short_name_zh"
+          ],
+          "target_catalogue": "kaishu",
+          "status": "PENDING_SEMANTIC_REVIEW",
+          "note": "Exact normalized Chinese-name match only. This is a review candidate, not an assertion of semantic equivalence; retain both canonical IDs."
+        }
+      ]
+    }
+  ],
+  "import_notes": [
+    "Only rows visually checked against the scanned official PDF are included in the preview.",
+    "Original GF entry numbers are retained as source metadata, not appended to canonical IDs.",
+    "Canonical IDs use the prefix cwsr.work.stroke.type.gf2001_2001. plus a proposed semantic suffix.",
+    "Representative glyphs are referenced by official PDF page and row; no approximate Unicode glyph is substituted.",
+    "The catalogue remains PROPOSED and ontology/semantic review is unresolved.",
+    "Exact normalized Chinese-name matches to Kaishu concepts are emitted only as candidate_match relations pending semantic review; no automatic equivalence or ID merging is asserted.",
+    "Unmatched GF entries remain independent concepts; no fuzzy, substring, phonetic or structural matching is performed.",
+    "The supplemental 卧钩 mention is not part of the 25 numbered entries.",
+    "GF 2001 describes printed stroke forms, not brush movement, pressure, speed, angle or trajectory.",
+    "This independently authored structured Layer-2 representation is distributed under the project data policy with attribution; this does not grant or claim redistribution rights in the source standard or PDF."
+  ]
+}

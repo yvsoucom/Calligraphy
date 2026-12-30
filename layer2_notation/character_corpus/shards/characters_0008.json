@@ -168333,7 +168333,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+513F",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "儿",
+              "unicode_codepoint": "U+513F"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 儿 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 儿; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial E; exact glyph 儿"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -185038,7 +185084,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5165",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "入",
+              "unicode_codepoint": "U+5165"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 入 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 入; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial R; exact glyph 入"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -188182,7 +188274,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+516B",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "八",
+              "unicode_codepoint": "U+516B"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 八 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 八; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial B; exact glyph 八"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -189211,7 +189349,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+516D",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "六",
+              "unicode_codepoint": "U+516D"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 六 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 六; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial L; exact glyph 六"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -195503,7 +195687,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+517C",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "兼",
+              "unicode_codepoint": "U+517C"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 兼 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 兼; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial J; exact glyph 兼"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -199029,7 +199259,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5185",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "内",
+              "unicode_codepoint": "U+5185"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 内 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 内; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial N; exact glyph 内"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -200514,7 +200790,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5189",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "冉",
+              "unicode_codepoint": "U+5189"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 冉 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 冉; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial R; exact glyph 冉"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -201773,7 +202095,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+518C",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "册",
+              "unicode_codepoint": "U+518C"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 册 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 册; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial C; exact glyph 册"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -202275,7 +202643,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+518D",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "再",
+              "unicode_codepoint": "U+518D"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 再 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 再; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial Z; exact glyph 再"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -208822,7 +209236,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+519C",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "农",
+              "unicode_codepoint": "U+519C"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 农 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 农; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial N; exact glyph 农"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -235509,7 +235969,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+51E0",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "几",
+              "unicode_codepoint": "U+51E0"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 几 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 几; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial J; exact glyph 几"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -236109,7 +236615,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+51E1",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "凡",
+              "unicode_codepoint": "U+51E1"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 凡 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 凡; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial F; exact glyph 凡"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -244588,7 +245140,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+51F8",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "凸",
+              "unicode_codepoint": "U+51F8"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 凸 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 凸; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial T; exact glyph 凸"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -245017,7 +245615,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+51F9",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "凹",
+              "unicode_codepoint": "U+51F9"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 凹 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 凹; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial A; exact glyph 凹"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -245490,7 +246134,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+51FA",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "出",
+              "unicode_codepoint": "U+51FA"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 出 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 出; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial C; exact glyph 出"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -245931,7 +246621,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+51FB",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "击",
+              "unicode_codepoint": "U+51FB"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 击 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 击; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial J; exact glyph 击"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -247742,7 +248478,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5200",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "刀",
+              "unicode_codepoint": "U+5200"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 刀 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 刀; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial D; exact glyph 刀"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -248183,7 +248965,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5201",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "刁",
+              "unicode_codepoint": "U+5201"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 刁 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 刁; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial D; exact glyph 刁"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -248970,7 +249798,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5203",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "刃",
+              "unicode_codepoint": "U+5203"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 刃 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 刃; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial R; exact glyph 刃"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -309103,7 +309977,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+529B",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "力",
+              "unicode_codepoint": "U+529B"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 力 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 力; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial L; exact glyph 力"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -310181,7 +311101,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+529E",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "办",
+              "unicode_codepoint": "U+529E"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 办 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 办; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial B; exact glyph 办"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -348230,7 +349196,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+52FF",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "勿",
+              "unicode_codepoint": "U+52FF"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 勿 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 勿; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial W; exact glyph 勿"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -351319,7 +352331,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5306",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "匆",
+              "unicode_codepoint": "U+5306"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 匆 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 匆; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial C; exact glyph 匆"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -357511,7 +358569,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5315",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "匕",
+              "unicode_codepoint": "U+5315"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 匕 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 匕; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial B; exact glyph 匕"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -375973,7 +377077,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5341",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "十",
+              "unicode_codepoint": "U+5341"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 十 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 十; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial S; exact glyph 十"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -377019,7 +378169,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5343",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "千",
+              "unicode_codepoint": "U+5343"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 千 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 千; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial Q; exact glyph 千"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -378775,7 +379971,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5347",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "升",
+              "unicode_codepoint": "U+5347"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 升 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 升; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial S; exact glyph 升"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -379227,7 +380469,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5348",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "午",
+              "unicode_codepoint": "U+5348"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 午 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 午; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial W; exact glyph 午"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -380093,7 +381381,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+534A",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "半",
+              "unicode_codepoint": "U+534A"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 半 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 半; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial B; exact glyph 半"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -387484,7 +388818,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+535C",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "卜",
+              "unicode_codepoint": "U+535C"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 卜 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 卜; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial B; exact glyph 卜"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -389721,7 +391101,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5361",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "卡",
+              "unicode_codepoint": "U+5361"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 卡 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 卡; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial K; exact glyph 卡"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -390801,7 +392227,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+5364",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "卤",
+              "unicode_codepoint": "U+5364"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 卤 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 卤; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial L; exact glyph 卤"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
@@ -393261,7 +394733,53 @@
             "zh": "CJK 字符文字实体"
           }
         },
-        "status": "SOURCE_SUPPORTED"
+        "status": "SOURCE_SUPPORTED",
+        "classification_claims": [
+          {
+            "claim_id": "gf0013-independent-U+536B",
+            "predicate": "WORK:character_form.independent",
+            "classification": "独体字",
+            "script_profile": "standardized_simplified",
+            "language": "zh-Hans",
+            "standard": {
+              "standard_number": "GF 0013—2009",
+              "title": "GF 0013—2009 现代常用独体字规范",
+              "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+              "source_id": "gf0013_2009",
+              "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+              "section": "6",
+              "appendix": "A"
+            },
+            "subject": {
+              "glyph": "卫",
+              "unicode_codepoint": "U+536B"
+            },
+            "scope": {
+              "scope_id": "modern_common_standardized_simplified_chinese",
+              "description": "Applies only to modern common standardized simplified-Chinese forms listed by GF 0013—2009. It does not classify traditional, historical, regional, or calligraphic variant forms. Absence from the positive list does not imply a compound-character classification.",
+              "jurisdiction": "Mainland China",
+              "language": "zh-Hans",
+              "positive_list_only": true,
+              "excludes": [
+                "traditional forms",
+                "historical forms",
+                "regional variants",
+                "calligraphic variants"
+              ],
+              "absence_is_not_negative_classification": true
+            },
+            "claim_text": "The exact glyph 卫 appears in the 256-character positive list of GF 0013—2009, and is classified as 独体字 within the standard's modern common standardized simplified-Chinese scope. This is not a claim about traditional, historical, or calligraphic variant forms.",
+            "evidence": [
+              {
+                "document_key": "gf0013-official-pdf",
+                "relation": "supports",
+                "evidence_text": "The transcribed official positive list includes 卫; the project source record reports 256 unique code points and matching Appendix A pinyin group counts.",
+                "locator": "GF 0013—2009 section 6 / Appendix A, pinyin initial W; exact glyph 卫"
+              }
+            ],
+            "status": "source_supported"
+          }
+        ]
       },
       "epistemic_status": "candidate",
       "forms": [
