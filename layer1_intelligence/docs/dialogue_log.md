@@ -291,3 +291,28 @@ The offline loader discovers v1.2.2 resources recursively and loads v1.2.1 from 
 All moves, path-reference changes, documentation updates and this log entry are included in a single Git tree/commit operation. The commit is based on the verified branch head `d37e9cb6ea3833ccb59befd65e4abf86e2e49943`, targets only `research/three-layer-agi`, and leaves `master` untouched. No unrelated ontology or schema-semantic changes are authorized by this decision.
 
 CI validation is to be checked against the resulting commit; no passing test result is claimed by this decision record alone.
+
+
+## 2026-12-30 — Taxonomy schema 5×3 organization approved and implemented
+
+The user approved extending the five-structural-level × three-domain architecture to taxonomy schemas and requested that this discussion be saved. Implementation is confined to `research/three-layer-agi`. No taxonomy concept data, domain manifests, concept IDs, definitions, evidence or ontology values are migrated or rewritten by this schema-only change.
+
+### Taxonomy data versus taxonomy schemas
+
+- Taxonomy data remains in its existing three peer domain partitions: `taxonomy/work/`, `taxonomy/rhythm/` and `taxonomy/performance/`.
+- The schema directory mirrors five levels and three domains under `schemas/taxonomy/{whole,page,line,character,stroke}/{work,rhythm,performance}/`.
+- The directory `whole/` maps to the canonical taxonomy scope value `whole_work`; the other directory names match their scope values.
+- The fifteen level/domain schemas are concept-level validation views. They require the matching domain and the corresponding scope value. A cross-level concept may validate against multiple applicable views while its canonical record remains stored once.
+- The shared taxonomy concept contract is `schemas/taxonomy/shared/cwsr-taxonomy-concept.schema.json`.
+- The domain-level taxonomy document schema is `schemas/taxonomy/shared/cwsr-domain-taxonomy.schema.json`; its pre-existing canonical `$id` is preserved.
+- The existing semantic-core schema remains authoritative for localized text, ontology, typed relations and related semantic primitives. No duplicate semantic definitions are introduced.
+
+### Compatibility and validation
+
+- The top-level taxonomy manifest's schema path is updated to the shared domain-document schema.
+- The domain schema's concept items reference the shared concept contract; its domain and ID-prefix constraints remain.
+- Tests validate all three complete domain documents and each concept against every level/domain schema matching its declared scope. They also check that non-applicable scopes do not validate.
+- Taxonomy README, schema README and notation-system README document the distinction between domain-partitioned data and level/domain schema views.
+- No taxonomy data files, score schemas, composer behavior or renderer behavior are changed by this migration.
+
+This change is delivered as one atomic Git tree/commit operation on `research/three-layer-agi`; `master` remains untouched. CI status is to be verified against the resulting commit before reporting the migration as validated.

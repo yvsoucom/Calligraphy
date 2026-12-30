@@ -25,7 +25,8 @@ The character level also has supporting schema directories for concerns that are
 
 ## Other schema families
 
-- `taxonomy/`: shared CWSR domain-taxonomy schema.
+- `taxonomy/{whole,page,line,character,stroke}/{work,rhythm,performance}/`: fifteen level/domain-specific taxonomy-concept validators.
+- `taxonomy/shared/`: shared taxonomy concept and domain-document contracts. The domain-document schema preserves its existing canonical `$id`.
 - `shared/score/`: cross-level v1.2.2 score primitives and structural composition contract.
 - `shared/semantics/`: domain-neutral semantic core.
 - `shared/structure/`: shared structural-scope contract.
@@ -53,3 +54,6 @@ Stroke detail is represented by the character's stroke plan and the stroke-level
 The character entity, component entity, notation-record, source-reference, evidence-reference, semantic-core and structural-scope schemas remain separate contracts. Their placement reflects their primary responsibility rather than treating every supporting contract as a score-domain module.
 
 All schemas use JSON Schema Draft 2020-12. They define portable contracts; they do not certify the truth of records that validate against them. Layer 1 owns source acquisition, evidence and review; Layer 2 owns notation schemas, taxonomies and promoted instances; Layer 3 owns executable interpretation, geometry, trajectories and rendering.
+
+
+The taxonomy schema matrix mirrors the same five structural levels and three semantic domains. Its fifteen concept schemas validate a concept's domain and applicable structural scope while reusing the shared concept contract. Cross-level concepts can validate against more than one level-specific schema without duplicating the canonical taxonomy record. Taxonomy data itself remains in the three existing domain partitions.

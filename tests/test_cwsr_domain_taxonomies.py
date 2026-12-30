@@ -5,6 +5,8 @@
 from __future__ import annotations
 import json
 import unittest
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
 from pathlib import Path
 from layer2_notation.notation_system.validation.taxonomy_loader import TAXONOMY_ROOT, load_all_domain_taxonomies, load_taxonomy_manifest
 
@@ -39,7 +41,7 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
         for p in m["script_profiles"]["profile_files"].values(): self.assertTrue((TAXONOMY_ROOT/"work"/p).is_file())
 
     def test_schema_and_forward_only_score_contract(self):
-        schema=json.loads((SCHEMA_DIR/"taxonomy"/"cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8"))
+        schema=json.loads((SCHEMA_DIR/"taxonomy"/"shared"/"cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8"))
         g=schema["properties"]["governance"]["properties"]
         self.assertIs(g["concept_owns_optional_symbol"]["const"],True)
         self.assertIs(g["standalone_symbol_registry"]["const"],False)
@@ -49,6 +51,60 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
         self.assertIn("conceptIds",score["$defs"]);self.assertNotIn("symbolIds",score["$defs"])
         self.assertNotIn("stroke_events",score["$defs"]["character"].get("properties",{}))
         self.assertEqual(score["$defs"]["character"]["not"],{"required":["stroke_events"]})
+
+    def test_taxonomy_schema_matrix_validates_every_applicable_scope(self):
+        domains = load_all_domain_taxonomies()
+        taxonomy_schema_dir = SCHEMA_DIR / "taxonomy"
+        shared_dir = taxonomy_schema_dir / "shared"
+        domain_schema = json.loads(
+            (shared_dir / "cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8")
+        )
+        concept_schema = json.loads(
+            (shared_dir / "cwsr-taxonomy-concept.schema.json").read_text(encoding="utf-8")
+        )
+        semantic_core = json.loads(
+            (SCHEMA_DIR / "shared" / "semantics" / "cwsr-semantic-core.schema.json").read_text(encoding="utf-8")
+        )
+        registry = Registry().with_resources([
+            (domain_schema["$id"], Resource.from_contents(domain_schema)),
+            (concept_schema["$id"], Resource.from_contents(concept_schema)),
+            (semantic_core["$id"], Resource.from_contents(semantic_core)),
+        ])
+        domain_validator = Draft202012Validator(domain_schema, registry=registry)
+        for domain_data in domains.values():
+            domain_validator.validate(domain_data)
+
+        levels = {
+            "stroke": "stroke",
+            "character": "character",
+            "line": "line",
+            "page": "page",
+            "whole": "whole_work",
+        }
+        domains_by_dir = {"WORK": "work", "RHYTHM": "rhythm", "PERFORMANCE": "performance"}
+        for level_dir, scope_value in levels.items():
+            for domain_name, domain_data in domains.items():
+                with self.subTest(level=level_dir, domain=domain_name):
+                    domain_dir = domains_by_dir[domain_name]
+                    filename = f"cwsr-{level_dir}-{domain_dir}-taxonomy-concept.schema.json"
+                    schema_path = taxonomy_schema_dir / level_dir / domain_dir / filename
+                    self.assertTrue(schema_path.is_file(), schema_path)
+                    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+                    Draft202012Validator.check_schema(schema)
+                    validator = Draft202012Validator(schema, registry=registry)
+                    applicable = [
+                        concept for concept in domain_data["concepts"]
+                        if scope_value in concept.get("scope", [])
+                    ]
+                    self.assertGreater(len(applicable), 0)
+                    for concept in applicable:
+                        validator.validate(concept)
+                    inapplicable = [
+                        concept for concept in domain_data["concepts"]
+                        if scope_value not in concept.get("scope", [])
+                    ]
+                    if inapplicable:
+                        self.assertFalse(validator.is_valid(inapplicable[0]))
 
 
 if __name__=="__main__": unittest.main()

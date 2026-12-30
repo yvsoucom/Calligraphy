@@ -181,7 +181,7 @@ class JsonNativeContractTests(unittest.TestCase):
                     self.assertTrue(concept["semantic_review"]["review_required"])
 
     def test_domain_taxonomy_schema_resolves_shared_semantic_refs(self):
-        schema = json.loads((SCHEMA_DIR / "taxonomy" / "cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8"))
+        schema = json.loads((SCHEMA_DIR / "taxonomy" / "shared" / "cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8"))
         resources = []
         for path in SCHEMA_DIR.rglob("*.schema.json"):
             document = json.loads(path.read_text(encoding="utf-8"))

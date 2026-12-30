@@ -41,3 +41,14 @@ Use layer2_notation.notation_system.validation.taxonomy_loader to load complete 
 ## Legacy production resources
 
 The older taxonomy.json and symbols.json files remain legacy production resources until the coordinated score/schema/authoring/renderer migration is completed. They are not part of the modular draft taxonomy and are not loaded by the modular taxonomy loader.
+
+
+## Schema organization
+
+Taxonomy data remains organized by its three peer semantic domains. The schema architecture mirrors the five structural levels and three domains under `schemas/taxonomy/`:
+
+- `schemas/taxonomy/{whole,page,line,character,stroke}/{work,rhythm,performance}/` contains fifteen level/domain-specific concept validators.
+- `schemas/taxonomy/shared/cwsr-taxonomy-concept.schema.json` defines the shared portable concept record.
+- `schemas/taxonomy/shared/cwsr-domain-taxonomy.schema.json` defines the domain-level taxonomy document envelope.
+
+The five levels map to the canonical scope values `stroke`, `character`, `line`, `page` and `whole_work` (the directory name `whole` represents the `whole_work` scope). A concept whose declared scope includes multiple levels is validated against each applicable level/domain schema. The canonical concept record remains stored once in its existing domain partition; this schema organization does not duplicate or relocate taxonomy data or change concept IDs.

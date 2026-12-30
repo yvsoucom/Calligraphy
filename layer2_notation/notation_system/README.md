@@ -20,7 +20,7 @@ The modular draft taxonomy contains 179 WORK, 37 RHYTHM and 31 PERFORMANCE conce
 
 - `schemas/cwsr-score-v1.2.2.schema.json` is the active public score entry and validation contract. The general composer emits v1.2.2; the offline schema loader and PDF dispatcher retain version-specific behavior.
 - `schemas/legacy/v1.2.1/cwsr-score-v1.2.1.schema.json` is frozen and remains supported for historical score validation and rendering.
-- `schemas/taxonomy/cwsr-domain-taxonomy.schema.json` validates the manifest-driven WORK, RHYTHM and PERFORMANCE taxonomy.
+- `schemas/taxonomy/shared/cwsr-domain-taxonomy.schema.json` validates the manifest-driven WORK, RHYTHM and PERFORMANCE taxonomy.
 - `schemas/character/entity/cwsr-character.schema.json` defines canonical CJK-wide character identity and glyph forms; `schemas/character/entity/cwsr-component-entity.schema.json` defines reusable component entities.
 - `schemas/character/work/cwsr-character-decomposition-v1.2.2.schema.json` is the standalone character-decomposition contract, classified under character WORK. The character entity schema retains its existing embedded decomposition definitions; this directory move does not refactor them.
 - `schemas/character/notation/cwsr-character-notation-record.schema.json` defines the separate structure-first, sequence-second character notation-record contract.
