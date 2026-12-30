@@ -67,7 +67,7 @@ class CharacterRecordValidationTests(unittest.TestCase):
     def test_record_matches_json_schema(self):
         schema_path = (
             Path(__file__).parents[1]
-            / "layer2_notation/notation_system/schemas/cwsr-character-notation-record.schema.json"
+            / "layer2_notation/notation_system/schemas/character/notation/cwsr-character-notation-record.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         jsonschema.validate(make_record(), schema)

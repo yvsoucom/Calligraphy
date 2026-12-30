@@ -39,7 +39,7 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
         for p in m["script_profiles"]["profile_files"].values(): self.assertTrue((TAXONOMY_ROOT/"work"/p).is_file())
 
     def test_schema_and_forward_only_score_contract(self):
-        schema=json.loads((SCHEMA_DIR/"cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8"))
+        schema=json.loads((SCHEMA_DIR/"taxonomy"/"cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8"))
         g=schema["properties"]["governance"]["properties"]
         self.assertIs(g["concept_owns_optional_symbol"]["const"],True)
         self.assertIs(g["standalone_symbol_registry"]["const"],False)

@@ -11,6 +11,6 @@
   "shared_resources": {
     "scope_axis": "shared/scopes.json"
   },
-  "schema": "../schemas/cwsr-domain-taxonomy.schema.json",
+  "schema": "../schemas/taxonomy/cwsr-domain-taxonomy.schema.json",
   "loading_rule": "A domain is complete only after every concept file listed by its manifest has been loaded and validated."
 }

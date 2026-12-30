@@ -399,11 +399,11 @@ def validate_records(records: list[dict[str, Any]]) -> None:
     from jsonschema import Draft202012Validator
     from referencing import Registry, Resource
 
-    character_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-character.schema.json"
-    source_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-source-reference.schema.json"
+    character_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "character" / "entity" / "cwsr-character.schema.json"
+    source_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "shared" / "provenance" / "cwsr-source-reference.schema.json"
     character_schema = json.loads(character_path.read_text(encoding="utf-8"))
     source_schema = json.loads(source_path.read_text(encoding="utf-8"))
-    core_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-semantic-core.schema.json"
+    core_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "shared" / "semantics" / "cwsr-semantic-core.schema.json"
     core_schema = json.loads(core_path.read_text(encoding="utf-8"))
     registry = Registry().with_resources([
         (character_schema["$id"], Resource.from_contents(character_schema)),
@@ -426,11 +426,11 @@ def validate_corpus_files(output: Path) -> None:
     from referencing import Registry, Resource
 
     schema_dir = ROOT / "layer2_notation" / "notation_system" / "schemas"
-    index_schema = json.loads((schema_dir / "cwsr-character-index.schema.json").read_text(encoding="utf-8"))
-    shard_schema = json.loads((schema_dir / "cwsr-character-shard.schema.json").read_text(encoding="utf-8"))
-    character_schema = json.loads((schema_dir / "cwsr-character.schema.json").read_text(encoding="utf-8"))
-    source_schema = json.loads((schema_dir / "cwsr-source-reference.schema.json").read_text(encoding="utf-8"))
-    core_schema = json.loads((schema_dir / "cwsr-semantic-core.schema.json").read_text(encoding="utf-8"))
+    index_schema = json.loads((schema_dir / "character" / "corpus" / "cwsr-character-index.schema.json").read_text(encoding="utf-8"))
+    shard_schema = json.loads((schema_dir / "character" / "corpus" / "cwsr-character-shard.schema.json").read_text(encoding="utf-8"))
+    character_schema = json.loads((schema_dir / "character" / "entity" / "cwsr-character.schema.json").read_text(encoding="utf-8"))
+    source_schema = json.loads((schema_dir / "shared" / "provenance" / "cwsr-source-reference.schema.json").read_text(encoding="utf-8"))
+    core_schema = json.loads((schema_dir / "shared" / "semantics" / "cwsr-semantic-core.schema.json").read_text(encoding="utf-8"))
     index = json.loads((output / "index.json").read_text(encoding="utf-8"))
     Draft202012Validator(index_schema).validate(index)
     registry = Registry().with_resources([

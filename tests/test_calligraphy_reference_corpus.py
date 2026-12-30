@@ -73,7 +73,7 @@ class CalligraphyReferenceCorpusTests(unittest.TestCase):
 
     def test_calligrapher_and_work_records_validate_against_reusable_entity_schemas(self) -> None:
         schema_root = CORPUS_ROOT / "schemas"
-        core = read_json(REPOSITORY_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-semantic-core.schema.json")
+        core = read_json(REPOSITORY_ROOT / "layer2_notation" / "notation_system" / "schemas" / "shared" / "semantics" / "cwsr-semantic-core.schema.json")
         calligrapher_schema = read_json(schema_root / "calligrapher.schema.json")
         work_schema = read_json(schema_root / "work.schema.json")
         catalogue_schema = read_json(schema_root / "calligrapher-catalogue.schema.json")

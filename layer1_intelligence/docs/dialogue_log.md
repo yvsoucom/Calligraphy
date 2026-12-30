@@ -266,3 +266,28 @@ Two earlier CI attempts exposed composition issues (property evaluation across `
 The container could not clone GitHub because network DNS was unavailable; validation was therefore performed by the repository's GitHub Actions workflow. This implementation does not claim that the 248 taxonomy concepts have completed expert semantic review; that work remains separately unresolved as previously recorded.
 
 Implementation remains confined to `research/three-layer-agi`. No merge, pull request to `master`, or change to `master` was made.
+
+
+## 2026-12-30 — Atomic CWSR schema directory migration approved and implemented
+
+The user approved the reviewed schema-directory migration and explicitly required the entire change to be delivered as one clean Git commit on `research/three-layer-agi`. The user clarified that **only the standalone character-decomposition schema** is moved into `character/work/`; the canonical character and component entity schemas remain in `character/entity/`. No change is made to the embedded decomposition definitions in the character entity schema.
+
+### Directory rules
+
+- Only `cwsr-score-v1.2.2.schema.json` remains as a schema file directly under `layer2_notation/notation_system/schemas/`; the directory README remains there.
+- All five structural levels—whole, page, line, character and stroke—retain the same three domain subdirectories: `work/`, `rhythm/` and `performance/`.
+- Character support schemas are classified separately: `entity/` for character/component identity, `work/` for the standalone decomposition schema, `notation/` for character notation records, and `corpus/` for index/shard contracts.
+- The domain taxonomy schema moves to `taxonomy/`.
+- Shared schemas are separated into `shared/score/`, `shared/semantics/`, `shared/structure/` and `shared/provenance/`.
+- The frozen v1.2.1 score schema moves to `legacy/v1.2.1/`; superseded flat v1.2.2 wrappers move to `legacy/v1.2.2-flat/`. Existing legacy schemas remain preserved.
+- All existing schema `$id` values are preserved. The move does not change schema semantics or perform an unrelated decomposition-schema refactor.
+
+### Runtime and test path updates
+
+The offline loader discovers v1.2.2 resources recursively and loads v1.2.1 from its new legacy path. Tests that discover schema resources use recursive discovery; direct test references to the taxonomy, character notation, shared semantic core and historical v1.2.1 schemas are updated. The taxonomy manifest and current schema/notation-system READMEs are updated to document the new locations and active version status. The Layer-1 CJK character-corpus importer also reads the relocated character entity, corpus index/shard, source-reference and semantic-core schemas from their new physical paths.
+
+### Atomic delivery and scope
+
+All moves, path-reference changes, documentation updates and this log entry are included in a single Git tree/commit operation. The commit is based on the verified branch head `d37e9cb6ea3833ccb59befd65e4abf86e2e49943`, targets only `research/three-layer-agi`, and leaves `master` untouched. No unrelated ontology or schema-semantic changes are authorized by this decision.
+
+CI validation is to be checked against the resulting commit; no passing test result is claimed by this decision record alone.

@@ -17,7 +17,7 @@ class JsonNativeContractTests(unittest.TestCase):
     def setUpClass(cls):
         cls.schemas = {
             path.name: json.loads(path.read_text(encoding="utf-8"))
-            for path in SCHEMA_DIR.glob("cwsr-*.schema.json")
+            for path in SCHEMA_DIR.rglob("cwsr-*.schema.json")
             if path.name not in {"cwsr-score-v1.2.1.schema.json", "cwsr-domain-taxonomy.schema.json", "cwsr-character-notation-record.schema.json"}
         }
         cls.registry = Registry().with_resources([
@@ -181,9 +181,9 @@ class JsonNativeContractTests(unittest.TestCase):
                     self.assertTrue(concept["semantic_review"]["review_required"])
 
     def test_domain_taxonomy_schema_resolves_shared_semantic_refs(self):
-        schema = json.loads((SCHEMA_DIR / "cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8"))
+        schema = json.loads((SCHEMA_DIR / "taxonomy" / "cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8"))
         resources = []
-        for path in SCHEMA_DIR.glob("*.schema.json"):
+        for path in SCHEMA_DIR.rglob("*.schema.json"):
             document = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(document.get("$id"), str):
                 resources.append((document["$id"], Resource.from_contents(document)))

@@ -18,13 +18,16 @@ The modular draft taxonomy contains 179 WORK, 37 RHYTHM and 31 PERFORMANCE conce
 
 ## CWSR score schema versions
 
-- `schemas/cwsr-score-v1.2.1.schema.json` is the active forward-only hierarchical score contract. Its semantic checks are implemented in `validation/score_semantic_validator.py`.
-- `schemas/cwsr-domain-taxonomy.schema.json` remains active for the modular taxonomy.
-- `schemas/cwsr-character-notation-record.schema.json` remains a separate active character-record contract; it is not the whole-work score schema.
-- The JSON-native interchange contracts for primary character records (with embedded glyph forms, language profiles, per-form independent/compound classification and optional recursive decomposition), primary component records (with embedded glyph forms), source references and evidence references are listed in `schemas/README.md`.
-- Superseded CWSR score/performance/character-composition schemas are archived under `schemas/legacy/`. They are historical references only and are not active validation targets.
+- `schemas/cwsr-score-v1.2.2.schema.json` is the active public score entry and validation contract. The general composer emits v1.2.2; the offline schema loader and PDF dispatcher retain version-specific behavior.
+- `schemas/legacy/v1.2.1/cwsr-score-v1.2.1.schema.json` is frozen and remains supported for historical score validation and rendering.
+- `schemas/taxonomy/cwsr-domain-taxonomy.schema.json` validates the manifest-driven WORK, RHYTHM and PERFORMANCE taxonomy.
+- `schemas/character/entity/cwsr-character.schema.json` defines canonical CJK-wide character identity and glyph forms; `schemas/character/entity/cwsr-component-entity.schema.json` defines reusable component entities.
+- `schemas/character/work/cwsr-character-decomposition-v1.2.2.schema.json` is the standalone character-decomposition contract, classified under character WORK. The character entity schema retains its existing embedded decomposition definitions; this directory move does not refactor them.
+- `schemas/character/notation/cwsr-character-notation-record.schema.json` defines the separate structure-first, sequence-second character notation-record contract.
+- Shared semantic, structural-scope, provenance and score contracts live under `schemas/shared/{semantics,structure,provenance,score}/`.
+- Superseded flat v1.2.2 support wrappers are archived under `schemas/legacy/v1.2.2-flat/`; other historical schemas remain under `schemas/legacy/`. Their original schema IDs are preserved for offline compatibility.
 
-The legacy directory contains the former `cwsr-score.schema.json`, score v1.0.0 and v1.1.0, performance-example schemas 0.2.0 and 0.3.0, and the standalone character-composition schema v1.0. These files were moved without changing their contents. New score instances must target v1.2.1; v1.2.0 is retired from active authoring and validation. Do not add compatibility aliases or runtime legacy-ID resolution.
+New score authoring targets v1.2.2. v1.2.1 remains a frozen historical validation target; v1.2.0 is retired from active authoring and validation. Do not add compatibility aliases or runtime legacy-ID resolution beyond the offline registration of preserved schema IDs.
 
 ## Legacy taxonomy and production resources
 
@@ -32,7 +35,7 @@ The older `notation.json`, `taxonomy/taxonomy.json` and `taxonomy/symbols.json` 
 
 ## Character notation records
 
-- schemas/cwsr-character-notation-record.schema.json defines the structure-first, sequence-second character record.
+- schemas/character/notation/cwsr-character-notation-record.schema.json defines the structure-first, sequence-second character record.
 - validation/character_record.py checks cross-field invariants that JSON Schema cannot express, including event coverage, component membership and component-local order relative to the authoritative whole-character sequence.
 - Layer 2 records symbolic stroke identity and evidence only; geometry and physical brush trajectories remain outside this character record.
 
@@ -58,10 +61,11 @@ The composer currently creates research requests in its analysis sidecar. A conf
 
 The generic CWSR composer can execute its local knowledge-gap requests using the existing Layer-1 Brave Search provider and safe public-document reader. Run with `--web-search` and set `BRAVE_SEARCH_API_KEY`; use `--web-read-limit` to bound source-page retrieval. The analysis sidecar records source candidates and retrieved excerpts with unreviewed status. Retrieval does not itself create verified claims or promote knowledge into the trusted corpus. Grouped queries preserve their target task IDs and use the relevant line/character context.
 
-## CWSR v1.2.2 schema transition status
+## CWSR v1.2.2 schema status
 
-The compositional v1.2.2 score and reusable schema modules have been added. They preserve the whole-work → page → line → character → stroke hierarchy and expose WORK, RHYTHM and PERFORMANCE at every level. The v1.2.2 schema contract is not yet the runtime authoring target: the composer, semantic validator, PDF renderer, schema-reference registry and application tests still need coordinated integration. Until that work is completed and validated, v1.2.1 remains the active runtime authoring and rendering contract. v1.2.1 itself is unchanged.
+The v1.2.2 score contract is the active authoring and validation target. Its stable entry schema remains at `schemas/cwsr-score-v1.2.2.schema.json` and composes the five structural levels—whole work, page, line, character and stroke—with separate WORK, RHYTHM and PERFORMANCE modules at each level. The offline loader recursively discovers active and archived schemas and resolves preserved canonical IDs locally. The general composer emits v1.2.2; the PDF dispatcher retains version-specific rendering, including historical v1.2.1 support.
 
+The v1.2.1 score schema remains frozen under `schemas/legacy/v1.2.1/`. This directory organization does not change score semantics, relax required fields, or refactor the character decomposition model.
 
 ## Canonical CJK character ontology corpus
 

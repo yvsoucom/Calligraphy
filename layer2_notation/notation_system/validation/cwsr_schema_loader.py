@@ -27,7 +27,11 @@ def load_schema_bundle(
     if version not in SUPPORTED_SCORE_VERSIONS:
         raise ValueError(f"Unsupported CWSR schema version: {version!r}")
     filename = f"cwsr-score-v{version}.schema.json"
-    root_path = SCHEMA_DIR / filename
+    root_path = (
+        SCHEMA_DIR / "legacy" / "v1.2.1" / filename
+        if version == "1.2.1"
+        else SCHEMA_DIR / filename
+    )
     if not root_path.is_file():
         raise FileNotFoundError(f"CWSR schema is missing: {root_path}")
     root = json.loads(root_path.read_text(encoding="utf-8"))

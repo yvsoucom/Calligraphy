@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 
 from layer2_notation.notation_system.validation.cwsr_schema_loader import (
     SUPPORTED_SCORE_VERSIONS,
@@ -65,6 +66,31 @@ class CWSRSchemaLoaderTests(unittest.TestCase):
                 self.assertIn(version, schema["properties"]["schema_version"].get("enum", [schema["properties"]["schema_version"].get("const")]))
                 self.assertIsNotNone(registry)
 
+    def test_schema_directory_uses_five_level_three_domain_layout(self):
+        schema_dir = (
+            Path(__file__).resolve().parents[1]
+            / "layer2_notation" / "notation_system" / "schemas"
+        )
+        self.assertEqual(
+            {path.name for path in schema_dir.glob("*.schema.json")},
+            {"cwsr-score-v1.2.2.schema.json"},
+        )
+        for level in ("whole", "page", "line", "character", "stroke"):
+            with self.subTest(level=level):
+                self.assertEqual(
+                    {path.name for path in (schema_dir / level).iterdir() if path.is_dir()
+                     and path.name in {"work", "rhythm", "performance"}},
+                    {"work", "rhythm", "performance"},
+                )
+        self.assertTrue((schema_dir / "character" / "work" /
+                         "cwsr-character-decomposition-v1.2.2.schema.json").is_file())
+        self.assertTrue((schema_dir / "character" / "entity" /
+                         "cwsr-character.schema.json").is_file())
+        self.assertTrue((schema_dir / "character" / "entity" /
+                         "cwsr-component-entity.schema.json").is_file())
+        self.assertTrue((schema_dir / "legacy" / "v1.2.1" /
+                         "cwsr-score-v1.2.1.schema.json").is_file())
+
     def test_v122_external_references_resolve_from_local_registry(self):
         validator = build_score_validator("1.2.2")
         self.assertTrue(callable(validator.iter_errors))
@@ -87,6 +113,10 @@ class CWSRSchemaLoaderTests(unittest.TestCase):
         _, registry = load_schema_bundle("1.2.2")
         registry.resolver().lookup(
             "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-character.schema.json#/$defs/decomposition"
+        )
+        registry.resolver().lookup(
+            "https://yvsoucom.github.io/Calligraphy/schemas/"
+            "cwsr-character-decomposition-v1.2.2.schema.json"
         )
 
     def test_v122_level_domain_modules_and_legacy_ids_are_registered_locally(self):
