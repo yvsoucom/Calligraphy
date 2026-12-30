@@ -772,6 +772,10 @@
         "scope_class_ref": {
           "$ref": "cwsr-semantic-core.schema.json#/$defs/structuralScope",
           "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
+        },
+        "character_entity_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/entityReference",
+          "description": "Portable reference to the canonical character identity; character_id remains the score-occurrence identifier."
         }
       },
       "allOf": [
@@ -1279,6 +1283,14 @@
         },
         "provenance_refs": {
           "$ref": "#/$defs/stringArray"
+        },
+        "component_entity_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/entityReference",
+          "description": "Portable reference to the canonical component entity; component_id remains the score-local occurrence identifier."
+        },
+        "role_concept_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable reference to a WORK concept defining the component's structural role, when such a concept is established."
         }
       }
     },
@@ -2024,6 +2036,10 @@
             "underlay"
           ],
           "description": "Qualitative positional role of this child under its parent IDS operator."
+        },
+        "component_entity_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/entityReference",
+          "description": "Portable reference to the component entity represented by this decomposition node."
         }
       },
       "allOf": [
