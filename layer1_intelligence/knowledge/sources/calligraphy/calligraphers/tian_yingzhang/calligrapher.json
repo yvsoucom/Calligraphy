@@ -5,5 +5,25 @@
   "name_latin": "Tian Yingzhang",
   "dates": "1950–2024",
   "identity_status": "contemporary_calligrapher",
-  "works": []
+  "works": [],
+  "name_representations": [
+    {
+      "value": "田英章",
+      "representation_kind": "preferred_name",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/tian_yingzhang/calligrapher.json"
+      ]
+    },
+    {
+      "value": "Tian Yingzhang",
+      "representation_kind": "transliteration",
+      "language": "und",
+      "script": "Latn",
+      "scheme": "catalogue_latin_form",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/tian_yingzhang/calligrapher.json"
+      ]
+    }
+  ]
 }
