@@ -4,5 +4,27 @@
   "name_zh": "鄧石如",
   "name_latin": "Deng Shiru",
   "identity_status": "historical_calligrapher",
-  "works": ["xunzi_seal_script"]
+  "works": [
+    "xunzi_seal_script"
+  ],
+  "name_representations": [
+    {
+      "value": "鄧石如",
+      "representation_kind": "preferred_name",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/deng_shiru/calligrapher.json"
+      ]
+    },
+    {
+      "value": "Deng Shiru",
+      "representation_kind": "transliteration",
+      "language": "und",
+      "script": "Latn",
+      "scheme": "catalogue_latin_form",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/deng_shiru/calligrapher.json"
+      ]
+    }
+  ]
 }
