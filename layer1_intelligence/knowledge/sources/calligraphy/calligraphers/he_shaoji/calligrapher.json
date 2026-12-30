@@ -4,5 +4,27 @@
   "name_zh": "何紹基",
   "name_latin": "He Shaoji",
   "identity_status": "historical_calligrapher",
-  "works": ["clerical_script_horizontal"]
+  "works": [
+    "clerical_script_horizontal"
+  ],
+  "name_representations": [
+    {
+      "value": "何紹基",
+      "representation_kind": "preferred_name",
+      "language": "zh",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/he_shaoji/calligrapher.json"
+      ]
+    },
+    {
+      "value": "He Shaoji",
+      "representation_kind": "transliteration",
+      "language": "und",
+      "script": "Latn",
+      "scheme": "catalogue_latin_form",
+      "source_refs": [
+        "layer1_intelligence/knowledge/sources/calligraphy/calligraphers/he_shaoji/calligrapher.json"
+      ]
+    }
+  ]
 }
