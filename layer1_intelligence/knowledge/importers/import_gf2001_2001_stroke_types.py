@@ -7,7 +7,7 @@ The source table's representative glyphs are visual forms, not safely
 substitutable Unicode characters. The importer therefore preserves a source
 page/row reference and leaves symbol.glyph null until a faithful digital
 representation is prepared. Dry-run is the default. Writing Layer 2 data
-additionally requires verified redistribution permission.
+uses an explicit project distribution policy for the independently authored Layer-2 representation; source-document rights are recorded separately.
 """
 from __future__ import annotations
 
@@ -189,7 +189,8 @@ def build_catalogue(source: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
         "status": "PROPOSED",
         "concept_count": len(concepts),
         "source_entry_count": 25,
-        "source_rights_status": source.get("rights_status"),
+        "source_document_rights_status": source.get("source_document_rights_status"),
+        "derived_data_distribution_policy": source.get("derived_data_distribution_policy"),
         "concepts": concepts,
         "import_notes": [
             "Only rows visually checked against the scanned official PDF are included in the preview.",
@@ -200,7 +201,7 @@ def build_catalogue(source: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
             "No automatic equivalence with the separate Kaishu catalogue is asserted.",
             "The supplemental 卧钩 mention is not part of the 25 numbered entries.",
             "GF 2001 describes printed stroke forms, not brush movement, pressure, speed, angle or trajectory.",
-            "Writing this source-derived catalogue requires redistribution permission to be cleared."
+            "This independently authored structured Layer-2 representation is distributed under the project data policy with attribution; this does not grant or claim redistribution rights in the source standard or PDF."
         ]
     }
     return catalogue, skipped
@@ -235,17 +236,17 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.write:
         print("DRY RUN: no files written.")
-        if source.get("rights_status") != "redistribution_permission_cleared":
-            print("WRITE BLOCKED: source redistribution permission is not cleared.")
+        if source.get("derived_data_distribution_policy", {}).get("project_policy_status") != "approved_for_project_layer2_distribution_with_attribution":
+            print("WRITE BLOCKED: derived-data project distribution policy is not explicitly approved.")
         else:
-            print("WRITE ELIGIBLE: pass --write to persist the proposed catalogue.")
+            print("WRITE ELIGIBLE: pass --write to persist the independently authored catalogue; source-document rights remain separately recorded.")
         return 0
 
     if not catalogue["concepts"]:
         print("ERROR: refusing to write an empty catalogue.", file=sys.stderr)
         return 2
-    if source.get("rights_status") != "redistribution_permission_cleared":
-        print("ERROR: refusing export until source redistribution permission is cleared.", file=sys.stderr)
+    if source.get("derived_data_distribution_policy", {}).get("project_policy_status") != "approved_for_project_layer2_distribution_with_attribution":
+        print("ERROR: refusing export until the derived-data project distribution policy is explicitly approved.", file=sys.stderr)
         return 2
     if args.output.exists() and not args.overwrite:
         print("ERROR: output already exists; pass --overwrite to replace it.", file=sys.stderr)

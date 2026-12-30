@@ -7,8 +7,7 @@
   "official_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf2001_2001/GB 13000.1 字符集汉字折笔规范.pdf",
   "official_source_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
   "table_printed_page": 6,
-  "transcription_basis": "Full-name and short/common-name fields transcribed from the official scanned table and visually checked on printed pages 6–7. Representative glyphs were visually inspected on the same pages; they are not digitized as Unicode characters.",
-  "rights_status": "redistribution_permission_not_verified",
+  "transcription_basis": "The Layer-2 factual labels and classifications are derived from the published GF 2001—2001 standard. The official MOE-hosted PDF is retained as an access/verification reference for the standard's printed pages and table rows; the PDF layout, page images and extended expressive material are not reproduced in the Layer-2 representation.",
   "entries": [
     {
       "source_entry_number": "5.1",
@@ -499,5 +498,15 @@
     6,
     7
   ],
-  "glyph_representation_policy": "Do not substitute approximate Unicode characters for the standard's drawn representative glyphs. Preserve the official PDF as the visual source until a faithful image/vector representation is prepared."
+  "glyph_representation_policy": "Do not substitute approximate Unicode characters for the standard's drawn representative glyphs. Preserve the official PDF as the visual source until a faithful image/vector representation is prepared.",
+  "source_document_rights_status": "redistribution_permission_not_verified",
+  "derived_data_distribution_policy": {
+    "representation": "independently_authored_structured_factual_taxonomy",
+    "project_policy_status": "approved_for_project_layer2_distribution_with_attribution",
+    "attribution_required": true,
+    "source_document_content_reproduced": false,
+    "legal_review_status": "not_assessed",
+    "rationale": "The Layer-2 catalogue is a separately structured CWSR representation of factual stroke-type labels/classifications, with original standard entry numbers and precise references. This project policy does not assert permission to redistribute the standard or its PDF, and is not a legal determination."
+  },
+  "provenance_note": "Source of the facts: published GF 2001—2001 standard. The MOE PDF URL is an access and verification reference, not a claim that the PDF itself is the origin of the underlying standard."
 }

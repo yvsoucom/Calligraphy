@@ -713,3 +713,25 @@ The importer is designed to preview 25 concepts and skip none for the current st
 
 Changes are on `research/three-layer-agi`; `master` remains untouched. No equivalence with the Kaishu catalogue is asserted, and no stroke-performance semantics are inferred from the printed glyph forms.
 
+
+
+## 2026-12-31 — Separate GF 2001 source-document rights from Layer-2 derived-data policy
+
+The user clarified that the Layer-2 taxonomy is a separately structured CWSR representation derived from the published GF 2001—2001 standard, with source references, rather than a redistribution of the MOE-hosted PDF itself. The PDF is an access/verification reference; the published standard is the source of the factual stroke-type labels/classifications.
+
+### Implemented policy split
+
+- Replaced the ambiguous source-level `rights_status` field with `source_document_rights_status`, retaining `redistribution_permission_not_verified`. This records that no permission to redistribute the standard/PDF has been established.
+- Added `derived_data_distribution_policy` for the independently authored Layer-2 representation. It records the representation type, project policy approval for Layer-2 distribution with attribution, the non-reproduction assertion, and `legal_review_status: not_assessed`.
+- The importer now gates persistent writes on the explicit derived-data project policy, not on permission to redistribute the source document. The generated catalogue carries both fields separately.
+- Attribution and standard entry/page/row references remain. No source PDF page images or extended document content are embedded in the Layer-2 catalogue.
+- This is a project data-governance decision, not a legal opinion or a claim that the source standard/PDF is freely redistributable.
+
+### Files updated
+
+1. `layer1_intelligence/knowledge/sources/calligraphy/foundations/gf2001_2001_stroke_table.json`
+2. `layer1_intelligence/knowledge/importers/import_gf2001_2001_stroke_types.py`
+3. `layer1_intelligence/knowledge/importers/tests/test_import_gf2001_2001_stroke_types.py`
+4. `layer1_intelligence/docs/dialogue_log.md`
+
+Tests were updated to verify that source-document permission can remain unverified while an independently authored Layer-2 catalogue is written under the explicit project policy, and that writes remain blocked when that policy is absent or not approved. Runtime tests/importer execution are not claimed unless separately run. No Layer-2 output catalogue was generated in this documentation/code update. Changes target `research/three-layer-agi`; `master` remains untouched.

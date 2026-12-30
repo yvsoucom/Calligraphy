@@ -34,7 +34,13 @@ def sample_source() -> dict:
         "standard": "GF 2001—2001",
         "official_pdf_path": "sources/standard.pdf",
         "official_source_url": "https://example.invalid/standard.pdf",
-        "rights_status": "redistribution_permission_not_verified",
+        "source_document_rights_status": "redistribution_permission_not_verified",
+        "derived_data_distribution_policy": {
+            "project_policy_status": "approved_for_project_layer2_distribution_with_attribution",
+            "attribution_required": True,
+            "source_document_content_reproduced": False,
+            "legal_review_status": "not_assessed",
+        },
         "entries": entries,
     }
 
@@ -74,21 +80,24 @@ class GF2001ImporterTests(unittest.TestCase):
         source["entries"][1]["concept_suffix"] = source["entries"][0]["concept_suffix"]
         self.assertTrue(any("duplicate concept_suffix" in e for e in validate_source(source)))
 
-    def test_rights_are_preserved_in_preview_and_block_write(self):
+    def test_source_rights_are_separate_and_derived_data_write_is_policy_gated(self):
         source = sample_source()
         catalogue, _ = build_catalogue(source)
-        self.assertEqual(catalogue["source_rights_status"], "redistribution_permission_not_verified")
+        self.assertEqual(catalogue["source_document_rights_status"], "redistribution_permission_not_verified")
+        self.assertEqual(catalogue["derived_data_distribution_policy"]["project_policy_status"], "approved_for_project_layer2_distribution_with_attribution")
         with tempfile.TemporaryDirectory() as temp:
             source_path = Path(temp) / "source.json"
             output_path = Path(temp) / "catalogue.json"
             source_path.write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
             result = main(["--source", str(source_path), "--output", str(output_path), "--write"])
-            self.assertEqual(result, 2)
-            self.assertFalse(output_path.exists())
+            self.assertEqual(result, 0)
+            self.assertTrue(output_path.exists())
+            written = json.loads(output_path.read_text(encoding="utf-8"))
+            self.assertEqual(written["source_document_rights_status"], "redistribution_permission_not_verified")
+            self.assertEqual(written["concept_count"], 25)
 
     def test_existing_output_is_not_overwritten_without_flag(self):
         source = sample_source()
-        source["rights_status"] = "redistribution_permission_cleared"
         with tempfile.TemporaryDirectory() as temp:
             source_path = Path(temp) / "source.json"
             output_path = Path(temp) / "catalogue.json"
@@ -97,6 +106,17 @@ class GF2001ImporterTests(unittest.TestCase):
             result = main(["--source", str(source_path), "--output", str(output_path), "--write"])
             self.assertEqual(result, 2)
             self.assertEqual(output_path.read_text(encoding="utf-8"), "KEEP")
+
+    def test_missing_derived_data_policy_blocks_write(self):
+        source = sample_source()
+        source["derived_data_distribution_policy"]["project_policy_status"] = "review_required"
+        with tempfile.TemporaryDirectory() as temp:
+            source_path = Path(temp) / "source.json"
+            output_path = Path(temp) / "catalogue.json"
+            source_path.write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
+            result = main(["--source", str(source_path), "--output", str(output_path), "--write"])
+            self.assertEqual(result, 2)
+            self.assertFalse(output_path.exists())
 
     def test_overwrite_requires_write(self):
         with tempfile.TemporaryDirectory() as temp:
