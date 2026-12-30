@@ -25,7 +25,7 @@
               "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
             },
             "work_id": {
-              "$ref": "#/$defs/id"
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
             },
             "pages": {
               "type": "array",
@@ -79,7 +79,7 @@
               "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
             },
             "page_id": {
-              "$ref": "#/$defs/id"
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
             },
             "page_index": {
               "type": "integer",
@@ -137,7 +137,7 @@
               "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
             },
             "line_id": {
-              "$ref": "#/$defs/id"
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
             },
             "line_index": {
               "type": "integer",
@@ -196,7 +196,7 @@
               "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
             },
             "character_id": {
-              "$ref": "#/$defs/id"
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
             },
             "character_index": {
               "type": "integer",
@@ -243,7 +243,7 @@
           ],
           "properties": {
             "stroke_id": {
-              "$ref": "#/$defs/id"
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/id"
             },
             "stroke_index": {
               "type": "integer",
@@ -299,7 +299,7 @@
           "const": "complete"
         },
         "source_refs": {
-          "$ref": "#/$defs/stringArray"
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
         },
         "strokes": {
           "type": "array",
@@ -343,7 +343,7 @@
               "type": "string"
             },
             "supersedes_source_refs": {
-              "$ref": "#/$defs/stringArray"
+              "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/shared/cwsr-v1.2.2-primitives.schema.json#/$defs/stringArray"
             }
           }
         }
