@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
 
 from layer3_implementation.crs.planning.alternatives import (
     AlternativeCandidate, AlternativeGroup, AlternativeState, SelectionMode,
@@ -196,8 +197,13 @@ class CRS040SchemaTests(unittest.TestCase):
     def setUpClass(cls):
         schema_path = Path("layer3_implementation/crs/schemas/crs-core-v0.4.0.schema.json")
         cls.schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        vocab_path = schema_path.with_name("crs-vocabulary.schema.json")
+        cls.vocabulary = json.loads(vocab_path.read_text(encoding="utf-8"))
+        cls.registry = Registry().with_resource(
+            cls.vocabulary["$id"], Resource.from_contents(cls.vocabulary)
+        )
         Draft202012Validator.check_schema(cls.schema)
-        cls.validator = Draft202012Validator(cls.schema)
+        cls.validator = Draft202012Validator(cls.schema, registry=cls.registry)
 
     def minimal_plan(self):
         return {
@@ -233,8 +239,12 @@ class CRS040SchemaTests(unittest.TestCase):
         self.assertTrue(list(self.validator.iter_errors(plan)))
 
     def test_schema_and_python_vocabularies_match(self):
-        relation_enum = set(self.schema["$defs"]["relation"]["properties"]["kind"]["enum"])
-        operand_enum = set(self.schema["$defs"]["operand"]["properties"]["kind"]["enum"])
+        relation_enum = {
+            item["const"] for item in self.vocabulary["$defs"]["relationKind"]["oneOf"]
+        }
+        operand_enum = {
+            item["const"] for item in self.vocabulary["$defs"]["operandKind"]["oneOf"]
+        }
         self.assertEqual(relation_enum, {kind.value for kind in RelationKind})
         self.assertEqual(operand_enum, {kind.value for kind in OperandKind})
         self.assertNotIn("aligned", relation_enum)
