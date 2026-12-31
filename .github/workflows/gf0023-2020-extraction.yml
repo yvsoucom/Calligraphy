@@ -50,8 +50,8 @@ jobs:
       - name: Install Poppler and Simplified Chinese OCR
         run: |
           sudo apt-get update
-          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-chi-sim
-          python -m pip install jsonschema
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-chi-sim fonts-freefont-ttf fonts-dejavu-core
+          python -m pip install jsonschema reportlab
           tesseract --list-langs
       - name: Run GF0023 extraction, review and apply unit tests
         run: |
