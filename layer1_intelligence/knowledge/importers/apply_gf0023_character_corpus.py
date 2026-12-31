@@ -122,6 +122,36 @@ def apply_review(review_dir: Path, corpus_root: Path) -> dict[str, Any]:
             claim = patch.get("claim")
             if not isinstance(claim, dict) or claim.get("claim_id") != f"gf0023-2020-stroke-order-{cp}":
                 raise ValueError(f"Invalid GF0023 claim identity for {cp}")
+            subject = claim.get("subject", {})
+            source_ref = claim.get("source_ref", {})
+            extraction = claim.get("extraction", {})
+            review_state = claim.get("review", {})
+            sequence = claim.get("sequence")
+            if subject.get("glyph") != patch.get("glyph") or subject.get("unicode_codepoint") != cp:
+                raise ValueError(f"Claim subject identity mismatch for {cp}")
+            if source_ref.get("source_id") != SOURCE_ID or source_ref.get("content_sha256") != pdf_sha256:
+                raise ValueError(f"Claim source provenance mismatch for {cp}")
+            if source_ref.get("role") != "standard" or source_ref.get("source_url") != review.SOURCE_URL:
+                raise ValueError(f"Claim source reference role/URL mismatch for {cp}")
+            if claim.get("predicate") != "WORK:character_form.stroke_order":
+                raise ValueError(f"Unexpected claim predicate for {cp}")
+            if not isinstance(sequence, list) or claim.get("stroke_count") != len(sequence):
+                raise ValueError(f"Stroke count/sequence length mismatch for {cp}")
+            for expected_index, stroke in enumerate(sequence, 1):
+                code = stroke.get("primary_feature_code")
+                mapped = review.CODE_MAP.get(code)
+                if stroke.get("index") != expected_index or mapped is None:
+                    raise ValueError(f"Invalid primary stroke-feature sequence for {cp}")
+                if stroke.get("feature_zh") != mapped["name_zh"] or stroke.get("feature_en") != mapped["name_en"]:
+                    raise ValueError(f"Primary stroke-feature code/name mismatch for {cp}")
+            if review_state.get("status") != "pending_human_review" or review_state.get("review_required") is not True:
+                raise ValueError(f"GF0023 claim must remain pending human review for {cp}")
+            if bool(review_state.get("visual_review_required")) != bool(extraction.get("visual_review_required")):
+                raise ValueError(f"Visual-review state mismatch for {cp}")
+            if extraction.get("method") not in {"pdftotext", "tesseract_ocr"}:
+                raise ValueError(f"Unknown extraction method in claim for {cp}")
+            if extraction.get("method") == "tesseract_ocr" and not review_state.get("visual_review_required"):
+                raise ValueError(f"OCR-derived claim lacks visual-review requirement for {cp}")
             same = [item for item in claims if item.get("claim_id") == claim["claim_id"]]
             if len(same) > 1:
                 raise ValueError(f"Duplicate GF0023 claim already exists for {cp}")
