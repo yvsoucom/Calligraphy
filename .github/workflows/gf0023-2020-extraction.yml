@@ -11,6 +11,12 @@ on:
       - "layer1_intelligence/knowledge/sources/documents/gf0023_2020/**"
   workflow_dispatch:
     inputs:
+      task:
+        description: Run page diagnostics first, or run the full extraction
+        type: choice
+        options: [diagnostics, extract]
+        default: diagnostics
+        required: true
       mode:
         description: Extraction strategy
         type: choice
@@ -38,7 +44,15 @@ jobs:
           tesseract --list-langs
       - name: Run unit tests
         run: python -m unittest layer1_intelligence.knowledge.importers.tests.test_import_gf0023_2020_stroke_sequences -v
+      - name: Export representative PDF page diagnostics
+        if: github.event_name == 'push' || inputs.task == 'diagnostics'
+        run: |
+          python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
+            --diagnostic-only \
+            --diagnostic-pages "9,10,11,100,300,580" \
+            --diagnostic-dir build/gf0023_2020/page_diagnostics
       - name: Extract and validate actual PDF
+        if: github.event_name == 'workflow_dispatch' && inputs.task == 'extract'
         shell: bash
         env:
           MODE: ${{ inputs.mode || 'hybrid' }}
@@ -48,11 +62,19 @@ jobs:
             --mode "$MODE" \
             --output "$RUNNER_TEMP/gf0023_2020_review.json" \
             --diagnostics build/gf0023_2020/extraction_diagnostics.json
-      - name: Upload diagnostics only
-        if: always()
+      - name: Upload page-layout diagnostics
+        if: always() && (github.event_name == 'push' || inputs.task == 'diagnostics')
         uses: actions/upload-artifact@v4
         with:
-          name: gf0023-2020-diagnostics-${{ github.run_id }}
+          name: gf0023-2020-page-layout-diagnostics-${{ github.run_id }}
+          path: build/gf0023_2020/page_diagnostics/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload extraction diagnostics
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.task == 'extract'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gf0023-2020-extraction-diagnostics-${{ github.run_id }}
           path: build/gf0023_2020/extraction_diagnostics.json
           if-no-files-found: warn
           retention-days: 14
