@@ -766,3 +766,11 @@ The user approved moving all five script-specific component registries from `tax
 - The official source-document redistribution status remains unverified. The third-party transcription source's data license is not stated. The user-approved project policy requires attribution, records legal review as `not_assessed`, and does not claim MIT licensing or legal clearance. No source PDF images or extended document text are embedded in Layer 2.
 
 The work targets `research/three-layer-agi`. `master` remains untouched. CI results are recorded separately after the branch workflow completes.
+
+
+### CI validation record — 2027-01-01
+
+- Commit `38328793b387567d0787d86258e576ae9b4b13d4` added an explicit CI step for the GF0014 importer.
+- GitHub Actions run `53022274521`: the GF0014 candidate-registry dry-run and dedicated importer tests passed (8 tests); the CWSR schema/semantic validation tests passed (28 tests).
+- The subsequent 107-test notation-authoring suite failed on two pre-existing branch issues: `test_no_GF0013_membership_is_verified_without_cleared_source` (expected 0, observed 4) and `test_uncleared_resource_files_are_not_bundled` (legacy GF source files remain in the branch tree). Both same failures were present on the parent branch commit before this GF0014/component-registry change (run `52974012615` at commit `3b10f8f0b563b726489118a9653461b08fc59c1f`). The full unittest suite was therefore skipped; the overall workflow is not green.
+- The GF0014 importer test step is independently green, including comparison of the committed 514-record registry with deterministic importer output from the source package. No GF0013 data or unrelated source files were changed in this task.
