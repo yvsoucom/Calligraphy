@@ -57,7 +57,8 @@ def _parse_positioned_words(words, page, method, page_width):
             count = int(count_match.group(1))
             count_words = [w for w in record if "画" in w[0]]
             count_y = count_words[-1][2] if count_words else record[0][2]
-            sequence_x = start + half_width * 0.10
+            record_left = min(w[1] for w in record)
+            sequence_x = record_left + half_width * 0.15
             glyph_words = [(abs(w[2] - count_y), w[1], _CJK_WORD.search(w[0]).group(0))
                            for w in record[:-1]
                            if w[1] < sequence_x and _CJK_WORD.fullmatch(w[0].strip())]
