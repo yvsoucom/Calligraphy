@@ -810,3 +810,22 @@ A branch audit found that the 19-character transcription at `layer1_intelligence
 - The general loader test still verifies that non-MIT source records are not silently loaded into the MIT-only character corpus. This change does not relax that loader rule or change the source standard's rights status.
 
 Changes are limited to the license-scope test, GF0023 source-registry metadata, and this dialogue log. Work remains on `research/three-layer-agi`; `master` is untouched. The full CI run must be checked after these commits; no passing result is implied by this log entry.
+
+
+## 2027-01-01 — GF0023 source-derived transcription policy aligned with GF0013
+
+The user approved aligning the GF0023 license-scope test with the same repository policy used for GF0013: authoritative standards may support attributed, scope-limited research evidence without being represented as MIT-licensed source data. Official-standard authority and redistribution permission remain separate questions.
+
+### GF0023 policy and test changes
+
+- The curated GF0023-2020 transcription remains present as a 19-character research subset, not as the complete 8,105-character standard.
+- Its source identity, per-record source locators, source-derived status, attribution requirement, and unverified redistribution permission must remain explicit.
+- The project does not assert a license for the source-derived records, does not reproduce the source PDF, and does not claim permission to redistribute the complete standard.
+- The license-scope test now verifies these policy fields and record-level source attribution, rather than treating the presence of the limited transcription as a license violation.
+- Removed the generated SQLite path from the test's static forbidden-file list: the full unittest suite can create that runtime database as a test side effect. The independent composer test continues to assert SQLite is disabled for default score composition; this change does not authorize SQLite as a canonical corpus.
+
+### CI diagnosis and boundaries
+
+The preceding CI run (53025549999, commit a98516325c80cbda72074dbe6b1ef6c6fcf0acdf) passed the GF0014 candidate registry validation and the CWSR schema/semantic tests, but the complete unittest suite failed only at test_uncleared_resource_files_are_not_bundled. The failure was caused by checking for a SQLite file that can be generated during test execution, not by the retained GF0023 transcription. The GF0023 transcription and its dataset metadata already agree that the retained subset has attributed-research status and no asserted source-derived license.
+
+No source-derived data was relicensed, no PDF content was added, no GF0023 stroke data was enabled in the composer, and no master-branch changes or merge were made. Full CI must be rerun before claiming validation success.
