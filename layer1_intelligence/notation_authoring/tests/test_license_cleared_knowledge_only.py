@@ -37,11 +37,11 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
         self.assertEqual("moe_gf0023_2020", metadata["source_id"])
         self.assertFalse(metadata["local_dataset_status"]["local_copy_retained"])
         self.assertEqual(
-            "full_extraction_review_artifact_only_pending_human_review",
+            "full_extraction_integrated_as_pending_human_review_claims",
             metadata["local_dataset_status"]["disposition"],
         )
         self.assertIn(
-            "No 19-character transcription is retained",
+            "No standalone 19-character transcription is retained",
             metadata["local_dataset_status"]["coverage_note"],
         )
         self.assertEqual("not_asserted", metadata["rights_and_reuse"]["license"])
