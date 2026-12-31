@@ -17,11 +17,38 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
     def test_uncleared_resource_files_are_not_bundled(self):
         forbidden = [
             KNOWLEDGE / "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
-            KNOWLEDGE / "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             KNOWLEDGE / "sources/calligraphy/decomposition_datasets/li_bai_ids_crosscheck_v1.json",
             ROOT / "data/layer1_intelligence/knowledge.sqlite3",
         ]
         self.assertTrue(all(not path.exists() for path in forbidden))
+
+    def test_GF0023_transcription_retains_source_and_rights_disclosure(self):
+        transcription_path = (
+            KNOWLEDGE / "sources/calligraphy/foundations/"
+            "character_stroke_sequences_gf0023_2020.json"
+        )
+        metadata_path = (
+            KNOWLEDGE / "sources/calligraphy/source_registry/"
+            "gf0023_2020_dataset_metadata.json"
+        )
+        self.assertTrue(transcription_path.exists())
+        transcription = json.loads(transcription_path.read_text(encoding="utf-8"))
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+
+        self.assertEqual("moe_gf0023_2020", transcription["scope"]["source_id"])
+        self.assertEqual(19, len(transcription["records"]))
+        self.assertIn("Source-derived transcription", transcription["copyright"])
+        self.assertIn("No license is asserted", transcription["copyright"])
+        self.assertEqual("not_asserted", metadata["rights_and_reuse"]["license"])
+        self.assertEqual(
+            "not_verified",
+            metadata["rights_and_reuse"]["redistribution_permission"],
+        )
+        self.assertTrue(metadata["local_dataset_status"]["local_copy_retained"])
+        self.assertEqual(
+            "attributed_research_transcription",
+            metadata["local_dataset_status"]["disposition"],
+        )
 
     def test_exact_glyph_loader_rejects_non_mit_source_records(self):
         with tempfile.TemporaryDirectory() as tmp:
