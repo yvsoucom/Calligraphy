@@ -10,7 +10,7 @@ concurrency:
 
 on:
   push:
-    branches: [research/three-layer-agi]
+    branches: [research/three-layer-agi, integration/gf0023-corpus]
   pull_request:
     branches: [research/three-layer-agi]
   workflow_dispatch:

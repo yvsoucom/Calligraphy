@@ -1,23 +1,26 @@
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
-name: GF 0023-2020 extraction and corpus review
+name: GF 0023-2020 extraction and corpus integration
 on:
   push:
-    branches: [research/three-layer-agi]
+    branches: [research/three-layer-agi, integration/gf0023-corpus]
     paths:
       - ".github/workflows/gf0023-2020-extraction.yml"
       - "layer1_intelligence/knowledge/importers/import_gf0023_2020_stroke_sequences.py"
       - "layer1_intelligence/knowledge/importers/prepare_gf0023_character_corpus_review.py"
+      - "layer1_intelligence/knowledge/importers/apply_gf0023_character_corpus.py"
       - "layer1_intelligence/knowledge/importers/tests/test_import_gf0023_2020_stroke_sequences.py"
       - "layer1_intelligence/knowledge/importers/tests/test_prepare_gf0023_character_corpus_review.py"
+      - "layer1_intelligence/knowledge/importers/tests/test_apply_gf0023_character_corpus.py"
       - "layer1_intelligence/knowledge/sources/documents/gf0023_2020/**"
       - "layer2_notation/character_corpus/indexes/index.json"
+      - "layer2_notation/notation_system/schemas/character/entity/cwsr-character.schema.json"
   workflow_dispatch:
     inputs:
       task:
-        description: Run diagnostics only, or create the full extraction and corpus review artifact
+        description: Run diagnostics only or integrate the complete GF0023 dataset
         type: choice
-        options: [diagnostics, extract]
+        options: [diagnostics, integrate]
         default: diagnostics
         required: true
       mode:
@@ -27,16 +30,20 @@ on:
         default: hybrid
         required: true
 permissions:
-  contents: read
+  contents: write
 concurrency:
-  group: gf0023-extraction-${{ github.ref }}
+  group: gf0023-integration-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  extract-and-review:
+  extract-and-integrate:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
@@ -44,12 +51,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-chi-sim
+          python -m pip install jsonschema
           tesseract --list-langs
-      - name: Run GF0023 extraction and corpus-review unit tests
+      - name: Run GF0023 extraction, review and apply unit tests
         run: |
-          python -m unittest \
+          PYTHONPATH=. python -m unittest \
             layer1_intelligence.knowledge.importers.tests.test_import_gf0023_2020_stroke_sequences \
-            layer1_intelligence.knowledge.importers.tests.test_prepare_gf0023_character_corpus_review -v
+            layer1_intelligence.knowledge.importers.tests.test_prepare_gf0023_character_corpus_review \
+            layer1_intelligence.knowledge.importers.tests.test_apply_gf0023_character_corpus -v
       - name: Export representative PDF page diagnostics
         if: github.event_name == 'workflow_dispatch' && inputs.task == 'diagnostics'
         run: |
@@ -58,7 +67,7 @@ jobs:
             --diagnostic-pages "9,10,11,100,300,580" \
             --diagnostic-dir build/gf0023_2020/page_diagnostics
       - name: Extract and validate all 8,105 standard entries
-        if: github.event_name == 'push' || inputs.task == 'extract'
+        if: github.event_name == 'push' || inputs.task == 'integrate'
         shell: bash
         env:
           MODE: ${{ inputs.mode || 'hybrid' }}
@@ -68,18 +77,47 @@ jobs:
             --mode "$MODE" \
             --output "$RUNNER_TEMP/gf0023_2020_full_extraction.json" \
             --diagnostics build/gf0023_2020/extraction_diagnostics.json
-      - name: Build read-only canonical corpus review artifact
-        if: github.event_name == 'push' || inputs.task == 'extract'
+      - name: Build canonical corpus review package
+        if: github.event_name == 'push' || inputs.task == 'integrate'
         run: |
           python -m layer1_intelligence.knowledge.importers.prepare_gf0023_character_corpus_review \
             --extraction "$RUNNER_TEMP/gf0023_2020_full_extraction.json" \
             --corpus-root layer2_notation/character_corpus \
             --output-dir build/gf0023_2020/corpus_review
-      - name: Upload full extraction and corpus review artifact
-        if: always() && (github.event_name == 'push' || inputs.task == 'extract')
+      - name: Apply GF0023 claims and validate canonical corpus
+        if: github.event_name == 'push' || inputs.task == 'integrate'
+        run: |
+          PYTHONPATH=. python -m layer1_intelligence.knowledge.importers.apply_gf0023_character_corpus \
+            --review-dir build/gf0023_2020/corpus_review \
+            --corpus-root layer2_notation/character_corpus
+      - name: Run full repository regression suite
+        if: github.event_name == 'push' || inputs.task == 'integrate'
+        run: |
+          PYTHONPATH=. python -m unittest discover -s tests -v
+          PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
+          PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
+      - name: Check patch formatting
+        if: github.event_name == 'push' || inputs.task == 'integrate'
+        run: git diff --check
+      - name: Commit integrated GF0023 corpus on this branch
+        if: github.event_name == 'push' || inputs.task == 'integrate'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add layer2_notation/character_corpus/shards layer2_notation/character_corpus/manifests/corpus_manifest.json
+          if git diff --cached --quiet; then
+            echo "No canonical corpus changes were required."
+          else
+            git commit -m "Integrate GF 0023-2020 stroke-order claims [skip ci]"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+      - name: Upload extraction and integration audit artifact
+        if: always() && (github.event_name == 'push' || inputs.task == 'integrate')
         uses: actions/upload-artifact@v4
         with:
-          name: gf0023-2020-character-corpus-review-${{ github.run_id }}
+          name: gf0023-2020-corpus-integration-${{ github.run_id }}
           path: build/gf0023_2020/
           if-no-files-found: warn
           retention-days: 30

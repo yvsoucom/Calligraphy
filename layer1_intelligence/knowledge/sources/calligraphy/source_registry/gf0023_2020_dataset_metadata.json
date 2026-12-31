@@ -29,8 +29,8 @@
   },
   "local_dataset_status": {
     "local_copy_retained": false,
-    "disposition": "full_extraction_review_artifact_only_pending_human_review",
-    "coverage_note": "No 19-character transcription is retained as the dataset. The full 8,105-character standard is extracted by the GF0023 importer and emitted as a review artifact; canonical Layer-2 corpus enrichment is not applied or committed before human review.",
+    "disposition": "full_extraction_integrated_as_pending_human_review_claims",
+    "coverage_note": "No standalone 19-character transcription is retained. The complete 8,105-character GF 0023—2020 extraction is integrated as source-attributed claims on the isolated integration branch; every claim remains pending human review, and OCR-derived claims additionally require visual verification. Canonical character identities and glyph forms are not replaced.",
     "scope_note": "The standard provides Kaishu stroke counts and sequences using five primary stroke-feature codes. The codes do not encode all subordinate stroke subtypes or brush-performance instructions."
   },
   "data_interpretation": {
@@ -52,8 +52,8 @@
   },
   "retrieval_and_review": {
     "retrieved_at": "2026-12-23",
-    "review_status": "full_extraction_and_corpus_match_pending_ci_artifact_review",
-    "review_note": "Official source identity and declared 8,105-character scope are recorded. Automated extraction and exact matching to the canonical character corpus must pass, then the generated patch artifact remains pending human review. No canonical corpus records are modified by the workflow."
+    "review_status": "automated_extraction_and_corpus_integration_pending_ci",
+    "review_note": "The isolated integration workflow extracts all 8,105 entries, matches exact canonical glyph forms, adds typed source-attributed primary-feature stroke-order claims, updates corpus provenance, and validates every shard/index cross-reference. Claims remain pending human review; OCR rows require visual verification. Merge back to the research branch only after reviewing the complete diff and CI."
   },
   "copyright": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License; see the repository-root LICENSE file. This project metadata does not claim ownership of the referenced standard.",
   "derived_data_distribution_policy": {

@@ -850,3 +850,26 @@ The user clarified that the 19-character GF 0023—2020 transcription is not an 
 The review artifact is a proposed patch set, not a canonical corpus update. No character shard, index or manifest is modified by the new preview builder. No 8,105-row result is claimed until the real PDF extraction and exact corpus matching complete successfully in GitHub Actions. Human review of the artifact is required before a separate, explicitly approved application/commit step.
 
 GF 0023 source-document redistribution permission remains unverified; no license is asserted for source-derived records and legal review remains unassessed. The five codes remain primary stroke-feature classes only. No detailed stroke subtypes or brush-performance attributes are inferred. `master` remains untouched.
+
+
+## 2027-01-01 — GF 0023—2020 direct corpus integration on an isolated branch
+
+The user approved replacing the separate review-artifact-then-apply sequence with an isolated integration workflow:
+
+1. Create `integration/gf0023-corpus` from the current `research/three-layer-agi` HEAD.
+2. Extract and structurally validate the complete 8,105-character GF 0023—2020 standard.
+3. Match every source row to the exact canonical Unicode identity and glyph form.
+4. Integrate source-attributed stroke-order claims directly into those forms on the temporary branch.
+5. Update corpus source provenance and validate the full schema, shard, index and manifest contracts.
+6. Run the complete regression suite and inspect the resulting diff/CI before any merge back to `research/three-layer-agi`.
+
+### Contract and epistemic safeguards
+
+- The existing character-form schema did not allow the review builder's proposed `stroke_order_claims` property. Add an explicit, strict schema definition for the complete claim structure; do not weaken `additionalProperties` or bypass canonical validation.
+- Each claim is attached to the exact standardized glyph form and retains GF0023 source ID, PDF SHA-256, standard/table/page locator, extraction method and source-reference object.
+- The five codes remain primary stroke-feature classes (横、竖、撇、点、折), not detailed subtype IDs or brush-performance instructions.
+- All claims remain `pending_human_review`. OCR-derived rows additionally require visual verification. Automated structural extraction is not represented as expert review or visual verification.
+- Record the GF0023 source in the corpus manifest with license `not_asserted`, redistribution permission `not_verified`, attribution required and legal review `not_assessed`. Do not relicense source-derived data as MIT.
+- The character index should remain byte-for-byte unchanged if all 8,105 identities already exist; its full schema and cross-reference integrity must nevertheless be validated.
+- Commit generated corpus shards and manifest only after schema/provenance/integrity checks and the full regression suite pass.
+- Do not merge the temporary branch back to `research/three-layer-agi` without a separate explicit review/merge approval. Keep `master` untouched.
