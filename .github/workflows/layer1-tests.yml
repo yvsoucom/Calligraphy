@@ -31,6 +31,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-freefont-ttf fonts-dejavu-core
           python -m pip install reportlab jsonschema
+      - name: Validate GF0014 candidate component registry
+        run: |
+          PYTHONPATH=. python -m layer1_intelligence.knowledge.importers.import_gf0014_component_registry
+          PYTHONPATH=. python -m unittest discover -s tests -p 'test_gf0014_component_registry_importer.py' -v
       - name: Run CWSR schema and semantic conformance tests
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
