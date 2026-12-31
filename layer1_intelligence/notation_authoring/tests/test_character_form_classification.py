@@ -63,7 +63,7 @@ class CharacterFormClassificationTests(unittest.TestCase):
             self.assertEqual("positive_membership_gf0013_2009", evidence["evidence_kind"])
             self.assertEqual(char["glyph"], evidence["exact_glyph"])
             self.assertEqual("GF 0013—2009", evidence["standard_number"])
-            self.assertEqual(["gf0013_2009"], evidence["source_refs"])
+            self.assertEqual(["knowledge.standard.gf0013_2009.modern_common_independent_characters"], evidence["source_refs"])
 
     def test_absence_from_standard_uses_provisional_binary_compound_fallback(self):
         score=self._score(["床"])
