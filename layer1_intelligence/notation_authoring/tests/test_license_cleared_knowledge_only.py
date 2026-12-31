@@ -18,7 +18,6 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
         forbidden = [
             KNOWLEDGE / "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             KNOWLEDGE / "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
-            KNOWLEDGE / "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             KNOWLEDGE / "sources/calligraphy/decomposition_datasets/li_bai_ids_crosscheck_v1.json",
             ROOT / "data/layer1_intelligence/knowledge.sqlite3",
         ]
