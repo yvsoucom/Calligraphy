@@ -33,7 +33,7 @@ permissions:
   contents: write
 concurrency:
   group: gf0023-integration-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   extract-and-integrate:
     if: github.ref == 'refs/heads/integration/gf0023-corpus' && github.actor != 'github-actions[bot]' && github.ref_name == 'integration/gf0023-corpus'
@@ -111,7 +111,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No canonical corpus changes were required."
           else
-            git commit -m "Integrate GF 0023-2020 stroke-order claims [skip ci]"
+            git commit -m "Integrate GF 0023-2020 stroke-order claims"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
       - name: Upload extraction and integration audit artifact
