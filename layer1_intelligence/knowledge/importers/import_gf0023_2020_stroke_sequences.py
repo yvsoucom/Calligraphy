@@ -83,12 +83,14 @@ def _parse_positioned_words(words, page, method, page_width):
 
 def parse_bbox_page(page_xml, page_number, method="pdftotext"):
     node = ET.fromstring(page_xml) if isinstance(page_xml, (str, bytes)) else page_xml
-    page = node if node.tag.endswith("page") else node.find(".//page")
+    page = node if node.tag.split("}")[-1].lower() == "page" else next(
+        (item for item in node.iter() if item.tag.split("}")[-1].lower() == "page"), None)
     if page is None:
         return []
     width = float(page.attrib["width"])
     words = [(w.text or "", float(w.attrib["xMin"]), float(w.attrib["yMin"]),
-              float(w.attrib["xMax"]), float(w.attrib["yMax"])) for w in page.findall(".//word")]
+              float(w.attrib["xMax"]), float(w.attrib["yMax"]))
+             for w in page.iter() if w.tag.split("}")[-1].lower() == "word"]
     return _parse_positioned_words(words, page_number, method, width)
 
 def parse_tesseract_tsv(tsv_text, page_number, method="tesseract_ocr"):
@@ -134,14 +136,20 @@ def extract(pdf: Path, mode="hybrid", dpi=300, diagnostics: Path|None=None):
     if mode in ("text","hybrid"):
         raw=subprocess.run(["pdftotext","-bbox-layout","-enc","UTF-8",str(pdf),"-"],check=True,capture_output=True,text=True,encoding="utf-8").stdout
         root=ET.fromstring(raw)
-        for n,page_node in enumerate(root.findall(".//page"),1):
+        page_nodes=[node for node in root.iter() if node.tag.split("}")[-1].lower()=="page"]
+        for n,page_node in enumerate(page_nodes,1):
             try:
                 got=parse_bbox_page(page_node,n,"pdftotext"); text_rows.extend(got); page_counts[str(n)]=len(got)
             except ValueError as exc: errors[str(n)]=str(exc)
     ocr_rows=[]; ocr_pages=[]
     if mode=="ocr" or (mode=="hybrid" and len({r["unicode_codepoint"] for r in text_rows})<EXPECTED):
+        # OCR only table pages that yielded fewer than the normal 14 entries
+        # or failed text parsing. This avoids re-OCRing all 581 pages.
+        ocr_targets = range(1,pages+1) if mode=="ocr" else [
+            n for n in range(9,pages+1) if page_counts.get(str(n),0)<14
+        ]
         with tempfile.TemporaryDirectory(prefix="gf0023-") as tmp:
-            for n in range(1,pages+1):
+            for n in ocr_targets:
                 prefix=Path(tmp)/f"page-{n:04d}"
                 try:
                     subprocess.run(["pdftoppm","-f",str(n),"-l",str(n),"-r",str(dpi),"-png","-singlefile",str(pdf),str(prefix)],check=True,capture_output=True)

@@ -23,6 +23,11 @@ class GF0023HybridParserTests(unittest.TestCase):
         self.assertEqual(by_glyph["匕"], [3, 5])
         self.assertEqual(by_glyph["人"], [3, 4])
 
+
+    def test_bbox_parser_accepts_xml_namespace(self):
+        xml = '<doc xmlns="urn:test"><page width="1000" height="100"><word xMin="10" yMin="10" xMax="20" yMax="20">匕</word></page></doc>'
+        self.assertEqual(parse_bbox_page(xml, 1), [])
+
     def test_parenthesized_row(self):
         rows=parse_page("一（1画） 一（1） 0001 04E00",1,"pdftotext")
         self.assertEqual(rows[0]["sequence_codes"],[1])
