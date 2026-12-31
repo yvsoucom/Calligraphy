@@ -41,8 +41,8 @@ class GF0023CorpusApplyTests(unittest.TestCase):
             "canonical_corpus_modified": False, "apply_status": "not_applied_review_required"
         }), encoding="utf-8")
         (self.review / "review_summary.json").write_text(json.dumps({
-            "source_id": apply.SOURCE_ID, "expected_characters": 8105,
-            "canonical_characters_matched": 8105,
+            "source_id": apply.SOURCE_ID, "expected_characters": 1,
+            "canonical_characters_matched": 1,
             "ocr_records_requiring_visual_review": 0
         }), encoding="utf-8")
         patch_data = {
@@ -63,17 +63,15 @@ class GF0023CorpusApplyTests(unittest.TestCase):
         with patch.object(apply, "EXPECTED", 1), patch.object(
             apply.import_cjk_character_corpus, "validate_records"
         ), patch.object(apply.import_cjk_character_corpus, "validate_corpus_files"):
-            # The production coverage constant is 8,105; use a one-record fixture.
-            with patch.object(apply, "EXPECTED", 1):
-                result = apply.apply_review(self.review, self.corpus)
-                self.assertEqual(result["new_claims_added"], 1)
-                self.assertTrue(result["all_claims_pending_human_review"])
-                shard = json.loads(self.shard.read_text(encoding="utf-8"))
-                claims = shard["records"][0]["forms"][0]["stroke_order_claims"]
-                self.assertEqual(claims, [self.claim])
-                manifest = json.loads(self.corpus_manifest.read_text(encoding="utf-8"))
-                self.assertEqual(manifest["sources"][0]["license"], "not_asserted")
-                self.assertEqual(manifest["derived_annotations"][0]["character_claim_count"], 8105)
+            result = apply.apply_review(self.review, self.corpus)
+        self.assertEqual(result["new_claims_added"], 1)
+        self.assertTrue(result["all_claims_pending_human_review"])
+        shard = json.loads(self.shard.read_text(encoding="utf-8"))
+        claims = shard["records"][0]["forms"][0]["stroke_order_claims"]
+        self.assertEqual(claims, [self.claim])
+        manifest = json.loads(self.corpus_manifest.read_text(encoding="utf-8"))
+        self.assertEqual(manifest["sources"][0]["license"], "not_asserted")
+        self.assertEqual(manifest["derived_annotations"][0]["character_claim_count"], 1)
 
     def test_refuses_conflicting_existing_claim(self):
         shard = json.loads(self.shard.read_text(encoding="utf-8"))
