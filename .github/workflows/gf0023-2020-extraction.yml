@@ -60,7 +60,7 @@ jobs:
             layer1_intelligence.knowledge.importers.tests.test_prepare_gf0023_character_corpus_review \
             layer1_intelligence.knowledge.importers.tests.test_apply_gf0023_character_corpus -v
       - name: Export representative PDF page diagnostics
-        if: github.event_name == 'workflow_dispatch' && inputs.task == 'diagnostics'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'diagnostics')
         run: |
           python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
             --diagnostic-only \
