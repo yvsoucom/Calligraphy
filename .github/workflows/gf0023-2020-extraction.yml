@@ -1,24 +1,27 @@
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
-name: GF 0023-2020 hybrid extraction
+name: GF 0023-2020 extraction and corpus review
 on:
   push:
     branches: [research/three-layer-agi]
     paths:
       - ".github/workflows/gf0023-2020-extraction.yml"
       - "layer1_intelligence/knowledge/importers/import_gf0023_2020_stroke_sequences.py"
+      - "layer1_intelligence/knowledge/importers/prepare_gf0023_character_corpus_review.py"
       - "layer1_intelligence/knowledge/importers/tests/test_import_gf0023_2020_stroke_sequences.py"
+      - "layer1_intelligence/knowledge/importers/tests/test_prepare_gf0023_character_corpus_review.py"
       - "layer1_intelligence/knowledge/sources/documents/gf0023_2020/**"
+      - "layer2_notation/character_corpus/indexes/index.json"
   workflow_dispatch:
     inputs:
       task:
-        description: Run page diagnostics first, or run the full extraction
+        description: Run diagnostics only, or create the full extraction and corpus review artifact
         type: choice
         options: [diagnostics, extract]
         default: diagnostics
         required: true
       mode:
-        description: Extraction strategy
+        description: Extraction strategy for the full standard
         type: choice
         options: [hybrid, text, ocr]
         default: hybrid
@@ -26,10 +29,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: gf0023-extraction-${{ github.ref }}
+  group: gf0023-extraction-${ github.ref }}
   cancel-in-progress: false
 jobs:
-  extract:
+  extract-and-review:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -42,39 +45,49 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-chi-sim
           tesseract --list-langs
-      - name: Run unit tests
-        run: python -m unittest layer1_intelligence.knowledge.importers.tests.test_import_gf0023_2020_stroke_sequences -v
+      - name: Run GF0023 extraction and corpus-review unit tests
+        run: |
+          python -m unittest \
+            layer1_intelligence.knowledge.importers.tests.test_import_gf0023_2020_stroke_sequences \
+            layer1_intelligence.knowledge.importers.tests.test_prepare_gf0023_character_corpus_review -v
       - name: Export representative PDF page diagnostics
-        if: github.event_name == 'push' || inputs.task == 'diagnostics'
+        if: github.event_name == 'workflow_dispatch' && inputs.task == 'diagnostics'
         run: |
           python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
             --diagnostic-only \
             --diagnostic-pages "9,10,11,100,300,580" \
             --diagnostic-dir build/gf0023_2020/page_diagnostics
-      - name: Extract and validate actual PDF
-        if: github.event_name == 'workflow_dispatch' && inputs.task == 'extract'
+      - name: Extract and validate all 8,105 standard entries
+        if: github.event_name == 'push' || inputs.task == 'extract'
         shell: bash
         env:
-          MODE: ${{ inputs.mode || 'hybrid' }}
+          MODE: ${ inputs.mode || 'hybrid' }}
         run: |
           mkdir -p build/gf0023_2020
           python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
             --mode "$MODE" \
-            --output "$RUNNER_TEMP/gf0023_2020_review.json" \
+            --output "$RUNNER_TEMP/gf0023_2020_full_extraction.json" \
             --diagnostics build/gf0023_2020/extraction_diagnostics.json
-      - name: Upload page-layout diagnostics
-        if: always() && (github.event_name == 'push' || inputs.task == 'diagnostics')
+      - name: Build read-only canonical corpus review artifact
+        if: github.event_name == 'push' || inputs.task == 'extract'
+        run: |
+          python -m layer1_intelligence.knowledge.importers.prepare_gf0023_character_corpus_review \
+            --extraction "$RUNNER_TEMP/gf0023_2020_full_extraction.json" \
+            --corpus-root layer2_notation/character_corpus \
+            --output-dir build/gf0023_2020/corpus_review
+      - name: Upload full extraction and corpus review artifact
+        if: always() && (github.event_name == 'push' || inputs.task == 'extract')
         uses: actions/upload-artifact@v4
         with:
-          name: gf0023-2020-page-layout-diagnostics-${{ github.run_id }}
+          name: gf0023-2020-character-corpus-review-${ github.run_id }}
+          path: build/gf0023_2020/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload page-layout diagnostics
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.task == 'diagnostics'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gf0023-2020-page-layout-diagnostics-${ github.run_id }}
           path: build/gf0023_2020/page_diagnostics/
           if-no-files-found: error
-          retention-days: 14
-      - name: Upload extraction diagnostics
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.task == 'extract'
-        uses: actions/upload-artifact@v4
-        with:
-          name: gf0023-2020-extraction-diagnostics-${{ github.run_id }}
-          path: build/gf0023_2020/extraction_diagnostics.json
-          if-no-files-found: warn
           retention-days: 14
