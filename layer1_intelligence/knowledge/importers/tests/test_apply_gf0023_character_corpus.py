@@ -19,8 +19,16 @@ class GF0023CorpusApplyTests(unittest.TestCase):
         self.pdf_sha = "a" * 64
         self.claim = {
             "claim_id": "gf0023-2020-stroke-order-U+4E00",
-            "review": {"status": "pending_human_review", "visual_review_required": False},
-            "source_ref": {"source_id": apply.SOURCE_ID},
+            "predicate": "WORK:character_form.stroke_order",
+            "subject": {"glyph": "一", "unicode_codepoint": "U+4E00"},
+            "stroke_count": 1,
+            "sequence": [{"index": 1, "primary_feature_code": 1, "feature_zh": "横", "feature_en": "heng"}],
+            "extraction": {"method": "pdftotext", "pdf_page": 1, "standard_table_serial": "0001", "visual_review_required": False},
+            "review": {"status": "pending_human_review", "review_required": True, "visual_review_required": False},
+            "source_ref": {
+                "source_id": apply.SOURCE_ID, "content_sha256": self.pdf_sha,
+                "role": "standard", "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+            },
         }
         record = {
             "record_id": "cwsr.character.U+4E00",
