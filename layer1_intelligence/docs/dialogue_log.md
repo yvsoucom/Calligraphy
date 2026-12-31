@@ -774,3 +774,19 @@ The work targets `research/three-layer-agi`. `master` remains untouched. CI resu
 - GitHub Actions run `53022274521`: the GF0014 candidate-registry dry-run and dedicated importer tests passed (8 tests); the CWSR schema/semantic validation tests passed (28 tests).
 - The subsequent 107-test notation-authoring suite failed on two pre-existing branch issues: `test_no_GF0013_membership_is_verified_without_cleared_source` (expected 0, observed 4) and `test_uncleared_resource_files_are_not_bundled` (legacy GF source files remain in the branch tree). Both same failures were present on the parent branch commit before this GF0014/component-registry change (run `52974012615` at commit `3b10f8f0b563b726489118a9653461b08fc59c1f`). The full unittest suite was therefore skipped; the overall workflow is not green.
 - The GF0014 importer test step is independently green, including comparison of the committed 514-record registry with deterministic importer output from the source package. No GF0013 data or unrelated source files were changed in this task.
+
+
+## 2027-01-01 — Treat GF 0013—2009 as normative positive classification evidence
+
+The user confirmed that GF 0013—2009 is the project's authoritative standard for modern common independent-character classification and approved aligning the tests with that evidence policy.
+
+- Exact simplified-form membership in the standard's complete 256-character list is valid positive evidence for a verified 独体字 classification within the standard's scope.
+- The four test glyphs 月、上、头、乡 are listed by the standard and must therefore be classified as `independent` with `evidence_status: verified`, `review_required: false`, and the canonical GF 0013 source-record reference.
+- The GF 0013 knowledge record remains attributed to the issuing authorities. Its source-derived transcription and `redistribution_permission_not_verified` metadata are preserved; this test change does not assert that the official PDF or a full standard transcription is MIT-licensed.
+- Removed GF 0013 from the test's list of forbidden legacy resources. GF 0023 and unrelated resources remain governed by their existing policies and were not changed.
+- No classification fallback, compound evidence rule, source registry, Layer-2 taxonomy, or master-branch content was changed.
+
+Changes on `research/three-layer-agi`:
+- Updated the GF 0013 classification test to assert verified exact-glyph membership.
+- Updated the knowledge-bundling test so GF 0013 is not incorrectly treated as a forbidden removed dataset.
+- Full CI must be checked after these commits. The separate GF 0023 forbidden-resource assertion may still fail if that legacy transcription remains present; it was intentionally left unchanged and outside this approval.
