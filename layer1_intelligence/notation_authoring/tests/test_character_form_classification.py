@@ -46,20 +46,24 @@ class CharacterFormClassificationTests(unittest.TestCase):
             self.assertIsInstance(char["character_form_evidence"]["review_required"], bool)
             self.assertEqual(char["glyph"], char["character_form_evidence"]["exact_glyph"])
 
-    def test_no_GF0013_membership_is_verified_without_cleared_source(self):
+    def test_GF0013_positive_membership_verifies_exact_glyphs(self):
         glyphs = ["月", "上", "头", "乡"]
         score = self._score(glyphs)
         report = _apply_character_form_classification(
             score, AuthoringRequest(text="".join(glyphs), language="zh-Hans"), KNOWLEDGE
         )
         chars = score["work"]["pages"][0]["lines"][0]["characters"]
-        self.assertEqual(0, report["independent_verified_gf0013"])
+        self.assertEqual(len(glyphs), report["independent_verified_gf0013"])
         self.assertEqual(len(glyphs), len(chars))
-        self.assertTrue(all(
-            char["character_form_evidence"]["evidence_status"] == "provisional"
-            and char["character_form_evidence"]["review_required"]
-            for char in chars
-        ))
+        for char in chars:
+            evidence = char["character_form_evidence"]
+            self.assertEqual("independent", char["character_form_type"])
+            self.assertEqual("verified", evidence["evidence_status"])
+            self.assertFalse(evidence["review_required"])
+            self.assertEqual("positive_membership_gf0013_2009", evidence["evidence_kind"])
+            self.assertEqual(char["glyph"], evidence["exact_glyph"])
+            self.assertEqual("GF 0013—2009", evidence["standard_number"])
+            self.assertEqual(["gf0013_2009"], evidence["source_refs"])
 
     def test_absence_from_standard_uses_provisional_binary_compound_fallback(self):
         score=self._score(["床"])
