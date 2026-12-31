@@ -790,3 +790,23 @@ Changes on `research/three-layer-agi`:
 - Updated the GF 0013 classification test to assert verified exact-glyph membership.
 - Updated the knowledge-bundling test so GF 0013 is not incorrectly treated as a forbidden removed dataset.
 - Full CI must be checked after these commits. The separate GF 0023 forbidden-resource assertion may still fail if that legacy transcription remains present; it was intentionally left unchanged and outside this approval.
+
+
+## 2027-01-01 — Apply attributed-source retention policy to GF 0023—2020 transcription
+
+The user approved aligning the GF0023 license-scope test with the same project policy applied to the GF0013 source-derived record: an authoritative standard may support research when the retained transcription is attributed and its source/rights status is explicit; it must not be mislabeled as MIT-licensed or treated as proof of redistribution permission.
+
+### Repository-state reconciliation
+
+A branch audit found that the 19-character transcription at `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json` is present (blob SHA `fcc11ee80e21822876d7cf892a1b18e8128f1794`), although the earlier removal log and source-registry metadata said it had been removed. The transcription is a curated 19-character subset, not the full 8,105-character standard. It contains five primary stroke-feature codes and does not encode complete subordinate stroke subtypes or brush-performance instructions.
+
+### Implemented policy and tests
+
+- Removed GF0023 from the test list that treats uncleared legacy resources as forbidden files.
+- Added a dedicated test asserting that the retained transcription has the expected source identity, 19-record scope, explicit source-derived copyright notice, no asserted license, and matching source-registry rights metadata.
+- Corrected GF0023 source-registry metadata to say the limited 19-character transcription is retained as an attributed research transcription, not a complete standard dataset.
+- Preserved `license: not_asserted`, `redistribution_permission: not_verified`, and `legal_review_status: not_assessed`.
+- Added an explicit project policy requiring attribution and forbidding any claim that the source-derived records are MIT-licensed. No official PDF pages, images, or extended standard text are embedded.
+- The general loader test still verifies that non-MIT source records are not silently loaded into the MIT-only character corpus. This change does not relax that loader rule or change the source standard's rights status.
+
+Changes are limited to the license-scope test, GF0023 source-registry metadata, and this dialogue log. Work remains on `research/three-layer-agi`; `master` is untouched. The full CI run must be checked after these commits; no passing result is implied by this log entry.
