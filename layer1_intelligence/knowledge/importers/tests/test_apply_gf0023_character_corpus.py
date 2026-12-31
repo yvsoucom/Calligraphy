@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -90,6 +91,17 @@ class GF0023CorpusApplyTests(unittest.TestCase):
         ), patch.object(apply.import_cjk_character_corpus, "validate_corpus_files"):
             with self.assertRaisesRegex(ValueError, "Conflicting GF0023 claim"):
                 apply.apply_review(self.review, self.corpus)
+
+    def test_schema_unicode_codepoint_pattern_accepts_u_plus_identity(self):
+        schema_path = (
+            Path(__file__).resolve().parents[4]
+            / "layer2_notation/notation_system/schemas/character/entity/cwsr-character.schema.json"
+        )
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        pattern = schema["$defs"]["strokeOrderClaim"]["properties"]["subject"]["properties"]["unicode_codepoint"]["pattern"]
+        self.assertIsNotNone(re.fullmatch(pattern, "U+4E00"))
+        self.assertIsNotNone(re.fullmatch(pattern, "U+20000"))
+        self.assertIsNone(re.fullmatch(pattern, "U4E00"))
 
 
 if __name__ == "__main__":

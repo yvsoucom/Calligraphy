@@ -919,7 +919,7 @@
             },
             "unicode_codepoint": {
               "type": "string",
-              "pattern": "^U\\\\+[0-9A-F]{4,6}$"
+              "pattern": "^U\\+[0-9A-F]{4,6}$"
             },
             "script_profile": {
               "type": "string"
