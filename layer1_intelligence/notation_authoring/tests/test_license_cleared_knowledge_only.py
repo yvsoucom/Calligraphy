@@ -21,7 +21,7 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
         ]
         self.assertTrue(all(not path.exists() for path in forbidden))
 
-    def test_GF0023_transcription_retains_source_and_rights_disclosure(self):
+    def test_GF0023_uses_full_review_artifact_not_19_record_transcription(self):
         transcription_path = (
             KNOWLEDGE / "sources/calligraphy/foundations/"
             "character_stroke_sequences_gf0023_2020.json"
@@ -30,28 +30,24 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
             KNOWLEDGE / "sources/calligraphy/source_registry/"
             "gf0023_2020_dataset_metadata.json"
         )
-        self.assertTrue(transcription_path.exists())
-        transcription = json.loads(transcription_path.read_text(encoding="utf-8"))
+        self.assertFalse(transcription_path.exists())
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
 
-        self.assertEqual("moe_gf0023_2020", transcription["scope"]["source_id"])
-        self.assertEqual(19, len(transcription["records"]))
-        self.assertTrue(all(
-            record.get("source_id") == "moe_gf0023_2020"
-            and record.get("source_locator")
-            for record in transcription["records"]
-        ))
-        self.assertIn("Source-derived transcription", transcription["copyright"])
-        self.assertIn("No license is asserted", transcription["copyright"])
+        self.assertEqual(8105, metadata["standard_scope"]["character_count"])
+        self.assertEqual("moe_gf0023_2020", metadata["source_id"])
+        self.assertFalse(metadata["local_dataset_status"]["local_copy_retained"])
+        self.assertEqual(
+            "full_extraction_review_artifact_only_pending_human_review",
+            metadata["local_dataset_status"]["disposition"],
+        )
+        self.assertIn(
+            "No 19-character transcription is retained",
+            metadata["local_dataset_status"]["coverage_note"],
+        )
         self.assertEqual("not_asserted", metadata["rights_and_reuse"]["license"])
         self.assertEqual(
             "not_verified",
             metadata["rights_and_reuse"]["redistribution_permission"],
-        )
-        self.assertTrue(metadata["local_dataset_status"]["local_copy_retained"])
-        self.assertEqual(
-            "attributed_research_transcription",
-            metadata["local_dataset_status"]["disposition"],
         )
         distribution = metadata["derived_data_distribution_policy"]
         self.assertEqual(
@@ -64,11 +60,6 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
         self.assertEqual(
             "not_verified",
             distribution["source_document_redistribution_permission"],
-        )
-        self.assertEqual(8105, metadata["standard_scope"]["character_count"])
-        self.assertIn(
-            "not the complete 8,105-character standard",
-            metadata["local_dataset_status"]["coverage_note"],
         )
 
     def test_exact_glyph_loader_rejects_non_mit_source_records(self):
