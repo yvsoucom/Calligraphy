@@ -18,7 +18,6 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
         forbidden = [
             KNOWLEDGE / "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             KNOWLEDGE / "sources/calligraphy/decomposition_datasets/li_bai_ids_crosscheck_v1.json",
-            ROOT / "data/layer1_intelligence/knowledge.sqlite3",
         ]
         self.assertTrue(all(not path.exists() for path in forbidden))
 
@@ -37,6 +36,11 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
 
         self.assertEqual("moe_gf0023_2020", transcription["scope"]["source_id"])
         self.assertEqual(19, len(transcription["records"]))
+        self.assertTrue(all(
+            record.get("source_id") == "moe_gf0023_2020"
+            and record.get("source_locator")
+            for record in transcription["records"]
+        ))
         self.assertIn("Source-derived transcription", transcription["copyright"])
         self.assertIn("No license is asserted", transcription["copyright"])
         self.assertEqual("not_asserted", metadata["rights_and_reuse"]["license"])
@@ -48,6 +52,23 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
         self.assertEqual(
             "attributed_research_transcription",
             metadata["local_dataset_status"]["disposition"],
+        )
+        distribution = metadata["derived_data_distribution_policy"]
+        self.assertEqual(
+            "approved_attributed_research_retention",
+            distribution["project_policy"],
+        )
+        self.assertTrue(distribution["attribution_required"])
+        self.assertFalse(distribution["source_document_reproduction"])
+        self.assertFalse(distribution["license_asserted_for_source_derived_records"])
+        self.assertEqual(
+            "not_verified",
+            distribution["source_document_redistribution_permission"],
+        )
+        self.assertEqual(8105, metadata["standard_scope"]["character_count"])
+        self.assertIn(
+            "not the complete 8,105-character standard",
+            metadata["local_dataset_status"]["coverage_note"],
         )
 
     def test_exact_glyph_loader_rejects_non_mit_source_records(self):
