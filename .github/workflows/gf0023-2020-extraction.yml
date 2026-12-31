@@ -3,7 +3,7 @@
 name: GF 0023-2020 extraction and corpus integration
 on:
   push:
-    branches: [research/three-layer-agi, integration/gf0023-corpus]
+    branches: [integration/gf0023-corpus]
     paths:
       - ".github/workflows/gf0023-2020-extraction.yml"
       - "layer1_intelligence/knowledge/importers/import_gf0023_2020_stroke_sequences.py"
@@ -36,7 +36,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   extract-and-integrate:
-    if: github.actor != 'github-actions[bot]'
+    if: github.actor != 'github-actions[bot]' && github.ref_name == 'integration/gf0023-corpus'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
