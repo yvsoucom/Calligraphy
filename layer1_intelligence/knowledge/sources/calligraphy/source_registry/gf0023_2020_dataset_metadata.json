@@ -28,10 +28,10 @@
     ]
   },
   "local_dataset_status": {
-    "local_copy_retained": false,
-    "disposition": "removed_from_repository_pending_verified_redistribution_permission",
-    "coverage_note": "No source-derived GF 0023-2020 character transcription is bundled in this repository. The official standard covers 8,105 standardized characters; consult the official source directly.",
-    "prior_local_transcription": "A curated 19-character project transcription was removed because redistribution permission was not verified; it must not be treated as an available local dataset."
+    "local_copy_retained": true,
+    "disposition": "attributed_research_transcription",
+    "coverage_note": "A curated 19-character project transcription is retained for research use. It is not the complete 8,105-character standard and must not be represented as full standard coverage.",
+    "scope_note": "The records transcribe the standard's five primary stroke-feature codes for selected characters; they do not encode all subordinate stroke subtypes or brush-performance instructions."
   },
   "data_interpretation": {
     "code_map": {
@@ -47,12 +47,22 @@
     "license": "not_asserted",
     "source_access": "publicly accessible official PDF",
     "redistribution_permission": "not_verified",
-    "policy": "Retain source attribution and use only the minimum factual transcription needed. Do not assume that public accessibility grants permission to redistribute the complete standard or reproduce its tables."
+    "policy": "Retain this limited, attributed research transcription with explicit source and rights metadata under the project's approved source-derived-data policy. Do not claim the source-derived records are MIT-licensed, do not imply permission to redistribute the complete standard, and do not embed source PDF page images or extended standard text.",
+    "legal_review_status": "not_assessed"
   },
   "retrieval_and_review": {
     "retrieved_at": "2026-12-23",
     "review_status": "reviewed_for_scope_and_source_identity",
     "review_note": "Official source identity and declared scope have been checked. Individual character rows still require exact page/table/entry verification before transcription into local knowledge."
   },
-  "copyright": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License; see the repository-root LICENSE file. This project metadata does not claim ownership of the referenced standard."
+  "copyright": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License; see the repository-root LICENSE file. This project metadata does not claim ownership of the referenced standard.",
+  "derived_data_distribution_policy": {
+    "representation_type": "curated factual transcription of selected character-level primary stroke-feature sequences",
+    "project_policy": "approved_attributed_research_retention",
+    "attribution_required": true,
+    "source_document_reproduction": false,
+    "source_document_redistribution_permission": "not_verified",
+    "legal_review_status": "not_assessed",
+    "license_asserted_for_source_derived_records": false
+  }
 }
