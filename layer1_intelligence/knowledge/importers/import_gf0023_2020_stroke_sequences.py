@@ -60,7 +60,7 @@ def _parse_positioned_words(words, page, method, page_width):
             sequence_x = start + half_width * 0.10
             glyph_words = [(abs(w[2] - count_y), w[1], _CJK_WORD.search(w[0]).group(0))
                            for w in record[:-1]
-                           if w[1] < sequence_x and _CJK_WORD.search(w[0])]
+                           if w[1] < sequence_x and "画" not in w[0] and _CJK_WORD.search(w[0])]
             if not glyph_words:
                 continue
             glyph = min(glyph_words)[2]
