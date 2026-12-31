@@ -127,6 +127,73 @@ def parse_page(text: str, page: int, method: str):
           "source_locator":f"GF 0023—2020, PDF page {page}, UCS {ucs}, table serial {m['serial']}"})
     return rows
 
+
+def export_page_diagnostics(pdf: Path, pages, output_dir: Path, dpi=150):
+    """Export raw positioned PDF words and page previews for layout inspection."""
+    if not pdf.is_file():
+        raise FileNotFoundError(pdf)
+    info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
+    match = re.search(r"^Pages:\s+(\d+)", info, re.M)
+    if not match:
+        raise ValueError("pdfinfo did not report page count")
+    page_count = int(match.group(1))
+    selected = sorted(set(int(n) for n in pages))
+    if not selected or any(n < 1 or n > page_count for n in selected):
+        raise ValueError(f"diagnostic pages must be between 1 and {page_count}")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    summary = {"pdf_pages": page_count, "dpi": dpi, "pages": []}
+    for number in selected:
+        raw = subprocess.run(
+            ["pdftotext", "-f", str(number), "-l", str(number), "-bbox-layout",
+             "-enc", "UTF-8", str(pdf), "-"],
+            check=True, capture_output=True, text=True, encoding="utf-8"
+        ).stdout
+        root = ET.fromstring(raw)
+        page = next((node for node in root.iter()
+                     if node.tag.split("}")[-1].lower() == "page"), None)
+        if page is None:
+            raise ValueError(f"pdftotext returned no page node for page {number}")
+        words = []
+        for word in page.iter():
+            if word.tag.split("}")[-1].lower() != "word":
+                continue
+            item = {
+                "text": word.text or "",
+                "x_min": float(word.attrib["xMin"]),
+                "y_min": float(word.attrib["yMin"]),
+                "x_max": float(word.attrib["xMax"]),
+                "y_max": float(word.attrib["yMax"]),
+            }
+            item["x_center"] = (item["x_min"] + item["x_max"]) / 2
+            item["y_center"] = (item["y_min"] + item["y_max"]) / 2
+            words.append(item)
+        words.sort(key=lambda item: (item["y_center"], item["x_min"]))
+        stem = f"page-{number:04d}"
+        (output_dir / f"{stem}.bbox.html").write_text(raw, encoding="utf-8")
+        subprocess.run(
+            ["pdftoppm", "-f", str(number), "-l", str(number), "-r", str(dpi),
+             "-png", "-singlefile", str(pdf), str(output_dir / stem)],
+            check=True, capture_output=True
+        )
+        report = {
+            "page": number, "width": float(page.attrib["width"]),
+            "height": float(page.attrib["height"]), "word_count": len(words),
+            "words": words, "bbox_xml": f"{stem}.bbox.html",
+            "preview_image": f"{stem}.png",
+        }
+        (output_dir / f"{stem}.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        summary["pages"].append({
+            "page": number, "word_count": len(words), "width": report["width"],
+            "height": report["height"], "json": f"{stem}.json",
+            "bbox_xml": f"{stem}.bbox.html", "preview_image": f"{stem}.png",
+        })
+    (output_dir / "diagnostic_index.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return summary
+
 def extract(pdf: Path, mode="hybrid", dpi=300, diagnostics: Path|None=None):
     if not pdf.is_file(): raise FileNotFoundError(pdf)
     digest=hashlib.sha256(pdf.read_bytes()).hexdigest()
@@ -199,7 +266,16 @@ def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("--pdf",type=Path,default=PDF)
     p.add_argument("--output",type=Path,default=OUTPUT); p.add_argument("--mode",choices=("text","ocr","hybrid"),default="hybrid")
     p.add_argument("--ocr-dpi",type=int,default=300); p.add_argument("--diagnostics",type=Path)
-    a=p.parse_args(); package=extract(a.pdf,a.mode,a.ocr_dpi,a.diagnostics)
+    p.add_argument("--diagnostic-only",action="store_true")
+    p.add_argument("--diagnostic-pages",default="9,10,11,100,300,580")
+    p.add_argument("--diagnostic-dir",type=Path,default=Path("build/gf0023_2020/page_diagnostics"))
+    a=p.parse_args()
+    if a.diagnostic_only:
+        pages=[int(value.strip()) for value in a.diagnostic_pages.split(",") if value.strip()]
+        report=export_page_diagnostics(a.pdf,pages,a.diagnostic_dir,150)
+        print(json.dumps(report,ensure_ascii=False,indent=2))
+        return 0
+    package=extract(a.pdf,a.mode,a.ocr_dpi,a.diagnostics)
     a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(package,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"records":len(package["records"]),"mode":a.mode,"output":str(a.output),
       "diagnostics":str(a.diagnostics) if a.diagnostics else None},ensure_ascii=False,indent=2))
