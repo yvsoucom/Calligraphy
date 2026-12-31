@@ -29,7 +29,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: gf0023-extraction-${ github.ref }}
+  group: gf0023-extraction-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   extract-and-review:
@@ -61,7 +61,7 @@ jobs:
         if: github.event_name == 'push' || inputs.task == 'extract'
         shell: bash
         env:
-          MODE: ${ inputs.mode || 'hybrid' }}
+          MODE: ${{ inputs.mode || 'hybrid' }}
         run: |
           mkdir -p build/gf0023_2020
           python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
@@ -79,7 +79,7 @@ jobs:
         if: always() && (github.event_name == 'push' || inputs.task == 'extract')
         uses: actions/upload-artifact@v4
         with:
-          name: gf0023-2020-character-corpus-review-${ github.run_id }}
+          name: gf0023-2020-character-corpus-review-${{ github.run_id }}
           path: build/gf0023_2020/
           if-no-files-found: warn
           retention-days: 30
@@ -87,7 +87,7 @@ jobs:
         if: always() && github.event_name == 'workflow_dispatch' && inputs.task == 'diagnostics'
         uses: actions/upload-artifact@v4
         with:
-          name: gf0023-2020-page-layout-diagnostics-${ github.run_id }}
+          name: gf0023-2020-page-layout-diagnostics-${{ github.run_id }}
           path: build/gf0023_2020/page_diagnostics/
           if-no-files-found: error
           retention-days: 14
