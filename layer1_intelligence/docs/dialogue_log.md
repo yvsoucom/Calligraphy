@@ -829,3 +829,24 @@ The user approved aligning the GF0023 license-scope test with the same repositor
 The preceding CI run (53025549999, commit a98516325c80cbda72074dbe6b1ef6c6fcf0acdf) passed the GF0014 candidate registry validation and the CWSR schema/semantic tests, but the complete unittest suite failed only at test_uncleared_resource_files_are_not_bundled. The failure was caused by checking for a SQLite file that can be generated during test execution, not by the retained GF0023 transcription. The GF0023 transcription and its dataset metadata already agree that the retained subset has attributed-research status and no asserted source-derived license.
 
 No source-derived data was relicensed, no PDF content was added, no GF0023 stroke data was enabled in the composer, and no master-branch changes or merge were made. Full CI must be rerun before claiming validation success.
+
+
+## 2027-01-01 — Replace the incomplete GF 0023 subset with a full review-artifact pipeline
+
+The user clarified that the 19-character GF 0023—2020 transcription is not an acceptable dataset. The target is the complete 8,105-character standard integrated against the canonical Layer-2 character corpus. The user explicitly selected **a review artifact before committing**, not automatic application or commit of enriched corpus data.
+
+### Implemented on `research/three-layer-agi`
+
+- Added `prepare_gf0023_character_corpus_review.py`. It validates a full 8,105-row extraction package, exact glyph/UCS identities, unique codepoints, sequence/count agreement, canonical index coverage, exact canonical record identities and unique matching glyph forms.
+- The review builder creates deterministic per-shard delta files. Each proposed character-form claim includes the five primary feature codes, standard attribution, source-reference schema fields, PDF page/table locator, extraction method, review state and explicit limits. It does not overwrite existing corpus data; an identical existing claim is reported as already present, while a conflicting claim fails closed.
+- Added focused tests for review generation, non-mutation of the canonical shard, OCR review marking, existing-claim detection and failure on identity/coverage errors.
+- Updated the GF0023 Actions workflow: on relevant pushes to this branch it runs the full extraction and builds the corpus review artifact; manual dispatch still supports diagnostics-only or full extraction. The artifact is uploaded for review. The workflow has read-only repository contents permission and contains no commit/push step.
+- Removed the obsolete 19-character transcription file and replaced the source-registry status with full-extraction/review-artifact-only pending human review.
+- Replaced the license-scope test's 19-row assumptions with checks for the 8,105-character scope, absent local 19-row transcription and preserved source-rights disclosures.
+- Updated importer documentation.
+
+### Review and governance boundary
+
+The review artifact is a proposed patch set, not a canonical corpus update. No character shard, index or manifest is modified by the new preview builder. No 8,105-row result is claimed until the real PDF extraction and exact corpus matching complete successfully in GitHub Actions. Human review of the artifact is required before a separate, explicitly approved application/commit step.
+
+GF 0023 source-document redistribution permission remains unverified; no license is asserted for source-derived records and legal review remains unassessed. The five codes remain primary stroke-feature classes only. No detailed stroke subtypes or brush-performance attributes are inferred. `master` remains untouched.
