@@ -7,6 +7,7 @@ an external review package and diagnostics; it never writes Layer 2.
 """
 from __future__ import annotations
 import argparse, hashlib, json, re, subprocess, tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -18,6 +19,93 @@ NAMES = {1:"横", 2:"竖", 3:"撇", 4:"点", 5:"折"}
 EN = {1:"heng", 2:"shu", 3:"pie", 4:"dian", 5:"zhe"}
 ROW = re.compile(r"(?P<glyph>[^\s（）()|])\s*[（(]?\s*(?P<count>\d+)\s*画[）)]?\s*(?P<seq>.*?)\s+(?P<serial>\d{4,5})\s+(?P<ucs>[0-9A-Fa-f]{5,6})(?=\s|$)")
 CODE = re.compile(r"(?<!\d)([1-5])(?!\d)")
+
+
+# The PDF has two independent tables on each page. Parse positioned words and
+# split the page at its horizontal midpoint before assembling each table row.
+_UCS_WORD = re.compile(r"^[0-9A-Fa-f]{5,6}$")
+_SERIAL_WORD = re.compile(r"^\d{4,5}$")
+_CJK_WORD = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+_COUNT_WORD = re.compile(r"(\d+)\s*画")
+
+def _parse_positioned_words(words, page, method, page_width):
+    rows = []
+    half_width = page_width / 2
+    for side in (0, 1):
+        start = side * half_width
+        end = (side + 1) * half_width
+        half = [w for w in words if start <= (w[1] + w[3]) / 2 < end]
+        half.sort(key=lambda w: (w[2], w[1]))
+        pending = []
+        for word in half:
+            pending.append(word)
+            token = word[0].strip().strip("()（）[]")
+            if not _UCS_WORD.fullmatch(token):
+                continue
+            record, pending = pending, []
+            ucs = token.upper().zfill(4)
+            cp_value = int(ucs, 16)
+            cp = f"U+{cp_value:04X}"
+            serial_words = [w for w in record[:-1] if _SERIAL_WORD.fullmatch(w[0].strip())]
+            if not serial_words:
+                continue
+            serial_word = serial_words[-1]
+            joined = " ".join(w[0] for w in record)
+            count_match = _COUNT_WORD.search(joined)
+            if not count_match:
+                continue
+            count = int(count_match.group(1))
+            count_words = [w for w in record if "画" in w[0]]
+            count_y = count_words[-1][2] if count_words else record[0][2]
+            sequence_x = start + half_width * 0.10
+            glyph_words = [(abs(w[2] - count_y), w[1], _CJK_WORD.search(w[0]).group(0))
+                           for w in record[:-1]
+                           if w[1] < sequence_x and _CJK_WORD.search(w[0])]
+            if not glyph_words:
+                continue
+            glyph = min(glyph_words)[2]
+            codes = [int(w[0].strip()) for w in record[:-1]
+                     if w[1] >= sequence_x and w[1] < serial_word[1]
+                     and w[0].strip() in {"1", "2", "3", "4", "5"}]
+            if ord(glyph) != cp_value:
+                raise ValueError(f"{cp}: glyph/UCS mismatch {glyph!r} on PDF page {page}")
+            if not codes:
+                raise ValueError(f"{cp}: missing stroke sequence on PDF page {page}")
+            if len(codes) != count:
+                raise ValueError(f"{cp}: count {count} != sequence length {len(codes)} on page {page}")
+            rows.append({"glyph": glyph, "unicode_codepoint": cp, "stroke_count": count,
+                "sequence_codes": codes, "primary_feature_names_zh": [NAMES[x] for x in codes],
+                "primary_feature_sequence": [EN[x] for x in codes],
+                "standard_table_serial": serial_word[0].strip(), "pdf_page": page,
+                "extraction_method": method, "visual_review_required": method == "tesseract_ocr",
+                "source_locator": f"GF 0023—2020, PDF page {page}, UCS {ucs}, table serial {serial_word[0].strip()}"})
+    return rows
+
+def parse_bbox_page(page_xml, page_number, method="pdftotext"):
+    node = ET.fromstring(page_xml) if isinstance(page_xml, (str, bytes)) else page_xml
+    page = node if node.tag.endswith("page") else node.find(".//page")
+    if page is None:
+        return []
+    width = float(page.attrib["width"])
+    words = [(w.text or "", float(w.attrib["xMin"]), float(w.attrib["yMin"]),
+              float(w.attrib["xMax"]), float(w.attrib["yMax"])) for w in page.findall(".//word")]
+    return _parse_positioned_words(words, page_number, method, width)
+
+def parse_tesseract_tsv(tsv_text, page_number, method="tesseract_ocr"):
+    words, page_width = [], None
+    lines = tsv_text.splitlines()
+    for line in lines[1:]:
+        cols = line.split("\t", 11)
+        if len(cols) != 12:
+            continue
+        if cols[0] == "1":
+            page_width = float(cols[8])
+        elif cols[0] == "5" and cols[11].strip():
+            left, top, width, height = map(float, cols[6:10])
+            words.append((cols[11].strip(), left, top, left + width, top + height))
+    if not page_width:
+        return []
+    return _parse_positioned_words(words, page_number, method, page_width)
 
 def parse_page(text: str, page: int, method: str):
     rows=[]
@@ -44,10 +132,11 @@ def extract(pdf: Path, mode="hybrid", dpi=300, diagnostics: Path|None=None):
     if not match: raise ValueError("pdfinfo did not report page count")
     pages=int(match.group(1)); text_rows=[]; page_counts={}; errors={}
     if mode in ("text","hybrid"):
-        raw=subprocess.run(["pdftotext","-layout","-enc","UTF-8",str(pdf),"-"],check=True,capture_output=True,text=True,encoding="utf-8").stdout
-        for n,content in enumerate(raw.split("\f"),1):
+        raw=subprocess.run(["pdftotext","-bbox-layout","-enc","UTF-8",str(pdf),"-"],check=True,capture_output=True,text=True,encoding="utf-8").stdout
+        root=ET.fromstring(raw)
+        for n,page_node in enumerate(root.findall(".//page"),1):
             try:
-                got=parse_page(content,n,"pdftotext"); text_rows.extend(got); page_counts[str(n)]=len(got)
+                got=parse_bbox_page(page_node,n,"pdftotext"); text_rows.extend(got); page_counts[str(n)]=len(got)
             except ValueError as exc: errors[str(n)]=str(exc)
     ocr_rows=[]; ocr_pages=[]
     if mode=="ocr" or (mode=="hybrid" and len({r["unicode_codepoint"] for r in text_rows})<EXPECTED):
@@ -56,8 +145,8 @@ def extract(pdf: Path, mode="hybrid", dpi=300, diagnostics: Path|None=None):
                 prefix=Path(tmp)/f"page-{n:04d}"
                 try:
                     subprocess.run(["pdftoppm","-f",str(n),"-l",str(n),"-r",str(dpi),"-png","-singlefile",str(pdf),str(prefix)],check=True,capture_output=True)
-                    out=subprocess.run(["tesseract",str(prefix.with_suffix(".png")),"stdout","-l","chi_sim+eng","--psm","6"],check=True,capture_output=True,text=True,encoding="utf-8").stdout
-                    got=parse_page(out,n,"tesseract_ocr")
+                    out=subprocess.run(["tesseract",str(prefix.with_suffix(".png")),"stdout","-l","chi_sim+eng","--psm","6","tsv"],check=True,capture_output=True,text=True,encoding="utf-8").stdout
+                    got=parse_tesseract_tsv(out,n,"tesseract_ocr")
                     if got: ocr_rows.extend(got); ocr_pages.append(n)
                 except (ValueError,subprocess.CalledProcessError) as exc: errors.setdefault(str(n),f"OCR: {exc}")
     by_ucs={}; conflicts=[]; duplicate_text=[]

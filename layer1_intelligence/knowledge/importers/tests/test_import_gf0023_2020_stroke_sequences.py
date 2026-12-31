@@ -1,7 +1,28 @@
 import unittest
-from layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences import parse_page
+from layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences import parse_page, parse_bbox_page
 
 class GF0023HybridParserTests(unittest.TestCase):
+
+    def test_bbox_parser_separates_two_side_by_side_tables(self):
+        words = [
+            ("匕",10,10,20,20), ("2画",10,22,28,32), ("丿",150,10,160,20),
+            ("匕",150,22,160,32), ("3",150,40,158,50), ("5",170,40,178,50),
+            ("0013",350,40,380,50), ("05315",420,40,460,50),
+            ("人",510,10,520,20), ("2画",510,22,528,32), ("丿",650,10,660,20),
+            ("人",650,22,660,32), ("3",650,40,658,50), ("4",670,40,678,50),
+            ("0010",850,40,880,50), ("04EBA",920,40,960,50),
+        ]
+        xml = '<page width="1000" height="100"><flow><block><line>'
+        xml += ''.join(f'<word xMin="{x0}" yMin="{y0}" xMax="{x1}" yMax="{y1}">{text}</word>'
+                       for text,x0,y0,x1,y1 in words)
+        xml += '</line></block></flow></page>'
+        rows = parse_bbox_page(xml, 9)
+        self.assertEqual({r["glyph"] for r in rows}, {"匕", "人"})
+        self.assertEqual({r["unicode_codepoint"] for r in rows}, {"U+5315", "U+4EBA"})
+        by_glyph = {r["glyph"]: r["sequence_codes"] for r in rows}
+        self.assertEqual(by_glyph["匕"], [3, 5])
+        self.assertEqual(by_glyph["人"], [3, 4])
+
     def test_parenthesized_row(self):
         rows=parse_page("一（1画） 一（1） 0001 04E00",1,"pdftotext")
         self.assertEqual(rows[0]["sequence_codes"],[1])
