@@ -28,10 +28,10 @@
     ]
   },
   "local_dataset_status": {
-    "local_copy_retained": true,
-    "disposition": "attributed_research_transcription",
-    "coverage_note": "A curated 19-character project transcription is retained for research use. It is not the complete 8,105-character standard and must not be represented as full standard coverage.",
-    "scope_note": "The records transcribe the standard's five primary stroke-feature codes for selected characters; they do not encode all subordinate stroke subtypes or brush-performance instructions."
+    "local_copy_retained": false,
+    "disposition": "full_extraction_review_artifact_only_pending_human_review",
+    "coverage_note": "No 19-character transcription is retained as the dataset. The full 8,105-character standard is extracted by the GF0023 importer and emitted as a review artifact; canonical Layer-2 corpus enrichment is not applied or committed before human review.",
+    "scope_note": "The standard provides Kaishu stroke counts and sequences using five primary stroke-feature codes. The codes do not encode all subordinate stroke subtypes or brush-performance instructions."
   },
   "data_interpretation": {
     "code_map": {
@@ -52,8 +52,8 @@
   },
   "retrieval_and_review": {
     "retrieved_at": "2026-12-23",
-    "review_status": "reviewed_for_scope_and_source_identity",
-    "review_note": "Official source identity and declared scope have been checked. Individual character rows still require exact page/table/entry verification before transcription into local knowledge."
+    "review_status": "full_extraction_and_corpus_match_pending_ci_artifact_review",
+    "review_note": "Official source identity and declared 8,105-character scope are recorded. Automated extraction and exact matching to the canonical character corpus must pass, then the generated patch artifact remains pending human review. No canonical corpus records are modified by the workflow."
   },
   "copyright": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License; see the repository-root LICENSE file. This project metadata does not claim ownership of the referenced standard.",
   "derived_data_distribution_policy": {
