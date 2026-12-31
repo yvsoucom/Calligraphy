@@ -344,11 +344,11 @@ A focused branch-file audit located the following existing candidate inventories
 
 | Script | Stroke-realization catalogue | Component catalogue | Current evidence/review status |
 |---|---|---|---|
-| 楷书 | Stroke types are represented canonically in `taxonomy/stroke/work/stroke_types/kaishu.json`; the earlier v1.0 catalogue is archived | `taxonomy/supporting/script_catalogues/kaishu/kaishu_component_registry_v1.1.json`: candidate inventory | Candidate inventory; expert/exemplar review remains distinct from canonical concept status |
-| 行书 | `taxonomy/supporting/script_catalogues/xingshu/xingshu_stroke_realization_registry_v1.0.json` | `taxonomy/supporting/script_catalogues/xingshu/xingshu_component_registry_v1.0.json` | Transmitted Lanting Xu / Shenlong witness tradition; direct image annotation and practitioner review pending |
-| 草书 | `taxonomy/supporting/script_catalogues/caoshu/caoshu_stroke_realization_registry_v1.0.json` | `taxonomy/supporting/script_catalogues/caoshu/caoshu_component_registry_v1.0.json` | Huaisu 《自叙帖》 / 今草 model family; image annotation and practitioner review pending |
-| 隶书 | `taxonomy/supporting/script_catalogues/lishu/lishu_stroke_realization_registry_v1.0.json` | `taxonomy/supporting/script_catalogues/lishu/lishu_component_registry_v1.0.json` | 《曹全碑》 stele/rubbing witness; carved trace must not be treated as direct brush-motion evidence |
-| 篆书 | `taxonomy/supporting/script_catalogues/zhuanshu/zhuanshu_stroke_realization_registry_v1.0.json` | `taxonomy/supporting/script_catalogues/zhuanshu/zhuanshu_component_registry_v1.0.json` | 《石鼓文》 large-seal and Qin small-seal are explicitly separated; carved/cast/rubbing limitations recorded |
+| 楷书 | Stroke types are represented canonically in `taxonomy/stroke/work/stroke_types/kaishu.json`; the earlier v1.0 catalogue is archived | `taxonomy/character/work/script_catalogues/kaishu/kaishu_component_registry_v1.1.json`: candidate inventory | Candidate inventory; expert/exemplar review remains distinct from canonical concept status |
+| 行书 | `taxonomy/supporting/script_catalogues/xingshu/xingshu_stroke_realization_registry_v1.0.json` | `taxonomy/character/work/script_catalogues/xingshu/xingshu_component_registry_v1.0.json` | Transmitted Lanting Xu / Shenlong witness tradition; direct image annotation and practitioner review pending |
+| 草书 | `taxonomy/supporting/script_catalogues/caoshu/caoshu_stroke_realization_registry_v1.0.json` | `taxonomy/character/work/script_catalogues/caoshu/caoshu_component_registry_v1.0.json` | Huaisu 《自叙帖》 / 今草 model family; image annotation and practitioner review pending |
+| 隶书 | `taxonomy/supporting/script_catalogues/lishu/lishu_stroke_realization_registry_v1.0.json` | `taxonomy/character/work/script_catalogues/lishu/lishu_component_registry_v1.0.json` | 《曹全碑》 stele/rubbing witness; carved trace must not be treated as direct brush-motion evidence |
+| 篆书 | `taxonomy/supporting/script_catalogues/zhuanshu/zhuanshu_stroke_realization_registry_v1.0.json` | `taxonomy/character/work/script_catalogues/zhuanshu/zhuanshu_component_registry_v1.0.json` | 《石鼓文》 large-seal and Qin small-seal are explicitly separated; carved/cast/rubbing limitations recorded |
 
 The current supporting catalogues are stored outside the canonical 5×3 partitions. Their counts are catalogue-local and must not be confused with the 248 canonical concepts. They remain candidate/research records pending their own evidence and review gates.
 
@@ -476,3 +476,8 @@ Access date for these additional sources: 2026-12-22. Sources are paraphrased; n
 5. Reclassify existing brush vocabulary and `performance_focus` arrays as PERFORMANCE candidates; split observed ink appearance from inferred material/gesture causes.
 6. Define a source-witness alignment schema: collection/object ID, work/title, calligrapher/attribution, date/period, witness type (original/stele/cast/rubbing/copybook/facsimile), page/leaf/line/character coordinates, image URL, license/reuse status, retrieval date, image hash, annotation version and reviewer.
 7. Only after the above, prepare a candidate global `cwsr.work.*` inventory and alias map. Do not yet change the 59-symbol production registry or score pins.
+
+
+### GF 0014—2009 standard component inventory (2027-01-01)
+
+The 514-row GF 0014 candidate inventory is stored at `taxonomy/character/work/script_catalogues/gf0014/gf0014_component_registry_v1.0.json`. It is a national-standard component inventory, not a sixth calligraphy script and not a character-decomposition dataset. All 514 rows remain candidates pending row-level visual review; the 30 IDS forms are retained verbatim. Repeated glyph strings remain distinct by GF0014 sequence ID. No cross-script equivalence or character membership is inferred.

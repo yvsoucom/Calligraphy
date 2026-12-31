@@ -53,9 +53,40 @@
         },
         "expected_rows": 514,
         "expected_groups": 441,
-        "distinct_form_strings": 514,
+        "distinct_form_strings": 510,
         "unicode_forms": 484,
-        "ids_forms": 30
+        "ids_forms": 30,
+        "actual_unique_glyph_strings": 510,
+        "duplicate_glyph_sequences": [
+          {
+            "glyph": "丷",
+            "sequences": [
+              6,
+              70
+            ]
+          },
+          {
+            "glyph": "丁",
+            "sequences": [
+              80,
+              199
+            ]
+          },
+          {
+            "glyph": "⺈",
+            "sequences": [
+              89,
+              295
+            ]
+          },
+          {
+            "glyph": "𧘇",
+            "sequences": [
+              226,
+              441
+            ]
+          }
+        ]
       }
     }
   ],
@@ -12414,5 +12445,13 @@
         "transcription_source": "jon-gyt/zilin:data/sources/gf0014-2009/composants.tsv@ddf503f1602b0f9a1ec9a9572cd385ddb12757b"
       }
     }
-  ]
+  ],
+  "derived_data_distribution_policy": {
+    "project_policy_status": "approved_for_project_layer2_distribution_with_attribution",
+    "attribution_required": true,
+    "source_document_content_reproduced": false,
+    "legal_review_status": "not_assessed",
+    "decision_date": "2027-01-01",
+    "decision_note": "User-authorized project data-governance decision. This is not legal clearance and does not assert that the source document or third-party transcription is MIT-licensed."
+  }
 }

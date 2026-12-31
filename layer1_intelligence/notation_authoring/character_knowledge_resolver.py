@@ -196,11 +196,11 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
 def _load_component_registry(script_profile: str, repo_root: Path) -> dict[str, Any]:
     """Load a script-specific candidate vocabulary, never a glyph decomposition."""
     registry_files = {
-        "kaishu": "supporting/script_catalogues/kaishu/kaishu_component_registry_v1.1.json",
-        "xingshu": "supporting/script_catalogues/xingshu/xingshu_component_registry_v1.0.json",
-        "lishu": "supporting/script_catalogues/lishu/lishu_component_registry_v1.0.json",
-        "caoshu": "supporting/script_catalogues/caoshu/caoshu_component_registry_v1.0.json",
-        "zhuanshu": "supporting/script_catalogues/zhuanshu/zhuanshu_component_registry_v1.0.json",
+        "kaishu": "character/work/script_catalogues/kaishu/kaishu_component_registry_v1.1.json",
+        "xingshu": "character/work/script_catalogues/xingshu/xingshu_component_registry_v1.0.json",
+        "lishu": "character/work/script_catalogues/lishu/lishu_component_registry_v1.0.json",
+        "caoshu": "character/work/script_catalogues/caoshu/caoshu_component_registry_v1.0.json",
+        "zhuanshu": "character/work/script_catalogues/zhuanshu/zhuanshu_component_registry_v1.0.json",
     }
     filename = registry_files.get(script_profile)
     if not filename:

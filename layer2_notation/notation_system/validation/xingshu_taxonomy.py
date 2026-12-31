@@ -10,7 +10,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[3]
 TAXONOMY = ROOT / "layer2_notation/notation_system/taxonomy/supporting/script_catalogues/xingshu"
 STROKES = TAXONOMY / "xingshu_stroke_realization_registry_v1.0.json"
-COMPONENTS = TAXONOMY / "xingshu_component_registry_v1.0.json"
+COMPONENTS = ROOT / "layer2_notation/notation_system/taxonomy/character/work/script_catalogues/xingshu/xingshu_component_registry_v1.0.json"
 CHARACTERS = TAXONOMY / "xingshu_lanting_character_studies_v1.0.json"
 
 def _load(path: Path) -> dict[str, Any]:

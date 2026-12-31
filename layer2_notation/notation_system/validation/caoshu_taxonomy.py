@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 BASE=ROOT/"layer2_notation/notation_system/taxonomy/supporting/script_catalogues/caoshu"
-FILES={"strokes":BASE/"caoshu_stroke_realization_registry_v1.0.json","components":BASE/"caoshu_component_registry_v1.0.json","characters":BASE/"caoshu_exemplar_character_studies_v1.0.json"}
+FILES={"strokes":BASE/"caoshu_stroke_realization_registry_v1.0.json","components":ROOT/"layer2_notation/notation_system/taxonomy/character/work/script_catalogues/caoshu/caoshu_component_registry_v1.0.json","characters":BASE/"caoshu_exemplar_character_studies_v1.0.json"}
 def validate():
     data={k:json.loads(p.read_text(encoding="utf-8")) for k,p in FILES.items()}
     errors=[]

@@ -1,13 +1,13 @@
-Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root LICENSE file.
 
-# Supporting script catalogues
+# Supporting script research catalogues
 
-These are research catalogues associated with the five Chinese calligraphy script profiles. They are deliberately separate from the canonical 5×3 concept partitions.
+These directories retain script-specific research resources that are not character-component registries:
 
-- `kaishu/`, `xingshu/`, `caoshu/`, `lishu/`, `zhuanshu/` contain script-specific candidate component inventories, stroke-realization records and/or exemplar character studies.
-- Their IDs and records remain catalogue-local unless explicitly mapped and reviewed for canonical promotion.
-- Candidate membership does not establish that a component belongs to a particular character.
-- Exemplar and rubbing records do not by themselves establish original brush trajectory, pressure or timing.
-- Preserve each record's source, evidence, review status and limitations. Do not promote or merge records merely because names or glyphs look similar.
+- stroke-realization studies and records;
+- exemplar character studies and witness annotations;
+- source-specific observations about script models and their limitations.
 
-The active composer and character-knowledge resolver load only the selected script's component candidate registry from this directory. Validation utilities read the matching script-specific catalogues. The data remains supporting research, not a fourth taxonomy domain.
+The five script-specific component registries have moved to `taxonomy/character/work/script_catalogues/{kaishu,xingshu,caoshu,lishu,zhuanshu}/`. The GF 0014—2009 standard component inventory is stored separately under `taxonomy/character/work/script_catalogues/gf0014/`.
+
+Do not treat exemplar or rubbing records as direct evidence of original brush trajectory, pressure or timing. Preserve source, evidence, review status and limitations. These supporting resources are not canonical concept partitions.

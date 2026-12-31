@@ -67,7 +67,9 @@ RHYTHM and PERFORMANCE are each distributed across the applicable level director
 
 The five profiles (楷书、行书、草书、隶书、篆书) remain supporting WORK resources under `work/script_profiles/`; they do not form additional notation domains and are not canonical concept partitions. The Kaishu stroke-type concept partition is stored at `stroke/work/stroke_types/kaishu.json`.
 
-Script-specific research catalogues are kept outside the canonical 5×3 partitions under `supporting/script_catalogues/{kaishu,xingshu,caoshu,lishu,zhuanshu}/`. They contain candidate component vocabularies, stroke-realization records and exemplar character studies. They are supporting research inputs, not canonical concept partitions and not automatically approved semantic concepts. Their evidence and review status must be preserved.
+Script-specific component registries belong to the character WORK taxonomy under `character/work/script_catalogues/{kaishu,xingshu,caoshu,lishu,zhuanshu}/`. The GF 0014—2009 standard inventory is stored separately at `character/work/script_catalogues/gf0014/`; it is a standard-specific component inventory, not a sixth calligraphy script. All these records remain candidate research data, not automatically approved character decompositions or canonical 5×3 concepts. Their source evidence and review status must be preserved.
+
+Script-specific stroke-realization records and exemplar character studies remain under `supporting/script_catalogues/{kaishu,xingshu,caoshu,lishu,zhuanshu}/`; they are not component registries and remain supporting script research.
 
 Japanese Kanji and Korean Hangul resources are separated under `comparative/{japanese_kanji,korean_hangul}/`; they are comparative writing-system resources, not additional Chinese calligraphy script profiles.
 

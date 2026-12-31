@@ -52,3 +52,17 @@ python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequ
 ```
 
 Modes: `text`, `ocr`, `hybrid`. The dedicated workflow `.github/workflows/gf0023-2020-extraction.yml` runs unit tests and extraction on relevant pushes and supports manual dispatch. It uploads diagnostics only; the complete source-derived review package remains in the runner's temporary directory. It never writes Layer 2 or commits extracted table data. Redistribution permission for the source-derived table remains unverified.
+
+
+## GF 0014—2009 component inventory candidate importer
+
+The 514-row package `layer1_intelligence/knowledge/import_packages/gf0014_component_inventory_514_candidates_v1.json` is converted by `import_gf0014_component_registry.py` into the Layer-2 character WORK registry at `layer2_notation/notation_system/taxonomy/character/work/script_catalogues/gf0014/gf0014_component_registry_v1.0.json`.
+
+Run from the repository root:
+
+```bash
+python -m layer1_intelligence.knowledge.importers.import_gf0014_component_registry
+python -m layer1_intelligence.knowledge.importers.import_gf0014_component_registry --write
+```
+
+Dry-run is the default. The importer checks all 514 sequence IDs, the 441 group numbers, 484 Unicode forms, 30 IDS forms, source locators, candidate statuses and review flags. It preserves duplicate glyph strings as separate numbered records and does not create character decompositions or cross-script mappings. Persistent output is permitted only by the explicit derived-data distribution policy in the source package. Source-document rights remain unverified; the cited third-party transcription license is not stated; legal review is not assessed. This is a project data-governance decision, not legal clearance or an MIT licensing assertion.

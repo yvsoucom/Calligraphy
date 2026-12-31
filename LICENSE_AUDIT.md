@@ -54,3 +54,14 @@ This supersedes the prior addendum that named CHISE and CJKVI as active corpus i
 
 
 The current importer validates the downloaded upstream license texts against the expected Unicode License v3 and Yi Bai MIT attribution before proceeding. Full notices are retained in `THIRD_PARTY_NOTICES.md`.
+
+
+## 2027-01-01 addendum — GF 0014 candidate component registry distribution decision
+
+The user explicitly approved a project-specific policy to publish a structured Layer-2 candidate representation of the GF 0014—2009 component inventory with attribution. This decision applies only to the 514-row candidate component registry at `layer2_notation/notation_system/taxonomy/character/work/script_catalogues/gf0014/`.
+
+- The official GF 0014 source document's redistribution permission remains unverified. The third-party structured transcription cross-reference (`jon-gyt/zilin`, pinned commit `ddf503f1602b0f9a1ec9a9572cd385ddb12757b`) has no stated data license.
+- The Layer-2 registry preserves provenance and source locators, includes no PDF page images or extended source-document passages, and labels every row as a candidate requiring visual review. The 30 IDS forms are retained verbatim and are not reconstructed.
+- The project distribution policy requires attribution and records `legal_review_status: not_assessed`. It is not a legal opinion, not permission to redistribute the source PDF, and not a claim that the third-party transcription or generated data is MIT-licensed.
+- The 514 records are not character decompositions. No example-character membership, script allograph, cross-script equivalence or canonical taxonomy promotion is inferred.
+- This addendum supersedes the 2026-12-29 audit disposition only for the explicitly approved GF0014 candidate registry. Other removed GF-derived packages and source assets remain subject to the earlier audit.
