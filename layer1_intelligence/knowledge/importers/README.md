@@ -39,19 +39,29 @@ The importer never reads the legacy 17-character Li Bai sample or previous per-p
 Importer code is MIT. Unihan data retain Unicode License v3; Yi Bai IDS data retain Yi Bai's MIT license and copyright notice. The generated corpus is **not represented as wholly MIT-licensed**: every source retains its own license, attribution, and provenance in `manifests/corpus_manifest.json`. Do not replace the source-specific terms with the root repository MIT license.
 
 
-## GF 0023—2020 hybrid extraction
+## GF 0023—2020 full extraction and character-corpus review
 
-The official PDF is already checked into this repository under `layer1_intelligence/knowledge/sources/documents/gf0023_2020/`. The importer defaults to a text-first hybrid strategy: Poppler `pdftotext -layout` is used first; if the unique UCS coverage is incomplete, Tesseract (`chi_sim+eng`) OCR is run over all PDF pages to recover missing rows. Direct text rows take precedence. OCR-derived rows are marked `visual_review_required`; structural validation is not visual verification. Conflicts between text and OCR fail closed.
+The official PDF is checked into this repository under `layer1_intelligence/knowledge/sources/documents/gf0023_2020/`. The extraction importer uses Poppler positioned-text extraction first and Tesseract Simplified Chinese OCR as a fallback for pages/rows not recovered from the text layer. It validates all 8,105 unique UCS identities, glyph/UCS agreement, stroke counts and sequence lengths; text/OCR conflicts and incomplete coverage fail closed. OCR-derived rows are marked for visual review.
 
-Run locally with Poppler, Tesseract and Simplified Chinese language data installed:
+After extraction, `prepare_gf0023_character_corpus_review.py` matches every extracted character against the canonical Layer-2 corpus index and its exact-glyph form. It produces a review artifact containing a summary and per-shard proposed deltas. Each proposed claim retains the official-standard source reference, PDF page/table locator, extraction method, the five primary feature codes and explicit limitations. Every claim is pending human review; OCR rows additionally require visual verification.
+
+Run the two steps from the repository root:
 
 ```bash
 python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
   --mode hybrid \
+  --output build/gf0023_2020/full_extraction.json \
   --diagnostics build/gf0023_2020/extraction_diagnostics.json
+
+python -m layer1_intelligence.knowledge.importers.prepare_gf0023_character_corpus_review \
+  --extraction build/gf0023_2020/full_extraction.json \
+  --corpus-root layer2_notation/character_corpus \
+  --output-dir build/gf0023_2020/corpus_review
 ```
 
-Modes: `text`, `ocr`, `hybrid`. The dedicated workflow `.github/workflows/gf0023-2020-extraction.yml` runs unit tests and extraction on relevant pushes and supports manual dispatch. It uploads diagnostics only; the complete source-derived review package remains in the runner's temporary directory. It never writes Layer 2 or commits extracted table data. Redistribution permission for the source-derived table remains unverified.
+The dedicated workflow runs the full extraction and review-artifact build on relevant pushes to `research/three-layer-agi`; manual dispatch can run diagnostics only or the full extraction. It uploads the review package as a GitHub Actions artifact. **It never modifies canonical character shards, indexes or manifests, and it never commits or pushes extracted data.** Applying the reviewed deltas is a separate future operation requiring explicit approval.
+
+Source-document redistribution permission remains unverified, no license is asserted for source-derived records, and legal review remains unassessed. The five codes represent primary stroke-feature classes only; no detailed subordinate stroke subtype or brush-performance semantics are inferred.
 
 
 ## GF 0014—2009 component inventory candidate importer
