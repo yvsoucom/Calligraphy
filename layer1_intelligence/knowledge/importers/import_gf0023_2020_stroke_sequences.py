@@ -6,7 +6,7 @@ The official PDF is already checked into the repository. This tool only creates
 an external review package and diagnostics; it never writes Layer 2.
 """
 from __future__ import annotations
-import argparse, hashlib, json, re, subprocess, tempfile
+import argparse, hashlib, json, re, subprocess, tempfile, unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -56,12 +56,17 @@ def _parse_positioned_words(words, page, method, page_width, row_errors=None):
                 anchors.append((ucs_word["y_center"], ucs_word, serial))
         anchors.sort(key=lambda item: item[0])
         for i, (anchor_y, ucs_word, serial_word) in enumerate(anchors):
-            lower = ((anchors[i - 1][0] + anchor_y) / 2 if i else
-                     anchor_y - (anchors[1][0] - anchor_y) / 2 if len(anchors) > 1 else
-                     anchor_y - 40)
-            upper = ((anchor_y + anchors[i + 1][0]) / 2 if i + 1 < len(anchors) else
-                     anchor_y + (anchor_y - anchors[i - 1][0]) / 2 if i else
-                     anchor_y + 40)
+            if len(anchors) == 1:
+                # A single-entry table cell can be much taller than an ordinary
+                # row (the final GF0023 page contains a 36-stroke, multi-line
+                # sequence). The glyph-to-serial x interval still isolates its
+                # sequence column, so do not truncate it with an arbitrary y window.
+                lower, upper = float("-inf"), float("inf")
+            else:
+                lower = ((anchors[i - 1][0] + anchor_y) / 2 if i else
+                         anchor_y - (anchors[1][0] - anchor_y) / 2)
+                upper = ((anchor_y + anchors[i + 1][0]) / 2 if i + 1 < len(anchors) else
+                         anchor_y + (anchor_y - anchors[i - 1][0]) / 2)
             try:
                 ucs = ucs_word["text"].upper().zfill(4)
                 cp_value = int(ucs, 16)
@@ -70,7 +75,7 @@ def _parse_positioned_words(words, page, method, page_width, row_errors=None):
                     w for w in half
                     if w["x_center"] < serial_word["x_center"] - 80
                     and lower <= w["y_center"] <= upper
-                    and _CJK_WORD.fullmatch(w["text"])
+                    and _is_glyph_cell_word(w["text"])
                 ]
                 exact = [w for w in candidates
                          if len(w["text"]) == 1 and ord(w["text"]) == cp_value]
@@ -78,10 +83,10 @@ def _parse_positioned_words(words, page, method, page_width, row_errors=None):
                 if exact:
                     glyph_word = min(exact, key=lambda w: w["x_min"])
                 elif candidates:
-                    # Some PDF font ToUnicode maps return an unrelated BMP
-                    # character for an otherwise correctly positioned glyph.
-                    # The row's explicit UCS column is the identity authority;
-                    # retain the glyph cell's leftmost CJK word only as geometry.
+                    # PDF ToUnicode can map a glyph to an unrelated character
+                    # or a private-use codepoint. The explicit UCS column is
+                    # authoritative; this positioned glyph cell is only a
+                    # geometry anchor for count and sequence extraction.
                     glyph_word = min(candidates, key=lambda w: w["x_min"])
                 else:
                     raise ValueError(f"{cp}: missing glyph cell before UCS anchor on PDF page {page}")
