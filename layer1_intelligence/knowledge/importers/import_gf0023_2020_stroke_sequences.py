@@ -137,7 +137,7 @@ def parse_bbox_page(page_xml, page_number, method="pdftotext", row_errors=None):
              for w in page.iter() if w.tag.split("}")[-1].lower() == "word"]
     return _parse_positioned_words(words, page_number, method, width, row_errors)
 
-def parse_tesseract_tsv(tsv_text, page_number, method="tesseract_ocr"):
+def parse_tesseract_tsv(tsv_text, page_number, method="tesseract_ocr", row_errors=None):
     words, page_width = [], None
     lines = tsv_text.splitlines()
     for line in lines[1:]:
@@ -151,7 +151,7 @@ def parse_tesseract_tsv(tsv_text, page_number, method="tesseract_ocr"):
             words.append((cols[11].strip(), left, top, left + width, top + height))
     if not page_width:
         return []
-    return _parse_positioned_words(words, page_number, method, page_width)
+    return _parse_positioned_words(words, page_number, method, page_width, row_errors)
 
 def parse_page(text: str, page: int, method: str):
     rows=[]
@@ -280,6 +280,28 @@ def extract_sample(pdf: Path, sample_pages, output: Path | None = None):
     return report
 
 
+def expected_text_rows_for_page(page_number):
+    """Expected table density for the three fixed PDF table-layout sections."""
+    if 9 <= page_number <= 62:
+        return 26
+    if 63 <= page_number <= 445:
+        return 14
+    if 446 <= page_number <= 580:
+        return 10
+    return 0
+
+
+def select_ocr_pages(page_counts, page_errors, page_count):
+    """Select pages with any parse error or fewer rows than their layout permits."""
+    selected = []
+    for number in range(9, min(page_count, 580) + 1):
+        expected = expected_text_rows_for_page(number)
+        if number in page_errors or page_counts.get(str(number), 0) < expected:
+            selected.append(number)
+    if page_count > 580 and page_count in page_errors:
+        selected.append(page_count)
+    return selected
+
 def extract(pdf: Path, mode="hybrid", dpi=300, diagnostics: Path|None=None):
     if not pdf.is_file(): raise FileNotFoundError(pdf)
     digest=hashlib.sha256(pdf.read_bytes()).hexdigest()
@@ -302,18 +324,25 @@ def extract(pdf: Path, mode="hybrid", dpi=300, diagnostics: Path|None=None):
     if mode=="ocr" or (mode=="hybrid" and len({r["unicode_codepoint"] for r in text_rows})<EXPECTED):
         # OCR only table pages that yielded fewer than the normal 14 entries
         # or failed text parsing. This avoids re-OCRing all 581 pages.
-        ocr_targets = range(1,pages+1) if mode=="ocr" else [
-            n for n in range(9,pages+1) if page_counts.get(str(n),0)<14
-        ]
+        ocr_targets = range(1,pages+1) if mode=="ocr" else select_ocr_pages(
+            page_counts, {int(number): message for number, message in errors.items()}, pages
+        )
         with tempfile.TemporaryDirectory(prefix="gf0023-") as tmp:
             for n in ocr_targets:
                 prefix=Path(tmp)/f"page-{n:04d}"
                 try:
                     subprocess.run(["pdftoppm","-f",str(n),"-l",str(n),"-r",str(dpi),"-png","-singlefile",str(pdf),str(prefix)],check=True,capture_output=True)
                     out=subprocess.run(["tesseract",str(prefix.with_suffix(".png")),"stdout","-l","chi_sim+eng","--psm","6","tsv"],check=True,capture_output=True,text=True,encoding="utf-8").stdout
-                    got=parse_tesseract_tsv(out,n,"tesseract_ocr")
-                    if got: ocr_rows.extend(got); ocr_pages.append(n)
-                except (ValueError,subprocess.CalledProcessError) as exc: errors.setdefault(str(n),f"OCR: {exc}")
+                    ocr_row_errors=[]
+                    got=parse_tesseract_tsv(out,n,"tesseract_ocr",row_errors=ocr_row_errors)
+                    if got:
+                        ocr_rows.extend(got)
+                        ocr_pages.append(n)
+                    if ocr_row_errors:
+                        errors[str(n)] = (errors.get(str(n), "") + "; OCR row errors: " +
+                                          "; ".join(ocr_row_errors)).strip("; ")
+                except (ValueError,subprocess.CalledProcessError) as exc:
+                    errors[str(n)] = (errors.get(str(n), "") + f"; OCR: {exc}").strip("; ")
     by_ucs={}; conflicts=[]; duplicate_text=[]
     for row in text_rows:
         cp=row["unicode_codepoint"]
