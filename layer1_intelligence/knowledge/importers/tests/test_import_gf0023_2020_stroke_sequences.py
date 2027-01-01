@@ -1,5 +1,5 @@
 import unittest
-from layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences import parse_page, parse_bbox_page
+from layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences import (parse_page, parse_bbox_page, expected_text_rows_for_page, select_ocr_pages)
 
 class GF0023HybridParserTests(unittest.TestCase):
 
@@ -45,6 +45,13 @@ class GF0023HybridParserTests(unittest.TestCase):
         xml = '<doc xmlns="urn:test"><page width="1000" height="100"><word xMin="10" yMin="10" xMax="20" yMax="20">匕</word></page></doc>'
         self.assertEqual(parse_bbox_page(xml, 1), [])
 
+    def test_ocr_page_selection_uses_layout_density_and_row_errors(self):
+        counts = {"9": 25, "10": 26, "63": 13, "100": 14, "446": 9, "447": 10}
+        selected = select_ocr_pages(counts, {9: "glyph mismatch", 100: "row mismatch"}, 581)
+        self.assertEqual(selected, [9, 63, 100, 446])
+        self.assertEqual(expected_text_rows_for_page(9), 26)
+        self.assertEqual(expected_text_rows_for_page(100), 14)
+        self.assertEqual(expected_text_rows_for_page(446), 10)
     def test_parenthesized_row(self):
         rows=parse_page("一（1画） 一（1） 0001 04E00",1,"pdftotext")
         self.assertEqual(rows[0]["sequence_codes"],[1])
