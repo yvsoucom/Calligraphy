@@ -873,3 +873,12 @@ The user approved replacing the separate review-artifact-then-apply sequence wit
 - The character index should remain byte-for-byte unchanged if all 8,105 identities already exist; its full schema and cross-reference integrity must nevertheless be validated.
 - Commit generated corpus shards and manifest only after schema/provenance/integrity checks and the full regression suite pass.
 - Do not merge the temporary branch back to `research/three-layer-agi` without a separate explicit review/merge approval. Keep `master` untouched.
+
+
+## 2027-01-02 — GF 0023—2020 PDF extraction: sample-first parser correction
+
+The user approved testing representative pages before attempting the complete 8,105-entry extraction.
+
+The previous parser grouped words until the UCS token, but the PDF places the stroke-code digits lower in the same table cell and sometimes across multiple baselines. The OCR fallback reused the same defective row assembler. The parser now pairs serial/UCS anchors, derives row intervals from adjacent anchors, and collects the exact glyph, count and stroke-code digits by cell geometry. Split count tokens and multi-baseline sequences are supported. Glyph/UCS and count/sequence checks remain strict; OCR rows still require visual review.
+
+A bounded sample mode now extracts pages 9, 10, 11, 100, 300 and 580 only. A local prototype against the six-page Poppler diagnostics reconstructed 112 records (26, 26, 26, 14, 14 and 6), with exact glyph/UCS matches and stroke-count/sequence agreement. This is sample evidence only. The workflow is changed so pushes/default manual runs execute sample extraction only; full extraction and corpus integration require explicit manual integrate dispatch. No merge to research/three-layer-agi or master is authorized.

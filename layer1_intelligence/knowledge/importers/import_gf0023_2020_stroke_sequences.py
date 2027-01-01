@@ -29,57 +29,101 @@ _CJK_WORD = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 _COUNT_WORD = re.compile(r"(\d+)\s*画")
 
 def _parse_positioned_words(words, page, method, page_width):
+    """Reconstruct table rows from cell geometry, not PDF reading order."""
+    positioned = []
+    for word in words:
+        text, x0, y0, x1, y1 = word
+        positioned.append({
+            "text": text.strip(), "x_min": x0, "y_min": y0,
+            "x_max": x1, "y_max": y1,
+            "x_center": (x0 + x1) / 2, "y_center": (y0 + y1) / 2,
+        })
+
     rows = []
     half_width = page_width / 2
     for side in (0, 1):
-        start = side * half_width
-        end = (side + 1) * half_width
-        half = [w for w in words if start <= (w[1] + w[3]) / 2 < end]
-        half.sort(key=lambda w: (w[2], w[1]))
-        pending = []
-        for word in half:
-            pending.append(word)
-            token = word[0].strip().strip("()（）[]")
-            if not _UCS_WORD.fullmatch(token):
-                continue
-            record, pending = pending, []
-            ucs = token.upper().zfill(4)
+        start, end = side * half_width, (side + 1) * half_width
+        half = [w for w in positioned if start <= w["x_center"] < end]
+        anchors = []
+        for ucs_word in (w for w in half if _UCS_WORD.fullmatch(w["text"])):
+            serials = [
+                w for w in half
+                if _SERIAL_WORD.fullmatch(w["text"])
+                and 20 <= ucs_word["x_center"] - w["x_center"] <= 110
+                and abs(w["y_center"] - ucs_word["y_center"]) <= 2.5
+            ]
+            if serials:
+                serial = min(serials, key=lambda w: ucs_word["x_center"] - w["x_center"])
+                anchors.append((ucs_word["y_center"], ucs_word, serial))
+
+        anchors.sort(key=lambda item: item[0])
+        for i, (anchor_y, ucs_word, serial_word) in enumerate(anchors):
+            lower = ((anchors[i - 1][0] + anchor_y) / 2 if i else
+                     anchor_y - (anchors[1][0] - anchor_y) / 2 if len(anchors) > 1 else
+                     anchor_y - 40)
+            upper = ((anchor_y + anchors[i + 1][0]) / 2 if i + 1 < len(anchors) else
+                     anchor_y + (anchor_y - anchors[i - 1][0]) / 2 if i else
+                     anchor_y + 40)
+            ucs = ucs_word["text"].upper().zfill(4)
             cp_value = int(ucs, 16)
-            cp = f"U+{cp_value:04X}"
-            serial_words = [w for w in record[:-1] if _SERIAL_WORD.fullmatch(w[0].strip())]
-            if not serial_words:
+            cp = f"\${cp_value:04X}"
+
+            candidates = [
+                w for w in half
+                if w["x_center"] < serial_word["x_center"] - 80
+                and lower <= w["y_center"] <= upper
+                and _CJK_WORD.fullmatch(w["text"])
+            ]
+            exact = [w for w in candidates
+                     if len(w["text"]) == 1 and ord(w["text"]) == cp_value]
+            if not exact:
+                nearby = min(candidates, key=lambda w: abs(w["y_center"] - anchor_y), default=None)
+                if nearby:
+                    raise ValueError(
+                        f"{cp}: glyph/UCS mismatch {nearby['text']!r} on PDF page {page}"
+                    )
                 continue
-            serial_word = serial_words[-1]
-            joined = " ".join(w[0] for w in record)
-            count_match = _COUNT_WORD.search(joined)
+            glyph_word = min(exact, key=lambda w: abs(w["y_center"] - anchor_y))
+
+            count_tokens = sorted([
+                w for w in half
+                if glyph_word["x_min"] - 8 <= w["x_center"] <= glyph_word["x_max"] + 8
+                and lower <= w["y_center"] <= upper
+                and (w["text"].isdigit() or w["text"] == "画"
+                     or re.fullmatch(r"\d+画", w["text"]))
+            ], key=lambda w: w["x_min"])
+            count_match = re.search(r"(\d+)画", "".join(w["text"] for w in count_tokens))
             if not count_match:
-                continue
+                raise ValueError(f"{cp}: missing stroke count on PDF page {page}")
             count = int(count_match.group(1))
-            count_words = [w for w in record if "画" in w[0]]
-            count_y = count_words[-1][2] if count_words else record[0][2]
-            record_left = min(w[1] for w in record)
-            sequence_x = record_left + half_width * 0.15
-            glyph_words = [(abs(w[2] - count_y), w[1], _CJK_WORD.search(w[0]).group(0))
-                           for w in record[:-1]
-                           if w[1] < sequence_x and _CJK_WORD.fullmatch(w[0].strip())]
-            if not glyph_words:
-                continue
-            glyph = min(glyph_words)[2]
-            codes = [int(w[0].strip()) for w in record[:-1]
-                     if w[1] >= sequence_x and w[1] < serial_word[1]
-                     and w[0].strip() in {"1", "2", "3", "4", "5"}]
-            if ord(glyph) != cp_value:
-                raise ValueError(f"{cp}: glyph/UCS mismatch {glyph!r} on PDF page {page}")
+
+            code_words = sorted([
+                w for w in half
+                if lower <= w["y_center"] <= upper
+                and w["x_center"] > glyph_word["x_max"] + 5
+                and w["x_center"] < serial_word["x_min"] - 5
+                and w["text"] in {"1", "2", "3", "4", "5"}
+            ], key=lambda w: (w["y_center"], w["x_min"]))
+            codes = [int(w["text"]) for w in code_words]
             if not codes:
                 raise ValueError(f"{cp}: missing stroke sequence on PDF page {page}")
             if len(codes) != count:
-                raise ValueError(f"{cp}: count {count} != sequence length {len(codes)} on page {page}")
-            rows.append({"glyph": glyph, "unicode_codepoint": cp, "stroke_count": count,
-                "sequence_codes": codes, "primary_feature_names_zh": [NAMES[x] for x in codes],
+                raise ValueError(
+                    f"{cp}: count {count} != sequence length {len(codes)} on page {page}"
+                )
+            rows.append({
+                "glyph": glyph_word["text"], "unicode_codepoint": cp,
+                "stroke_count": count, "sequence_codes": codes,
+                "primary_feature_names_zh": [NAMES[x] for x in codes],
                 "primary_feature_sequence": [EN[x] for x in codes],
-                "standard_table_serial": serial_word[0].strip(), "pdf_page": page,
-                "extraction_method": method, "visual_review_required": method == "tesseract_ocr",
-                "source_locator": f"GF 0023—2020, PDF page {page}, UCS {ucs}, table serial {serial_word[0].strip()}"})
+                "standard_table_serial": serial_word["text"],
+                "pdf_page": page, "extraction_method": method,
+                "visual_review_required": method == "tesseract_ocr",
+                "source_locator": (
+                    f"GF 0023—2020, PDF page {page}, UCS {ucs}, "
+                    f"table serial {serial_word['text']}"
+                ),
+            })
     return rows
 
 def parse_bbox_page(page_xml, page_number, method="pdftotext"):
@@ -194,6 +238,49 @@ def export_page_diagnostics(pdf: Path, pages, output_dir: Path, dpi=150):
     )
     return summary
 
+def extract_sample(pdf: Path, sample_pages, output: Path | None = None):
+    """Run bounded Poppler extraction on representative pages only."""
+    if not pdf.is_file():
+        raise FileNotFoundError(pdf)
+    info = subprocess.run(["pdfinfo", str(pdf)], check=True,
+                          capture_output=True, text=True).stdout
+    match = re.search(r"^Pages:\s+(\d+)", info, re.M)
+    if not match:
+        raise ValueError("pdfinfo did not report page count")
+    page_count = int(match.group(1))
+    selected = sorted(set(int(n) for n in sample_pages))
+    if not selected or any(n < 1 or n > page_count for n in selected):
+        raise ValueError(f"sample pages must be between 1 and {page_count}")
+    page_results, all_rows = [], []
+    for number in selected:
+        raw = subprocess.run(
+            ["pdftotext", "-f", str(number), "-l", str(number),
+             "-bbox-layout", "-enc", "UTF-8", str(pdf), "-"],
+            check=True, capture_output=True, text=True, encoding="utf-8",
+        ).stdout
+        got = parse_bbox_page(raw, number, "pdftotext")
+        page_results.append({"page": number, "records": len(got)})
+        all_rows.extend(got)
+    codepoints = [row["unicode_codepoint"] for row in all_rows]
+    duplicates = sorted({cp for cp in codepoints if codepoints.count(cp) > 1})
+    if duplicates:
+        raise ValueError(f"duplicate sample UCS identities: {duplicates[:20]}")
+    if not all_rows:
+        raise ValueError("sample extraction produced zero records")
+    report = {
+        "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
+        "pdf_pages": page_count, "method": "pdftotext_bbox_layout",
+        "sample_pages": selected, "page_results": page_results,
+        "sample_records": len(all_rows), "unique_ucs": len(set(codepoints)),
+        "validation_status": "sample_passed", "records": all_rows,
+    }
+    if output:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+                          encoding="utf-8")
+    return report
+
+
 def extract(pdf: Path, mode="hybrid", dpi=300, diagnostics: Path|None=None):
     if not pdf.is_file(): raise FileNotFoundError(pdf)
     digest=hashlib.sha256(pdf.read_bytes()).hexdigest()
@@ -267,6 +354,9 @@ def main():
     p.add_argument("--output",type=Path,default=OUTPUT); p.add_argument("--mode",choices=("text","ocr","hybrid"),default="hybrid")
     p.add_argument("--ocr-dpi",type=int,default=300); p.add_argument("--diagnostics",type=Path)
     p.add_argument("--diagnostic-only",action="store_true")
+    p.add_argument("--sample-only",action="store_true")
+    p.add_argument("--sample-pages",default="9,10,11,100,300,580")
+    p.add_argument("--sample-output",type=Path,default=Path("build/gf0023_2020/sample_extraction.json"))
     p.add_argument("--diagnostic-pages",default="9,10,11,100,300,580")
     p.add_argument("--diagnostic-dir",type=Path,default=Path("build/gf0023_2020/page_diagnostics"))
     a=p.parse_args()
@@ -274,6 +364,11 @@ def main():
         pages=[int(value.strip()) for value in a.diagnostic_pages.split(",") if value.strip()]
         report=export_page_diagnostics(a.pdf,pages,a.diagnostic_dir,150)
         print(json.dumps(report,ensure_ascii=False,indent=2))
+        return 0
+    if a.sample_only:
+        pages=[int(value.strip()) for value in a.sample_pages.split(",") if value.strip()]
+        report=extract_sample(a.pdf,pages,a.sample_output)
+        print(json.dumps({k:v for k,v in report.items() if k != "records"},ensure_ascii=False,indent=2))
         return 0
     package=extract(a.pdf,a.mode,a.ocr_dpi,a.diagnostics)
     a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(package,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

@@ -24,6 +24,23 @@ class GF0023HybridParserTests(unittest.TestCase):
         self.assertEqual(by_glyph["人"], [3, 4])
 
 
+    def test_bbox_parser_collects_sequence_codes_below_ucs_anchor(self):
+        words = [
+            ("一", 90, 150, 110, 170), ("1画", 90, 175, 112, 185),
+            ("1", 123, 175, 128, 185), ("0001", 232, 163, 251, 174),
+            ("04E00", 263, 163, 287, 174),
+        ]
+        xml = '<page width="595" height="842"><flow><block><line>'
+        xml += ''.join(
+            f'<word xMin="{x0}" yMin="{y0}" xMax="{x1}" yMax="{y1}">{text}</word>'
+            for text, x0, y0, x1, y1 in words
+        )
+        xml += '</line></block></flow></page>'
+        rows = parse_bbox_page(xml, 9)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["glyph"], "一")
+        self.assertEqual(rows[0]["sequence_codes"], [1])
+
     def test_bbox_parser_accepts_xml_namespace(self):
         xml = '<doc xmlns="urn:test"><page width="1000" height="100"><word xMin="10" yMin="10" xMax="20" yMax="20">匕</word></page></doc>'
         self.assertEqual(parse_bbox_page(xml, 1), [])
