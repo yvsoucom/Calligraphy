@@ -104,7 +104,7 @@ class GF0023HybridParserTests(unittest.TestCase):
 
     def test_bbox_parser_recognizes_private_use_glyph_cell_from_ucs(self):
         words = [
-            ("\\ue82a", 10, 10, 20, 20), ("2画", 10, 22, 28, 32),
+            ("\ue82a", 10, 10, 20, 20), ("2画", 10, 22, 28, 32),
             ("1", 30, 40, 35, 50), ("2", 40, 60, 45, 70),
             ("0001", 120, 40, 150, 50), ("039D0", 180, 40, 220, 50),
         ]
