@@ -46,7 +46,16 @@ class GF0023HybridParserTests(unittest.TestCase):
         self.assertEqual(parse_bbox_page(xml, 1), [])
 
     def test_ocr_page_selection_uses_layout_density_and_row_errors(self):
-        counts = {"9": 25, "10": 26, "63": 13, "100": 14, "446": 9, "447": 10}
+        # Model a complete text-layer scan: unaffected pages meet their
+        # layout-specific expected density; only these fixtures are deficient
+        # or explicitly flagged for row errors.
+        counts = {
+            str(page): expected_text_rows_for_page(page)
+            for page in range(9, 581)
+        }
+        counts.update({
+            "9": 25, "10": 26, "63": 13, "100": 14, "446": 9, "447": 10,
+        })
         selected = select_ocr_pages(counts, {9: "glyph mismatch", 100: "row mismatch"}, 581)
         self.assertEqual(selected, [9, 63, 100, 446])
         self.assertEqual(expected_text_rows_for_page(9), 26)
