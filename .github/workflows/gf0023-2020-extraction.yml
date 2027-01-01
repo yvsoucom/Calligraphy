@@ -1,6 +1,6 @@
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
-name: GF 0023-2020 extraction and corpus integration
+name: GF 0023-2020 full extraction and corpus integration
 on:
   push:
     branches: [integration/gf0023-corpus]
@@ -18,27 +18,27 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: Run diagnostics only or integrate the complete GF0023 dataset
+        description: Run diagnostics, sample extraction, or full extraction and corpus integration
         type: choice
         options: [diagnostics, sample, integrate]
-        default: sample
+        default: integrate
         required: true
       mode:
-        description: Extraction strategy for the full standard (used only for integrate)
+        description: Extraction strategy for the complete standard
         type: choice
         options: [hybrid, text, ocr]
-        default: hybrid
+        default: text
         required: true
 permissions:
   contents: write
 concurrency:
   group: gf0023-integration-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   extract-and-integrate:
     if: github.ref == 'refs/heads/integration/gf0023-corpus' && github.actor != 'github-actions[bot]' && github.ref_name == 'integration/gf0023-corpus'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,14 +60,14 @@ jobs:
             layer1_intelligence.knowledge.importers.tests.test_prepare_gf0023_character_corpus_review \
             layer1_intelligence.knowledge.importers.tests.test_apply_gf0023_character_corpus -v
       - name: Export representative PDF page diagnostics
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'diagnostics')
+        if: github.event_name == 'workflow_dispatch' && inputs.task == 'diagnostics'
         run: |
           python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
             --diagnostic-only \
             --diagnostic-pages "9,10,11,100,300,580" \
             --diagnostic-dir build/gf0023_2020/page_diagnostics
       - name: Sample PDF text extraction on representative pages
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'sample')
+        if: github.event_name == 'workflow_dispatch' && inputs.task == 'sample'
         run: |
           mkdir -p build/gf0023_2020
           python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
@@ -75,10 +75,10 @@ jobs:
             --sample-pages "9,10,11,100,300,580" \
             --sample-output build/gf0023_2020/sample_extraction.json
       - name: Extract and validate all 8,105 standard entries
-        if: github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'integrate')
         shell: bash
         env:
-          MODE: ${{ inputs.mode || 'hybrid' }}
+          MODE: ${{ inputs.mode || 'text' }}
         run: |
           mkdir -p build/gf0023_2020
           python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
@@ -86,29 +86,29 @@ jobs:
             --output "$RUNNER_TEMP/gf0023_2020_full_extraction.json" \
             --diagnostics build/gf0023_2020/extraction_diagnostics.json
       - name: Build canonical corpus review package
-        if: github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'integrate')
         run: |
           python -m layer1_intelligence.knowledge.importers.prepare_gf0023_character_corpus_review \
             --extraction "$RUNNER_TEMP/gf0023_2020_full_extraction.json" \
             --corpus-root layer2_notation/character_corpus \
             --output-dir build/gf0023_2020/corpus_review
       - name: Apply GF0023 claims and validate canonical corpus
-        if: github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'integrate')
         run: |
           PYTHONPATH=. python -m layer1_intelligence.knowledge.importers.apply_gf0023_character_corpus \
             --review-dir build/gf0023_2020/corpus_review \
             --corpus-root layer2_notation/character_corpus
       - name: Run full repository regression suite
-        if: github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'integrate')
         run: |
           PYTHONPATH=. python -m unittest discover -s tests -v
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
       - name: Check patch formatting
-        if: github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'integrate')
         run: git diff --check
       - name: Commit integrated GF0023 corpus on this branch
-        if: github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'integrate')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -123,7 +123,7 @@ jobs:
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
       - name: Upload extraction and integration audit artifact
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'
+        if: always() && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'))
         uses: actions/upload-artifact@v4
         with:
           name: gf0023-2020-corpus-integration-${{ github.run_id }}
@@ -131,7 +131,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - name: Upload sample extraction report
-        if: always() && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'sample'))
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.task == 'sample'
         uses: actions/upload-artifact@v4
         with:
           name: gf0023-2020-sample-extraction-${{ github.run_id }}
