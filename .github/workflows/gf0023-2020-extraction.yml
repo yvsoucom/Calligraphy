@@ -93,22 +93,22 @@ jobs:
             --corpus-root layer2_notation/character_corpus \
             --output-dir build/gf0023_2020/corpus_review
       - name: Apply GF0023 claims and validate canonical corpus
-        if: github.event_name == 'push' || inputs.task == 'integrate'
+        if: github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'
         run: |
           PYTHONPATH=. python -m layer1_intelligence.knowledge.importers.apply_gf0023_character_corpus \
             --review-dir build/gf0023_2020/corpus_review \
             --corpus-root layer2_notation/character_corpus
       - name: Run full repository regression suite
-        if: github.event_name == 'push' || inputs.task == 'integrate'
+        if: github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'
         run: |
           PYTHONPATH=. python -m unittest discover -s tests -v
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
       - name: Check patch formatting
-        if: github.event_name == 'push' || inputs.task == 'integrate'
+        if: github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'
         run: git diff --check
       - name: Commit integrated GF0023 corpus on this branch
-        if: github.event_name == 'push' || inputs.task == 'integrate'
+        if: github.event_name == 'workflow_dispatch' && inputs.task == 'integrate'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
