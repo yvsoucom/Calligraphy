@@ -83,7 +83,7 @@ def _parse_positioned_words(words, page, method, page_width):
                         f"{cp}: glyph/UCS mismatch {nearby['text']!r} on PDF page {page}"
                     )
                 continue
-            glyph_word = min(exact, key=lambda w: abs(w["y_center"] - anchor_y))
+            glyph_word = min(exact, key=lambda w: w["x_min"])
 
             count_tokens = sorted([
                 w for w in half
