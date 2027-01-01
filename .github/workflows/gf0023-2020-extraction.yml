@@ -27,7 +27,7 @@ on:
         description: Extraction strategy for the complete standard
         type: choice
         options: [hybrid, text, ocr]
-        default: text
+        default: hybrid
         required: true
 permissions:
   contents: write
@@ -78,7 +78,7 @@ jobs:
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'integrate')
         shell: bash
         env:
-          MODE: ${{ inputs.mode || 'text' }}
+          MODE: ${{ inputs.mode || 'hybrid' }}
         run: |
           mkdir -p build/gf0023_2020
           python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
