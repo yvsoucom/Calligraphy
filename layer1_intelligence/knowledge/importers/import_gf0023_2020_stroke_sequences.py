@@ -29,7 +29,7 @@ _CJK_WORD = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 _COUNT_WORD = re.compile(r"(\d+)\s*画")
 
 def _parse_positioned_words(words, page, method, page_width, row_errors=None):
-    """Reconstruct table rows from cell geometry, not PDF reading order."""
+    """Reconstruct table rows; isolate malformed rows without losing page siblings."""
     positioned = []
     for word in words:
         text, x0, y0, x1, y1 = word
@@ -38,7 +38,6 @@ def _parse_positioned_words(words, page, method, page_width, row_errors=None):
             "x_max": x1, "y_max": y1,
             "x_center": (x0 + x1) / 2, "y_center": (y0 + y1) / 2,
         })
-
     rows = []
     half_width = page_width / 2
     for side in (0, 1):
@@ -55,7 +54,6 @@ def _parse_positioned_words(words, page, method, page_width, row_errors=None):
             if serials:
                 serial = min(serials, key=lambda w: ucs_word["x_center"] - w["x_center"])
                 anchors.append((ucs_word["y_center"], ucs_word, serial))
-
         anchors.sort(key=lambda item: item[0])
         for i, (anchor_y, ucs_word, serial_word) in enumerate(anchors):
             lower = ((anchors[i - 1][0] + anchor_y) / 2 if i else
@@ -64,67 +62,69 @@ def _parse_positioned_words(words, page, method, page_width, row_errors=None):
             upper = ((anchor_y + anchors[i + 1][0]) / 2 if i + 1 < len(anchors) else
                      anchor_y + (anchor_y - anchors[i - 1][0]) / 2 if i else
                      anchor_y + 40)
-            try:\n                ucs = ucs_word["text"].upper().zfill(4)
-            cp_value = int(ucs, 16)
-            cp = "U+" + format(cp_value, "04X")
-
-            candidates = [
-                w for w in half
-                if w["x_center"] < serial_word["x_center"] - 80
-                and lower <= w["y_center"] <= upper
-                and _CJK_WORD.fullmatch(w["text"])
-            ]
-            exact = [w for w in candidates
-                     if len(w["text"]) == 1 and ord(w["text"]) == cp_value]
-            if not exact:
-                nearby = min(candidates, key=lambda w: abs(w["y_center"] - anchor_y), default=None)
-                if nearby:
+            try:
+                ucs = ucs_word["text"].upper().zfill(4)
+                cp_value = int(ucs, 16)
+                cp = "U+" + format(cp_value, "04X")
+                candidates = [
+                    w for w in half
+                    if w["x_center"] < serial_word["x_center"] - 80
+                    and lower <= w["y_center"] <= upper
+                    and _CJK_WORD.fullmatch(w["text"])
+                ]
+                exact = [w for w in candidates
+                         if len(w["text"]) == 1 and ord(w["text"]) == cp_value]
+                if not exact:
+                    nearby = min(candidates, key=lambda w: abs(w["y_center"] - anchor_y), default=None)
+                    if nearby:
+                        raise ValueError(
+                            f"{cp}: glyph/UCS mismatch {nearby['text']!r} on PDF page {page}"
+                        )
+                    continue
+                glyph_word = min(exact, key=lambda w: w["x_min"])
+                count_tokens = sorted([
+                    w for w in half
+                    if glyph_word["x_min"] - 8 <= w["x_center"] <= glyph_word["x_max"] + 8
+                    and lower <= w["y_center"] <= upper
+                    and (w["text"].isdigit() or w["text"] == "画"
+                         or re.fullmatch(r"\d+画", w["text"]))
+                ], key=lambda w: w["x_min"])
+                count_match = re.search(r"(\d+)画", "".join(w["text"] for w in count_tokens))
+                if not count_match:
+                    raise ValueError(f"{cp}: missing stroke count on PDF page {page}")
+                count = int(count_match.group(1))
+                code_words = sorted([
+                    w for w in half
+                    if lower <= w["y_center"] <= upper
+                    and w["x_center"] > glyph_word["x_max"] + 5
+                    and w["x_center"] < serial_word["x_min"] - 5
+                    and w["text"] in {"1", "2", "3", "4", "5"}
+                ], key=lambda w: (w["y_center"], w["x_min"]))
+                codes = [int(w["text"]) for w in code_words]
+                if not codes:
+                    raise ValueError(f"{cp}: missing stroke sequence on PDF page {page}")
+                if len(codes) != count:
                     raise ValueError(
-                        f"{cp}: glyph/UCS mismatch {nearby['text']!r} on PDF page {page}"
+                        f"{cp}: count {count} != sequence length {len(codes)} on page {page}"
                     )
-                continue
-            glyph_word = min(exact, key=lambda w: w["x_min"])
-
-            count_tokens = sorted([
-                w for w in half
-                if glyph_word["x_min"] - 8 <= w["x_center"] <= glyph_word["x_max"] + 8
-                and lower <= w["y_center"] <= upper
-                and (w["text"].isdigit() or w["text"] == "画"
-                     or re.fullmatch(r"\d+画", w["text"]))
-            ], key=lambda w: w["x_min"])
-            count_match = re.search(r"(\d+)画", "".join(w["text"] for w in count_tokens))
-            if not count_match:
-                raise ValueError(f"{cp}: missing stroke count on PDF page {page}")
-            count = int(count_match.group(1))
-
-            code_words = sorted([
-                w for w in half
-                if lower <= w["y_center"] <= upper
-                and w["x_center"] > glyph_word["x_max"] + 5
-                and w["x_center"] < serial_word["x_min"] - 5
-                and w["text"] in {"1", "2", "3", "4", "5"}
-            ], key=lambda w: (w["y_center"], w["x_min"]))
-            codes = [int(w["text"]) for w in code_words]
-            if not codes:
-                raise ValueError(f"{cp}: missing stroke sequence on PDF page {page}")
-            if len(codes) != count:
-                raise ValueError(
-                    f"{cp}: count {count} != sequence length {len(codes)} on page {page}"
-                )
-            rows.append({
-                "glyph": glyph_word["text"], "unicode_codepoint": cp,
-                "stroke_count": count, "sequence_codes": codes,
-                "primary_feature_names_zh": [NAMES[x] for x in codes],
-                "primary_feature_sequence": [EN[x] for x in codes],
-                "standard_table_serial": serial_word["text"],
-                "pdf_page": page, "extraction_method": method,
-                "visual_review_required": method == "tesseract_ocr",
-                "source_locator": (
-                    f"GF 0023—2020, PDF page {page}, UCS {ucs}, "
-                    f"table serial {serial_word['text']}"
-                ),
-            })\n            except ValueError as exc:\n                if row_errors is None:\n                    raise\n                row_errors.append(str(exc))\n    return rows
-
+                rows.append({
+                    "glyph": glyph_word["text"], "unicode_codepoint": cp,
+                    "stroke_count": count, "sequence_codes": codes,
+                    "primary_feature_names_zh": [NAMES[x] for x in codes],
+                    "primary_feature_sequence": [EN[x] for x in codes],
+                    "standard_table_serial": serial_word["text"],
+                    "pdf_page": page, "extraction_method": method,
+                    "visual_review_required": method == "tesseract_ocr",
+                    "source_locator": (
+                        f"GF 0023—2020, PDF page {page}, UCS {ucs}, "
+                        f"table serial {serial_word['text']}"
+                    ),
+                })
+            except ValueError as exc:
+                if row_errors is None:
+                    raise
+                row_errors.append(str(exc))
+    return rows
 def parse_bbox_page(page_xml, page_number, method="pdftotext", row_errors=None):
     node = ET.fromstring(page_xml) if isinstance(page_xml, (str, bytes)) else page_xml
     page = node if node.tag.split("}")[-1].lower() == "page" else next(
