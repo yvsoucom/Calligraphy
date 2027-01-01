@@ -38291,7 +38291,114 @@
               "source_url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
             }
           ],
-          "status": "candidate"
+          "status": "candidate",
+          "stroke_order_claims": [
+            {
+              "claim_id": "gf0023-2020-stroke-order-U+2C029",
+              "claim_type": "standardized_primary_stroke_feature_sequence",
+              "extraction": {
+                "method": "pdftotext",
+                "pdf_page": 79,
+                "standard_table_serial": "6671",
+                "visual_review_required": false
+              },
+              "predicate": "WORK:character_form.stroke_order",
+              "representation_limitations": [
+                "Codes 1–5 identify only the standard's five primary stroke-feature classes.",
+                "They do not identify every subordinate stroke subtype or compound-stroke structure.",
+                "No brush pressure, speed, angle, trajectory or calligrapher-specific gesture is inferred.",
+                "The standard's scope is its standardized simplified-Chinese character forms; it does not establish historical or calligraphic variants."
+              ],
+              "review": {
+                "checks": [
+                  "Confirm the exact printed glyph and UCS identity.",
+                  "Confirm the printed stroke count and every primary feature code.",
+                  "Confirm the source page and table-row locator."
+                ],
+                "review_required": true,
+                "status": "pending_human_review",
+                "visual_review_required": false
+              },
+              "sequence": [
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 1,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 2,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 3,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 4,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 5,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 6,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 7,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 8,
+                  "primary_feature_code": 2
+                }
+              ],
+              "source_ref": {
+                "content_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+                "document_id": "gf0023_2020_official_pdf",
+                "locator": "GF 0023—2020, PDF page 79, UCS 2C029, table serial 6671",
+                "notes": "GF 0023—2020 standard-derived primary stroke-feature sequence. The five numeric codes are not detailed stroke subtypes. Source-document redistribution permission is not verified; this record is retained in a review artifact pending human review.",
+                "role": "standard",
+                "schema_id": "cwsr.source_reference",
+                "schema_version": "1.0.0",
+                "source_id": "moe_gf0023_2020",
+                "source_ref_id": "src-moe_gf0023_2020-U+2C029",
+                "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "standard": {
+                "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+                "source_id": "moe_gf0023_2020",
+                "standard_number": "GF 0023—2020",
+                "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+                "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "stroke_count": 8,
+              "subject": {
+                "character_form": "GF 0023—2020 standardized simplified-Chinese form",
+                "glyph": "𬀩",
+                "jurisdiction": "Mainland China",
+                "language": "zh-Hans",
+                "script_profile": "kaishu",
+                "unicode_codepoint": "U+2C029"
+              }
+            }
+          ]
         }
       ],
       "identity": {
@@ -38549,7 +38656,114 @@
               "source_url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
             }
           ],
-          "status": "candidate"
+          "status": "candidate",
+          "stroke_order_claims": [
+            {
+              "claim_id": "gf0023-2020-stroke-order-U+2C02A",
+              "claim_type": "standardized_primary_stroke_feature_sequence",
+              "extraction": {
+                "method": "pdftotext",
+                "pdf_page": 80,
+                "standard_table_serial": "6672",
+                "visual_review_required": false
+              },
+              "predicate": "WORK:character_form.stroke_order",
+              "representation_limitations": [
+                "Codes 1–5 identify only the standard's five primary stroke-feature classes.",
+                "They do not identify every subordinate stroke subtype or compound-stroke structure.",
+                "No brush pressure, speed, angle, trajectory or calligrapher-specific gesture is inferred.",
+                "The standard's scope is its standardized simplified-Chinese character forms; it does not establish historical or calligraphic variants."
+              ],
+              "review": {
+                "checks": [
+                  "Confirm the exact printed glyph and UCS identity.",
+                  "Confirm the printed stroke count and every primary feature code.",
+                  "Confirm the source page and table-row locator."
+                ],
+                "review_required": true,
+                "status": "pending_human_review",
+                "visual_review_required": false
+              },
+              "sequence": [
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 1,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 2,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 3,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 4,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 5,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 6,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 7,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 8,
+                  "primary_feature_code": 5
+                }
+              ],
+              "source_ref": {
+                "content_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+                "document_id": "gf0023_2020_official_pdf",
+                "locator": "GF 0023—2020, PDF page 80, UCS 2C02A, table serial 6672",
+                "notes": "GF 0023—2020 standard-derived primary stroke-feature sequence. The five numeric codes are not detailed stroke subtypes. Source-document redistribution permission is not verified; this record is retained in a review artifact pending human review.",
+                "role": "standard",
+                "schema_id": "cwsr.source_reference",
+                "schema_version": "1.0.0",
+                "source_id": "moe_gf0023_2020",
+                "source_ref_id": "src-moe_gf0023_2020-U+2C02A",
+                "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "standard": {
+                "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+                "source_id": "moe_gf0023_2020",
+                "standard_number": "GF 0023—2020",
+                "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+                "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "stroke_count": 8,
+              "subject": {
+                "character_form": "GF 0023—2020 standardized simplified-Chinese form",
+                "glyph": "𬀪",
+                "jurisdiction": "Mainland China",
+                "language": "zh-Hans",
+                "script_profile": "kaishu",
+                "unicode_codepoint": "U+2C02A"
+              }
+            }
+          ]
         }
       ],
       "identity": {
@@ -61609,7 +61823,126 @@
               "source_url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
             }
           ],
-          "status": "candidate"
+          "status": "candidate",
+          "stroke_order_claims": [
+            {
+              "claim_id": "gf0023-2020-stroke-order-U+2C0A9",
+              "claim_type": "standardized_primary_stroke_feature_sequence",
+              "extraction": {
+                "method": "pdftotext",
+                "pdf_page": 194,
+                "standard_table_serial": "6959",
+                "visual_review_required": false
+              },
+              "predicate": "WORK:character_form.stroke_order",
+              "representation_limitations": [
+                "Codes 1–5 identify only the standard's five primary stroke-feature classes.",
+                "They do not identify every subordinate stroke subtype or compound-stroke structure.",
+                "No brush pressure, speed, angle, trajectory or calligrapher-specific gesture is inferred.",
+                "The standard's scope is its standardized simplified-Chinese character forms; it does not establish historical or calligraphic variants."
+              ],
+              "review": {
+                "checks": [
+                  "Confirm the exact printed glyph and UCS identity.",
+                  "Confirm the printed stroke count and every primary feature code.",
+                  "Confirm the source page and table-row locator."
+                ],
+                "review_required": true,
+                "status": "pending_human_review",
+                "visual_review_required": false
+              },
+              "sequence": [
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 1,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 2,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 3,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 4,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 5,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 6,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 7,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 8,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 9,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 10,
+                  "primary_feature_code": 4
+                }
+              ],
+              "source_ref": {
+                "content_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+                "document_id": "gf0023_2020_official_pdf",
+                "locator": "GF 0023—2020, PDF page 194, UCS 2C0A9, table serial 6959",
+                "notes": "GF 0023—2020 standard-derived primary stroke-feature sequence. The five numeric codes are not detailed stroke subtypes. Source-document redistribution permission is not verified; this record is retained in a review artifact pending human review.",
+                "role": "standard",
+                "schema_id": "cwsr.source_reference",
+                "schema_version": "1.0.0",
+                "source_id": "moe_gf0023_2020",
+                "source_ref_id": "src-moe_gf0023_2020-U+2C0A9",
+                "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "standard": {
+                "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+                "source_id": "moe_gf0023_2020",
+                "standard_number": "GF 0023—2020",
+                "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+                "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "stroke_count": 10,
+              "subject": {
+                "character_form": "GF 0023—2020 standardized simplified-Chinese form",
+                "glyph": "𬂩",
+                "jurisdiction": "Mainland China",
+                "language": "zh-Hans",
+                "script_profile": "kaishu",
+                "unicode_codepoint": "U+2C0A9"
+              }
+            }
+          ]
         }
       ],
       "identity": {
@@ -67597,7 +67930,138 @@
               "source_url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
             }
           ],
-          "status": "candidate"
+          "status": "candidate",
+          "stroke_order_claims": [
+            {
+              "claim_id": "gf0023-2020-stroke-order-U+2C0CA",
+              "claim_type": "standardized_primary_stroke_feature_sequence",
+              "extraction": {
+                "method": "pdftotext",
+                "pdf_page": 319,
+                "standard_table_serial": "7326",
+                "visual_review_required": false
+              },
+              "predicate": "WORK:character_form.stroke_order",
+              "representation_limitations": [
+                "Codes 1–5 identify only the standard's five primary stroke-feature classes.",
+                "They do not identify every subordinate stroke subtype or compound-stroke structure.",
+                "No brush pressure, speed, angle, trajectory or calligrapher-specific gesture is inferred.",
+                "The standard's scope is its standardized simplified-Chinese character forms; it does not establish historical or calligraphic variants."
+              ],
+              "review": {
+                "checks": [
+                  "Confirm the exact printed glyph and UCS identity.",
+                  "Confirm the printed stroke count and every primary feature code.",
+                  "Confirm the source page and table-row locator."
+                ],
+                "review_required": true,
+                "status": "pending_human_review",
+                "visual_review_required": false
+              },
+              "sequence": [
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 1,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 2,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 3,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 4,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 5,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 6,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 7,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 8,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 9,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 10,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 11,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 12,
+                  "primary_feature_code": 4
+                }
+              ],
+              "source_ref": {
+                "content_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+                "document_id": "gf0023_2020_official_pdf",
+                "locator": "GF 0023—2020, PDF page 319, UCS 2C0CA, table serial 7326",
+                "notes": "GF 0023—2020 standard-derived primary stroke-feature sequence. The five numeric codes are not detailed stroke subtypes. Source-document redistribution permission is not verified; this record is retained in a review artifact pending human review.",
+                "role": "standard",
+                "schema_id": "cwsr.source_reference",
+                "schema_version": "1.0.0",
+                "source_id": "moe_gf0023_2020",
+                "source_ref_id": "src-moe_gf0023_2020-U+2C0CA",
+                "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "standard": {
+                "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+                "source_id": "moe_gf0023_2020",
+                "standard_number": "GF 0023—2020",
+                "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+                "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "stroke_count": 12,
+              "subject": {
+                "character_form": "GF 0023—2020 standardized simplified-Chinese form",
+                "glyph": "𬃊",
+                "jurisdiction": "Mainland China",
+                "language": "zh-Hans",
+                "script_profile": "kaishu",
+                "unicode_codepoint": "U+2C0CA"
+              }
+            }
+          ]
         }
       ],
       "identity": {
@@ -115370,7 +115834,102 @@
               "source_url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
             }
           ],
-          "status": "candidate"
+          "status": "candidate",
+          "stroke_order_claims": [
+            {
+              "claim_id": "gf0023-2020-stroke-order-U+2C1D5",
+              "claim_type": "standardized_primary_stroke_feature_sequence",
+              "extraction": {
+                "method": "pdftotext",
+                "pdf_page": 36,
+                "standard_table_serial": "6547",
+                "visual_review_required": false
+              },
+              "predicate": "WORK:character_form.stroke_order",
+              "representation_limitations": [
+                "Codes 1–5 identify only the standard's five primary stroke-feature classes.",
+                "They do not identify every subordinate stroke subtype or compound-stroke structure.",
+                "No brush pressure, speed, angle, trajectory or calligrapher-specific gesture is inferred.",
+                "The standard's scope is its standardized simplified-Chinese character forms; it does not establish historical or calligraphic variants."
+              ],
+              "review": {
+                "checks": [
+                  "Confirm the exact printed glyph and UCS identity.",
+                  "Confirm the printed stroke count and every primary feature code.",
+                  "Confirm the source page and table-row locator."
+                ],
+                "review_required": true,
+                "status": "pending_human_review",
+                "visual_review_required": false
+              },
+              "sequence": [
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 1,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 2,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 3,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 4,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 5,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 6,
+                  "primary_feature_code": 3
+                }
+              ],
+              "source_ref": {
+                "content_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+                "document_id": "gf0023_2020_official_pdf",
+                "locator": "GF 0023—2020, PDF page 36, UCS 2C1D5, table serial 6547",
+                "notes": "GF 0023—2020 standard-derived primary stroke-feature sequence. The five numeric codes are not detailed stroke subtypes. Source-document redistribution permission is not verified; this record is retained in a review artifact pending human review.",
+                "role": "standard",
+                "schema_id": "cwsr.source_reference",
+                "schema_version": "1.0.0",
+                "source_id": "moe_gf0023_2020",
+                "source_ref_id": "src-moe_gf0023_2020-U+2C1D5",
+                "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "standard": {
+                "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+                "source_id": "moe_gf0023_2020",
+                "standard_number": "GF 0023—2020",
+                "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+                "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "stroke_count": 6,
+              "subject": {
+                "character_form": "GF 0023—2020 standardized simplified-Chinese form",
+                "glyph": "𬇕",
+                "jurisdiction": "Mainland China",
+                "language": "zh-Hans",
+                "script_profile": "kaishu",
+                "unicode_codepoint": "U+2C1D5"
+              }
+            }
+          ]
         }
       ],
       "identity": {
@@ -116229,7 +116788,108 @@
               "source_url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
             }
           ],
-          "status": "candidate"
+          "status": "candidate",
+          "stroke_order_claims": [
+            {
+              "claim_id": "gf0023-2020-stroke-order-U+2C1D9",
+              "claim_type": "standardized_primary_stroke_feature_sequence",
+              "extraction": {
+                "method": "pdftotext",
+                "pdf_page": 57,
+                "standard_table_serial": "6616",
+                "visual_review_required": false
+              },
+              "predicate": "WORK:character_form.stroke_order",
+              "representation_limitations": [
+                "Codes 1–5 identify only the standard's five primary stroke-feature classes.",
+                "They do not identify every subordinate stroke subtype or compound-stroke structure.",
+                "No brush pressure, speed, angle, trajectory or calligrapher-specific gesture is inferred.",
+                "The standard's scope is its standardized simplified-Chinese character forms; it does not establish historical or calligraphic variants."
+              ],
+              "review": {
+                "checks": [
+                  "Confirm the exact printed glyph and UCS identity.",
+                  "Confirm the printed stroke count and every primary feature code.",
+                  "Confirm the source page and table-row locator."
+                ],
+                "review_required": true,
+                "status": "pending_human_review",
+                "visual_review_required": false
+              },
+              "sequence": [
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 1,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 2,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 3,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 4,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 5,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 6,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 7,
+                  "primary_feature_code": 4
+                }
+              ],
+              "source_ref": {
+                "content_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+                "document_id": "gf0023_2020_official_pdf",
+                "locator": "GF 0023—2020, PDF page 57, UCS 2C1D9, table serial 6616",
+                "notes": "GF 0023—2020 standard-derived primary stroke-feature sequence. The five numeric codes are not detailed stroke subtypes. Source-document redistribution permission is not verified; this record is retained in a review artifact pending human review.",
+                "role": "standard",
+                "schema_id": "cwsr.source_reference",
+                "schema_version": "1.0.0",
+                "source_id": "moe_gf0023_2020",
+                "source_ref_id": "src-moe_gf0023_2020-U+2C1D9",
+                "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "standard": {
+                "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+                "source_id": "moe_gf0023_2020",
+                "standard_number": "GF 0023—2020",
+                "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+                "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "stroke_count": 7,
+              "subject": {
+                "character_form": "GF 0023—2020 standardized simplified-Chinese form",
+                "glyph": "𬇙",
+                "jurisdiction": "Mainland China",
+                "language": "zh-Hans",
+                "script_profile": "kaishu",
+                "unicode_codepoint": "U+2C1D9"
+              }
+            }
+          ]
         }
       ],
       "identity": {
@@ -122049,7 +122709,132 @@
               "source_url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
             }
           ],
-          "status": "candidate"
+          "status": "candidate",
+          "stroke_order_claims": [
+            {
+              "claim_id": "gf0023-2020-stroke-order-U+2C1F9",
+              "claim_type": "standardized_primary_stroke_feature_sequence",
+              "extraction": {
+                "method": "pdftotext",
+                "pdf_page": 292,
+                "standard_table_serial": "7234",
+                "visual_review_required": false
+              },
+              "predicate": "WORK:character_form.stroke_order",
+              "representation_limitations": [
+                "Codes 1–5 identify only the standard's five primary stroke-feature classes.",
+                "They do not identify every subordinate stroke subtype or compound-stroke structure.",
+                "No brush pressure, speed, angle, trajectory or calligrapher-specific gesture is inferred.",
+                "The standard's scope is its standardized simplified-Chinese character forms; it does not establish historical or calligraphic variants."
+              ],
+              "review": {
+                "checks": [
+                  "Confirm the exact printed glyph and UCS identity.",
+                  "Confirm the printed stroke count and every primary feature code.",
+                  "Confirm the source page and table-row locator."
+                ],
+                "review_required": true,
+                "status": "pending_human_review",
+                "visual_review_required": false
+              },
+              "sequence": [
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 1,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 2,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 3,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 4,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 5,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 6,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 7,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 8,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 9,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 10,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 11,
+                  "primary_feature_code": 1
+                }
+              ],
+              "source_ref": {
+                "content_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+                "document_id": "gf0023_2020_official_pdf",
+                "locator": "GF 0023—2020, PDF page 292, UCS 2C1F9, table serial 7234",
+                "notes": "GF 0023—2020 standard-derived primary stroke-feature sequence. The five numeric codes are not detailed stroke subtypes. Source-document redistribution permission is not verified; this record is retained in a review artifact pending human review.",
+                "role": "standard",
+                "schema_id": "cwsr.source_reference",
+                "schema_version": "1.0.0",
+                "source_id": "moe_gf0023_2020",
+                "source_ref_id": "src-moe_gf0023_2020-U+2C1F9",
+                "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "standard": {
+                "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+                "source_id": "moe_gf0023_2020",
+                "standard_number": "GF 0023—2020",
+                "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+                "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "stroke_count": 11,
+              "subject": {
+                "character_form": "GF 0023—2020 standardized simplified-Chinese form",
+                "glyph": "𬇹",
+                "jurisdiction": "Mainland China",
+                "language": "zh-Hans",
+                "script_profile": "kaishu",
+                "unicode_codepoint": "U+2C1F9"
+              }
+            }
+          ]
         }
       ],
       "identity": {
@@ -146390,7 +147175,114 @@
               "source_url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
             }
           ],
-          "status": "candidate"
+          "status": "candidate",
+          "stroke_order_claims": [
+            {
+              "claim_id": "gf0023-2020-stroke-order-U+2C27C",
+              "claim_type": "standardized_primary_stroke_feature_sequence",
+              "extraction": {
+                "method": "pdftotext",
+                "pdf_page": 101,
+                "standard_table_serial": "4004",
+                "visual_review_required": false
+              },
+              "predicate": "WORK:character_form.stroke_order",
+              "representation_limitations": [
+                "Codes 1–5 identify only the standard's five primary stroke-feature classes.",
+                "They do not identify every subordinate stroke subtype or compound-stroke structure.",
+                "No brush pressure, speed, angle, trajectory or calligrapher-specific gesture is inferred.",
+                "The standard's scope is its standardized simplified-Chinese character forms; it does not establish historical or calligraphic variants."
+              ],
+              "review": {
+                "checks": [
+                  "Confirm the exact printed glyph and UCS identity.",
+                  "Confirm the printed stroke count and every primary feature code.",
+                  "Confirm the source page and table-row locator."
+                ],
+                "review_required": true,
+                "status": "pending_human_review",
+                "visual_review_required": false
+              },
+              "sequence": [
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 1,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 2,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 3,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 4,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 5,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 6,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 7,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 8,
+                  "primary_feature_code": 5
+                }
+              ],
+              "source_ref": {
+                "content_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+                "document_id": "gf0023_2020_official_pdf",
+                "locator": "GF 0023—2020, PDF page 101, UCS 2C27C, table serial 4004",
+                "notes": "GF 0023—2020 standard-derived primary stroke-feature sequence. The five numeric codes are not detailed stroke subtypes. Source-document redistribution permission is not verified; this record is retained in a review artifact pending human review.",
+                "role": "standard",
+                "schema_id": "cwsr.source_reference",
+                "schema_version": "1.0.0",
+                "source_id": "moe_gf0023_2020",
+                "source_ref_id": "src-moe_gf0023_2020-U+2C27C",
+                "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "standard": {
+                "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+                "source_id": "moe_gf0023_2020",
+                "standard_number": "GF 0023—2020",
+                "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+                "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "stroke_count": 8,
+              "subject": {
+                "character_form": "GF 0023—2020 standardized simplified-Chinese form",
+                "glyph": "𬉼",
+                "jurisdiction": "Mainland China",
+                "language": "zh-Hans",
+                "script_profile": "kaishu",
+                "unicode_codepoint": "U+2C27C"
+              }
+            }
+          ]
         }
       ],
       "identity": {
@@ -148533,7 +149425,126 @@
               "source_url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
             }
           ],
-          "status": "candidate"
+          "status": "candidate",
+          "stroke_order_claims": [
+            {
+              "claim_id": "gf0023-2020-stroke-order-U+2C288",
+              "claim_type": "standardized_primary_stroke_feature_sequence",
+              "extraction": {
+                "method": "pdftotext",
+                "pdf_page": 230,
+                "standard_table_serial": "7053",
+                "visual_review_required": false
+              },
+              "predicate": "WORK:character_form.stroke_order",
+              "representation_limitations": [
+                "Codes 1–5 identify only the standard's five primary stroke-feature classes.",
+                "They do not identify every subordinate stroke subtype or compound-stroke structure.",
+                "No brush pressure, speed, angle, trajectory or calligrapher-specific gesture is inferred.",
+                "The standard's scope is its standardized simplified-Chinese character forms; it does not establish historical or calligraphic variants."
+              ],
+              "review": {
+                "checks": [
+                  "Confirm the exact printed glyph and UCS identity.",
+                  "Confirm the printed stroke count and every primary feature code.",
+                  "Confirm the source page and table-row locator."
+                ],
+                "review_required": true,
+                "status": "pending_human_review",
+                "visual_review_required": false
+              },
+              "sequence": [
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 1,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 2,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 3,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 4,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 5,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 6,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 7,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 8,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 9,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 10,
+                  "primary_feature_code": 4
+                }
+              ],
+              "source_ref": {
+                "content_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+                "document_id": "gf0023_2020_official_pdf",
+                "locator": "GF 0023—2020, PDF page 230, UCS 2C288, table serial 7053",
+                "notes": "GF 0023—2020 standard-derived primary stroke-feature sequence. The five numeric codes are not detailed stroke subtypes. Source-document redistribution permission is not verified; this record is retained in a review artifact pending human review.",
+                "role": "standard",
+                "schema_id": "cwsr.source_reference",
+                "schema_version": "1.0.0",
+                "source_id": "moe_gf0023_2020",
+                "source_ref_id": "src-moe_gf0023_2020-U+2C288",
+                "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "standard": {
+                "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+                "source_id": "moe_gf0023_2020",
+                "standard_number": "GF 0023—2020",
+                "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+                "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "stroke_count": 10,
+              "subject": {
+                "character_form": "GF 0023—2020 standardized simplified-Chinese form",
+                "glyph": "𬊈",
+                "jurisdiction": "Mainland China",
+                "language": "zh-Hans",
+                "script_profile": "kaishu",
+                "unicode_codepoint": "U+2C288"
+              }
+            }
+          ]
         }
       ],
       "identity": {
@@ -153652,7 +154663,138 @@
               "source_url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
             }
           ],
-          "status": "candidate"
+          "status": "candidate",
+          "stroke_order_claims": [
+            {
+              "claim_id": "gf0023-2020-stroke-order-U+2C2A4",
+              "claim_type": "standardized_primary_stroke_feature_sequence",
+              "extraction": {
+                "method": "pdftotext",
+                "pdf_page": 351,
+                "standard_table_serial": "7423",
+                "visual_review_required": false
+              },
+              "predicate": "WORK:character_form.stroke_order",
+              "representation_limitations": [
+                "Codes 1–5 identify only the standard's five primary stroke-feature classes.",
+                "They do not identify every subordinate stroke subtype or compound-stroke structure.",
+                "No brush pressure, speed, angle, trajectory or calligrapher-specific gesture is inferred.",
+                "The standard's scope is its standardized simplified-Chinese character forms; it does not establish historical or calligraphic variants."
+              ],
+              "review": {
+                "checks": [
+                  "Confirm the exact printed glyph and UCS identity.",
+                  "Confirm the printed stroke count and every primary feature code.",
+                  "Confirm the source page and table-row locator."
+                ],
+                "review_required": true,
+                "status": "pending_human_review",
+                "visual_review_required": false
+              },
+              "sequence": [
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 1,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 2,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 3,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 4,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 5,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 6,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 7,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 8,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 9,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 10,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 11,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 12,
+                  "primary_feature_code": 2
+                }
+              ],
+              "source_ref": {
+                "content_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+                "document_id": "gf0023_2020_official_pdf",
+                "locator": "GF 0023—2020, PDF page 351, UCS 2C2A4, table serial 7423",
+                "notes": "GF 0023—2020 standard-derived primary stroke-feature sequence. The five numeric codes are not detailed stroke subtypes. Source-document redistribution permission is not verified; this record is retained in a review artifact pending human review.",
+                "role": "standard",
+                "schema_id": "cwsr.source_reference",
+                "schema_version": "1.0.0",
+                "source_id": "moe_gf0023_2020",
+                "source_ref_id": "src-moe_gf0023_2020-U+2C2A4",
+                "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "standard": {
+                "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+                "source_id": "moe_gf0023_2020",
+                "standard_number": "GF 0023—2020",
+                "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+                "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "stroke_count": 12,
+              "subject": {
+                "character_form": "GF 0023—2020 standardized simplified-Chinese form",
+                "glyph": "𬊤",
+                "jurisdiction": "Mainland China",
+                "language": "zh-Hans",
+                "script_profile": "kaishu",
+                "unicode_codepoint": "U+2C2A4"
+              }
+            }
+          ]
         }
       ],
       "identity": {
@@ -174172,7 +175314,126 @@
               "source_url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
             }
           ],
-          "status": "candidate"
+          "status": "candidate",
+          "stroke_order_claims": [
+            {
+              "claim_id": "gf0023-2020-stroke-order-U+2C317",
+              "claim_type": "standardized_primary_stroke_feature_sequence",
+              "extraction": {
+                "method": "pdftotext",
+                "pdf_page": 201,
+                "standard_table_serial": "6979",
+                "visual_review_required": false
+              },
+              "predicate": "WORK:character_form.stroke_order",
+              "representation_limitations": [
+                "Codes 1–5 identify only the standard's five primary stroke-feature classes.",
+                "They do not identify every subordinate stroke subtype or compound-stroke structure.",
+                "No brush pressure, speed, angle, trajectory or calligrapher-specific gesture is inferred.",
+                "The standard's scope is its standardized simplified-Chinese character forms; it does not establish historical or calligraphic variants."
+              ],
+              "review": {
+                "checks": [
+                  "Confirm the exact printed glyph and UCS identity.",
+                  "Confirm the printed stroke count and every primary feature code.",
+                  "Confirm the source page and table-row locator."
+                ],
+                "review_required": true,
+                "status": "pending_human_review",
+                "visual_review_required": false
+              },
+              "sequence": [
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 1,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 2,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 3,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 4,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "pie",
+                  "feature_zh": "撇",
+                  "index": 5,
+                  "primary_feature_code": 3
+                },
+                {
+                  "feature_en": "dian",
+                  "feature_zh": "点",
+                  "index": 6,
+                  "primary_feature_code": 4
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 7,
+                  "primary_feature_code": 1
+                },
+                {
+                  "feature_en": "shu",
+                  "feature_zh": "竖",
+                  "index": 8,
+                  "primary_feature_code": 2
+                },
+                {
+                  "feature_en": "zhe",
+                  "feature_zh": "折",
+                  "index": 9,
+                  "primary_feature_code": 5
+                },
+                {
+                  "feature_en": "heng",
+                  "feature_zh": "横",
+                  "index": 10,
+                  "primary_feature_code": 1
+                }
+              ],
+              "source_ref": {
+                "content_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+                "document_id": "gf0023_2020_official_pdf",
+                "locator": "GF 0023—2020, PDF page 201, UCS 2C317, table serial 6979",
+                "notes": "GF 0023—2020 standard-derived primary stroke-feature sequence. The five numeric codes are not detailed stroke subtypes. Source-document redistribution permission is not verified; this record is retained in a review artifact pending human review.",
+                "role": "standard",
+                "schema_id": "cwsr.source_reference",
+                "schema_version": "1.0.0",
+                "source_id": "moe_gf0023_2020",
+                "source_ref_id": "src-moe_gf0023_2020-U+2C317",
+                "source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "standard": {
+                "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+                "source_id": "moe_gf0023_2020",
+                "standard_number": "GF 0023—2020",
+                "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+                "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+              },
+              "stroke_count": 10,
+              "subject": {
+                "character_form": "GF 0023—2020 standardized simplified-Chinese form",
+                "glyph": "𬌗",
+                "jurisdiction": "Mainland China",
+                "language": "zh-Hans",
+                "script_profile": "kaishu",
+                "unicode_codepoint": "U+2C317"
+              }
+            }
+          ]
         }
       ],
       "identity": {

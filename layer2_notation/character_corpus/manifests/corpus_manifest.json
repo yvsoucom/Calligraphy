@@ -1,5 +1,21 @@
 {
   "data_license_policy": "Importer code is MIT. Imported data retain source-specific licenses; the generated corpus is not wholly MIT-licensed.",
+  "derived_annotations": [
+    {
+      "canonical_character_identity_modified": false,
+      "character_claim_count": 8105,
+      "claim_type": "standardized_primary_stroke_feature_sequence",
+      "ocr_visual_review_required": 0,
+      "pdf_sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+      "representation_limitations": [
+        "The five codes identify primary stroke-feature classes only.",
+        "No detailed subordinate stroke subtype or brush-performance behavior is inferred."
+      ],
+      "review_status": "pending_human_review",
+      "source_id": "moe_gf0023_2020",
+      "standard": "GF 0023—2020"
+    }
+  ],
   "excluded_inputs": [
     "CHISE IDS (GPL-2.0-or-later)",
     "cjkvi-ids ids.txt (CHISE-derived; GPL/CHISE lineage)",
@@ -33,6 +49,18 @@
       "sha256": "46fb58c7c0a90358830dd5e0ee980134b7aa02101a9a91387a501d64e9b42052",
       "source_id": "yi_bai_ids",
       "url": "https://raw.githubusercontent.com/yi-bai/ids/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt"
+    },
+    {
+      "attribution_required": true,
+      "derived_record_license": "not_asserted",
+      "legal_review_status": "not_assessed",
+      "license": "not_asserted",
+      "notes": "Official-standard-derived primary stroke-feature claims; all claims pending human review. Five codes are not detailed stroke subtypes.",
+      "redistribution_permission": "not_verified",
+      "sha256": "0479ea8ac55e37b92cabba9fdd05ba6121e2d49e500b8433e2e39e66b82d09e2",
+      "source_id": "moe_gf0023_2020",
+      "standard": "GF 0023—2020",
+      "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
     }
   ]
 }
