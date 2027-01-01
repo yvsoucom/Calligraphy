@@ -1,0 +1,46 @@
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+name: GF0023 parser validation (text layer only)
+on:
+  push:
+    branches: [integration/gf0023-corpus]
+    paths:
+      - ".github/workflows/gf0023-parser-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-parser:
+    if: github.ref == 'refs/heads/integration/gf0023-corpus'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integration/gf0023-corpus
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install Poppler and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          python -m pip install jsonschema reportlab
+      - name: Run GF0023 importer unit tests
+        run: |
+          PYTHONPATH=. python -m unittest layer1_intelligence.knowledge.importers.tests.test_import_gf0023_2020_stroke_sequences -v
+      - name: Extract and validate all 8,105 records from PDF text layer
+        run: |
+          mkdir -p build/gf0023_2020
+          python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \
+            --mode text \
+            --output "$RUNNER_TEMP/gf0023_2020_full_extraction.json" \
+            --diagnostics build/gf0023_2020/extraction_diagnostics.json
+      - name: Upload text-layer validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gf0023-2020-parser-validation
+          path: build/gf0023_2020/extraction_diagnostics.json
+          if-no-files-found: warn
+          retention-days: 14

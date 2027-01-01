@@ -370,6 +370,13 @@
           "items": {
             "$ref": "#/$defs/decomposition"
           }
+        },
+        "stroke_order_claims": {
+          "type": "array",
+          "description": "Source-attributed standardized stroke-order claims for this exact glyph form. Claims preserve the source's primary feature codes and remain distinct from detailed stroke subtypes and brush-performance instructions.",
+          "items": {
+            "$ref": "#/$defs/strokeOrderClaim"
+          }
         }
       },
       "additionalProperties": false
@@ -837,6 +844,219 @@
           "additionalProperties": false
         }
       ]
+    },
+    "strokeOrderClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "predicate",
+        "claim_type",
+        "standard",
+        "subject",
+        "stroke_count",
+        "sequence",
+        "representation_limitations",
+        "source_ref",
+        "extraction",
+        "review"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "predicate": {
+          "const": "WORK:character_form.stroke_order"
+        },
+        "claim_type": {
+          "const": "standardized_primary_stroke_feature_sequence"
+        },
+        "standard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "standard_number",
+            "title",
+            "publisher",
+            "source_id",
+            "url"
+          ],
+          "properties": {
+            "standard_number": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "publisher": {
+              "type": "string"
+            },
+            "source_id": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "subject": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "glyph",
+            "unicode_codepoint",
+            "script_profile",
+            "language",
+            "jurisdiction",
+            "character_form"
+          ],
+          "properties": {
+            "glyph": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unicode_codepoint": {
+              "type": "string",
+              "pattern": "^U\\+[0-9A-F]{4,6}$"
+            },
+            "script_profile": {
+              "type": "string"
+            },
+            "language": {
+              "type": "string"
+            },
+            "jurisdiction": {
+              "type": "string"
+            },
+            "character_form": {
+              "type": "string"
+            }
+          }
+        },
+        "stroke_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sequence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "index",
+              "primary_feature_code",
+              "feature_zh",
+              "feature_en"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "primary_feature_code": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              },
+              "feature_zh": {
+                "enum": [
+                  "横",
+                  "竖",
+                  "撇",
+                  "点",
+                  "折"
+                ]
+              },
+              "feature_en": {
+                "enum": [
+                  "heng",
+                  "shu",
+                  "pie",
+                  "dian",
+                  "zhe"
+                ]
+              }
+            }
+          }
+        },
+        "representation_limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+        },
+        "extraction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "pdf_page",
+            "standard_table_serial",
+            "visual_review_required"
+          ],
+          "properties": {
+            "method": {
+              "enum": [
+                "pdftotext",
+                "tesseract_ocr"
+              ]
+            },
+            "pdf_page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "standard_table_serial": {
+              "type": "string",
+              "minLength": 1
+            },
+            "visual_review_required": {
+              "type": "boolean"
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "review_required",
+            "visual_review_required",
+            "checks"
+          ],
+          "properties": {
+            "status": {
+              "const": "pending_human_review"
+            },
+            "review_required": {
+              "const": true
+            },
+            "visual_review_required": {
+              "type": "boolean"
+            },
+            "checks": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

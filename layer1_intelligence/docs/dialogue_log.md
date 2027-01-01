@@ -850,3 +850,67 @@ The user clarified that the 19-character GF 0023—2020 transcription is not an 
 The review artifact is a proposed patch set, not a canonical corpus update. No character shard, index or manifest is modified by the new preview builder. No 8,105-row result is claimed until the real PDF extraction and exact corpus matching complete successfully in GitHub Actions. Human review of the artifact is required before a separate, explicitly approved application/commit step.
 
 GF 0023 source-document redistribution permission remains unverified; no license is asserted for source-derived records and legal review remains unassessed. The five codes remain primary stroke-feature classes only. No detailed stroke subtypes or brush-performance attributes are inferred. `master` remains untouched.
+
+
+## 2027-01-01 — GF 0023—2020 direct corpus integration on an isolated branch
+
+The user approved replacing the separate review-artifact-then-apply sequence with an isolated integration workflow:
+
+1. Create `integration/gf0023-corpus` from the current `research/three-layer-agi` HEAD.
+2. Extract and structurally validate the complete 8,105-character GF 0023—2020 standard.
+3. Match every source row to the exact canonical Unicode identity and glyph form.
+4. Integrate source-attributed stroke-order claims directly into those forms on the temporary branch.
+5. Update corpus source provenance and validate the full schema, shard, index and manifest contracts.
+6. Run the complete regression suite and inspect the resulting diff/CI before any merge back to `research/three-layer-agi`.
+
+### Contract and epistemic safeguards
+
+- The existing character-form schema did not allow the review builder's proposed `stroke_order_claims` property. Add an explicit, strict schema definition for the complete claim structure; do not weaken `additionalProperties` or bypass canonical validation.
+- Each claim is attached to the exact standardized glyph form and retains GF0023 source ID, PDF SHA-256, standard/table/page locator, extraction method and source-reference object.
+- The five codes remain primary stroke-feature classes (横、竖、撇、点、折), not detailed subtype IDs or brush-performance instructions.
+- All claims remain `pending_human_review`. OCR-derived rows additionally require visual verification. Automated structural extraction is not represented as expert review or visual verification.
+- Record the GF0023 source in the corpus manifest with license `not_asserted`, redistribution permission `not_verified`, attribution required and legal review `not_assessed`. Do not relicense source-derived data as MIT.
+- The character index should remain byte-for-byte unchanged if all 8,105 identities already exist; its full schema and cross-reference integrity must nevertheless be validated.
+- Commit generated corpus shards and manifest only after schema/provenance/integrity checks and the full regression suite pass.
+- Do not merge the temporary branch back to `research/three-layer-agi` without a separate explicit review/merge approval. Keep `master` untouched.
+
+
+## 2027-01-02 — GF 0023—2020 PDF extraction: sample-first parser correction
+
+The user approved testing representative pages before attempting the complete 8,105-entry extraction.
+
+The previous parser grouped words until the UCS token, but the PDF places the stroke-code digits lower in the same table cell and sometimes across multiple baselines. The OCR fallback reused the same defective row assembler. The parser now pairs serial/UCS anchors, derives row intervals from adjacent anchors, and collects the exact glyph, count and stroke-code digits by cell geometry. Split count tokens and multi-baseline sequences are supported. Glyph/UCS and count/sequence checks remain strict; OCR rows still require visual review.
+
+A bounded sample mode now extracts pages 9, 10, 11, 100, 300 and 580 only. A local prototype against the six-page Poppler diagnostics reconstructed 112 records (26, 26, 26, 14, 14 and 6), with exact glyph/UCS matches and stroke-count/sequence agreement. This is sample evidence only. The workflow is changed so pushes/default manual runs execute sample extraction only; full extraction and corpus integration require explicit manual integrate dispatch. No merge to research/three-layer-agi or master is authorized.
+
+
+## 2027-01-02 — Promote GF0023 sample workflow to full extraction and isolated-branch integration
+
+After the six-page representative sample passed, the user directed that the sample workflow be converted into the full workflow rather than requiring a separate manual dispatch. On pushes to `integration/gf0023-corpus` that match the workflow's existing path filter, the workflow now runs the complete 8,105-entry extraction, canonical corpus review-package build, application of source-attributed claims, corpus validation, regression tests and conditional commit on this isolated branch. Manual dispatch remains available for diagnostics, sample-only testing or full integration; its default is now full integration.
+
+The full run uses the already sample-validated text extraction mode by default (manual dispatch can select hybrid or OCR). Workflow concurrency no longer cancels an active extraction. The job remains restricted to `integration/gf0023-corpus`, excludes bot-triggered reruns, and cannot push changes to `research/three-layer-agi` or `master`. The corpus commit step stages only canonical character shards and the corpus manifest, and runs only after extraction, review, apply and regression steps succeed.
+
+This workflow change itself triggers the full run on this branch. The resulting Actions run and audit artifact must be inspected before claiming successful 8,105-entry extraction or integration. No merge to `research/three-layer-agi` or `master` is authorized.
+
+
+## 2027-01-02 — GF0023 text-layer identity recovery; disable automatic OCR
+
+The user directed that verified/exact PDF text must be used without OCR, and approved correcting the parser and workflow after the full run showed 7,906 of 8,105 unique records and zero successful OCR recoveries.
+
+### Findings from failed run 53199620113
+
+- The text-layer extraction produced 7,906 unique records; 199 were missing.
+- OCR was triggered automatically because the text-layer count was below 8,105, but it recovered zero records. The extraction then failed before review-package generation or corpus mutation.
+- Many row errors were glyph/UCS mismatches: Poppler's PDF font ToUnicode mapping emitted unrelated BMP text (examples included 语、阅、画) at the glyph cell while the same row exposed a distinct UCS codepoint field.
+- The previous workflow installed and invoked Tesseract even though the user had already established that the PDF pages were visually verified. This was unnecessary and did not repair the encoding issue.
+ 
+### Approved correction being implemented
+
+- Treat the explicit UCS column in each PDF row as the canonical character identity.
+- If the positioned glyph text agrees with the UCS value, retain the direct match. If the PDF text mapping disagrees, use the UCS value to reconstruct the character while retaining the located CJK word only as a geometric anchor for the count/sequence fields.
+- Keep stroke-count versus sequence-length validation strict. A missing glyph-cell anchor remains a row error; no guessed sequence or row is accepted.
+- Make text-layer extraction the default and remove hybrid automatic OCR. OCR remains available only as an explicit manual mode and only when the text-layer unique identity count is incomplete.
+- Install Tesseract only for an explicitly dispatched OCR run. Normal push-triggered extraction installs Poppler only.
+- Preserve the extraction diagnostics and require all 8,105 unique identities before corpus review/application. No OCR-derived or unverified data is silently promoted.
+
+This work is confined to `integration/gf0023-corpus`. The canonical corpus is not modified by the parser/workflow change itself. The next full CI run must confirm the 8,105-row result before any corpus integration. `research/three-layer-agi` and `master` remain untouched; no merge is authorized.
