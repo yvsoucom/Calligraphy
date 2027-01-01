@@ -66,7 +66,7 @@ def _parse_positioned_words(words, page, method, page_width):
                      anchor_y + 40)
             ucs = ucs_word["text"].upper().zfill(4)
             cp_value = int(ucs, 16)
-            cp = f"\${cp_value:04X}"
+            cp = "U+" + format(cp_value, "04X")
 
             candidates = [
                 w for w in half
