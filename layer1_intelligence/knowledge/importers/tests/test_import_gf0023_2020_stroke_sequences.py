@@ -52,6 +52,25 @@ class GF0023HybridParserTests(unittest.TestCase):
         self.assertEqual(expected_text_rows_for_page(9), 26)
         self.assertEqual(expected_text_rows_for_page(100), 14)
         self.assertEqual(expected_text_rows_for_page(446), 10)
+    def test_bbox_parser_keeps_valid_sibling_rows_when_one_row_fails(self):
+        words = [
+            ("一", 10, 10, 20, 20), ("1画", 10, 22, 28, 32),
+            ("1", 30, 40, 35, 50), ("0001", 120, 40, 150, 50), ("04E00", 180, 40, 220, 50),
+            ("语", 10, 70, 20, 80), ("2画", 10, 82, 28, 92),
+            ("1", 30, 100, 35, 110), ("2", 40, 100, 45, 110),
+            ("0002", 120, 100, 150, 110), ("04E01", 180, 100, 220, 110),
+        ]
+        xml = '<page width="500" height="150"><flow><block><line>'
+        xml += "".join(
+            f'<word xMin="{x0}" yMin="{y0}" xMax="{x1}" yMax="{y1}">{text}</word>'
+            for text, x0, y0, x1, y1 in words
+        )
+        xml += "</line></block></flow></page>"
+        errors = []
+        rows = parse_bbox_page(xml, 9, row_errors=errors)
+        self.assertEqual([row["unicode_codepoint"] for row in rows], ["U+4E00"])
+        self.assertEqual(len(errors), 1)
+        self.assertIn("glyph/UCS mismatch", errors[0])
     def test_parenthesized_row(self):
         rows=parse_page("一（1画） 一（1） 0001 04E00",1,"pdftotext")
         self.assertEqual(rows[0]["sequence_codes"],[1])
