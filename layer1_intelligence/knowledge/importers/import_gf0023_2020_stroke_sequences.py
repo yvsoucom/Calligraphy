@@ -25,8 +25,16 @@ CODE = re.compile(r"(?<!\d)([1-5])(?!\d)")
 # split the page at its horizontal midpoint before assembling each table row.
 _UCS_WORD = re.compile(r"^[0-9A-Fa-f]{5,6}$")
 _SERIAL_WORD = re.compile(r"^\d{4,5}$")
-_CJK_WORD = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
-_COUNT_WORD = re.compile(r"(\d+)\s*画")
+def _is_glyph_cell_word(text):
+    """Recognize CJK glyphs even when PDF ToUnicode maps them to a PUA codepoint."""
+    if len(text) != 1:
+        return False
+    name = unicodedata.name(text, "")
+    return (
+        name.startswith(("CJK UNIFIED IDEOGRAPH-", "CJK COMPATIBILITY IDEOGRAPH-"))
+        or unicodedata.category(text) == "Co"
+    )
+
 
 def _parse_positioned_words(words, page, method, page_width, row_errors=None):
     """Reconstruct table rows; isolate malformed rows without losing page siblings."""
