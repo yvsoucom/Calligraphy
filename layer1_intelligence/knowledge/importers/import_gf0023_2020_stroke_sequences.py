@@ -28,7 +28,7 @@ _SERIAL_WORD = re.compile(r"^\d{4,5}$")
 _CJK_WORD = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 _COUNT_WORD = re.compile(r"(\d+)\s*画")
 
-def _parse_positioned_words(words, page, method, page_width):
+def _parse_positioned_words(words, page, method, page_width, row_errors=None):
     """Reconstruct table rows from cell geometry, not PDF reading order."""
     positioned = []
     for word in words:
@@ -64,7 +64,7 @@ def _parse_positioned_words(words, page, method, page_width):
             upper = ((anchor_y + anchors[i + 1][0]) / 2 if i + 1 < len(anchors) else
                      anchor_y + (anchor_y - anchors[i - 1][0]) / 2 if i else
                      anchor_y + 40)
-            ucs = ucs_word["text"].upper().zfill(4)
+            try:\n                ucs = ucs_word["text"].upper().zfill(4)
             cp_value = int(ucs, 16)
             cp = "U+" + format(cp_value, "04X")
 
@@ -123,10 +123,9 @@ def _parse_positioned_words(words, page, method, page_width):
                     f"GF 0023—2020, PDF page {page}, UCS {ucs}, "
                     f"table serial {serial_word['text']}"
                 ),
-            })
-    return rows
+            })\n            except ValueError as exc:\n                if row_errors is None:\n                    raise\n                row_errors.append(str(exc))\n    return rows
 
-def parse_bbox_page(page_xml, page_number, method="pdftotext"):
+def parse_bbox_page(page_xml, page_number, method="pdftotext", row_errors=None):
     node = ET.fromstring(page_xml) if isinstance(page_xml, (str, bytes)) else page_xml
     page = node if node.tag.split("}")[-1].lower() == "page" else next(
         (item for item in node.iter() if item.tag.split("}")[-1].lower() == "page"), None)
@@ -136,7 +135,7 @@ def parse_bbox_page(page_xml, page_number, method="pdftotext"):
     words = [(w.text or "", float(w.attrib["xMin"]), float(w.attrib["yMin"]),
               float(w.attrib["xMax"]), float(w.attrib["yMax"]))
              for w in page.iter() if w.tag.split("}")[-1].lower() == "word"]
-    return _parse_positioned_words(words, page_number, method, width)
+    return _parse_positioned_words(words, page_number, method, width, row_errors)
 
 def parse_tesseract_tsv(tsv_text, page_number, method="tesseract_ocr"):
     words, page_width = [], None
@@ -293,9 +292,12 @@ def extract(pdf: Path, mode="hybrid", dpi=300, diagnostics: Path|None=None):
         root=ET.fromstring(raw)
         page_nodes=[node for node in root.iter() if node.tag.split("}")[-1].lower()=="page"]
         for n,page_node in enumerate(page_nodes,1):
-            try:
-                got=parse_bbox_page(page_node,n,"pdftotext"); text_rows.extend(got); page_counts[str(n)]=len(got)
-            except ValueError as exc: errors[str(n)]=str(exc)
+            row_errors=[]
+            got=parse_bbox_page(page_node,n,"pdftotext",row_errors=row_errors)
+            text_rows.extend(got)
+            page_counts[str(n)]=len(got)
+            if row_errors:
+                errors[str(n)]="; ".join(row_errors)
     ocr_rows=[]; ocr_pages=[]
     if mode=="ocr" or (mode=="hybrid" and len({r["unicode_codepoint"] for r in text_rows})<EXPECTED):
         # OCR only table pages that yielded fewer than the normal 14 entries
