@@ -891,3 +891,26 @@ After the six-page representative sample passed, the user directed that the samp
 The full run uses the already sample-validated text extraction mode by default (manual dispatch can select hybrid or OCR). Workflow concurrency no longer cancels an active extraction. The job remains restricted to `integration/gf0023-corpus`, excludes bot-triggered reruns, and cannot push changes to `research/three-layer-agi` or `master`. The corpus commit step stages only canonical character shards and the corpus manifest, and runs only after extraction, review, apply and regression steps succeed.
 
 This workflow change itself triggers the full run on this branch. The resulting Actions run and audit artifact must be inspected before claiming successful 8,105-entry extraction or integration. No merge to `research/three-layer-agi` or `master` is authorized.
+
+
+## 2027-01-02 — GF0023 text-layer identity recovery; disable automatic OCR
+
+The user directed that verified/exact PDF text must be used without OCR, and approved correcting the parser and workflow after the full run showed 7,906 of 8,105 unique records and zero successful OCR recoveries.
+
+### Findings from failed run 53199620113
+
+- The text-layer extraction produced 7,906 unique records; 199 were missing.
+- OCR was triggered automatically because the text-layer count was below 8,105, but it recovered zero records. The extraction then failed before review-package generation or corpus mutation.
+- Many row errors were glyph/UCS mismatches: Poppler's PDF font ToUnicode mapping emitted unrelated BMP text (examples included 语、阅、画) at the glyph cell while the same row exposed a distinct UCS codepoint field.
+- The previous workflow installed and invoked Tesseract even though the user had already established that the PDF pages were visually verified. This was unnecessary and did not repair the encoding issue.
+ 
+### Approved correction being implemented
+
+- Treat the explicit UCS column in each PDF row as the canonical character identity.
+- If the positioned glyph text agrees with the UCS value, retain the direct match. If the PDF text mapping disagrees, use the UCS value to reconstruct the character while retaining the located CJK word only as a geometric anchor for the count/sequence fields.
+- Keep stroke-count versus sequence-length validation strict. A missing glyph-cell anchor remains a row error; no guessed sequence or row is accepted.
+- Make text-layer extraction the default and remove hybrid automatic OCR. OCR remains available only as an explicit manual mode and only when the text-layer unique identity count is incomplete.
+- Install Tesseract only for an explicitly dispatched OCR run. Normal push-triggered extraction installs Poppler only.
+- Preserve the extraction diagnostics and require all 8,105 unique identities before corpus review/application. No OCR-derived or unverified data is silently promoted.
+
+This work is confined to `integration/gf0023-corpus`. The canonical corpus is not modified by the parser/workflow change itself. The next full CI run must confirm the 8,105-row result before any corpus integration. `research/three-layer-agi` and `master` remain untouched; no merge is authorized.

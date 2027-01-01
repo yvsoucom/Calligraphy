@@ -26,8 +26,8 @@ on:
       mode:
         description: Extraction strategy for the complete standard
         type: choice
-        options: [hybrid, text, ocr]
-        default: hybrid
+        options: [text, ocr]
+        default: text
         required: true
 permissions:
   contents: write
@@ -47,11 +47,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-      - name: Install Poppler and Simplified Chinese OCR
+      - name: Install Poppler and extraction dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-chi-sim fonts-freefont-ttf fonts-dejavu-core
+          sudo apt-get install -y poppler-utils fonts-freefont-ttf fonts-dejavu-core
           python -m pip install jsonschema reportlab
+      - name: Install Tesseract for explicitly requested OCR
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'ocr'
+        run: |
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-chi-sim
           tesseract --list-langs
       - name: Run GF0023 extraction, review and apply unit tests
         run: |
@@ -78,7 +82,7 @@ jobs:
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'integrate')
         shell: bash
         env:
-          MODE: ${{ inputs.mode || 'hybrid' }}
+          MODE: ${{ inputs.mode || 'text' }}
         run: |
           mkdir -p build/gf0023_2020
           python -m layer1_intelligence.knowledge.importers.import_gf0023_2020_stroke_sequences \

@@ -77,9 +77,31 @@ class GF0023HybridParserTests(unittest.TestCase):
         xml += "</line></block></flow></page>"
         errors = []
         rows = parse_bbox_page(xml, 9, row_errors=errors)
-        self.assertEqual([row["unicode_codepoint"] for row in rows], ["U+4E00"])
-        self.assertEqual(len(errors), 1)
-        self.assertIn("glyph/UCS mismatch", errors[0])
+        self.assertEqual([row["unicode_codepoint"] for row in rows], ["U+4E00", "U+4E01"])
+        self.assertEqual([row["glyph"] for row in rows], ["一", "丁"])
+        self.assertFalse(rows[0]["glyph_reconstructed_from_ucs"])
+        self.assertTrue(rows[1]["glyph_reconstructed_from_ucs"])
+        self.assertEqual(errors, [])
+
+    def test_bbox_parser_uses_ucs_identity_when_pdf_tounicode_mapping_is_wrong(self):
+        words = [
+            ("语", 10, 10, 20, 20), ("1画", 10, 22, 28, 32),
+            ("1", 30, 40, 35, 50), ("0001", 120, 40, 150, 50),
+            ("2C8D9", 180, 40, 220, 50),
+        ]
+        xml = '<page width="500" height="100"><flow><block><line>'
+        xml += "".join(
+            f'<word xMin="{x0}" yMin="{y0}" xMax="{x1}" yMax="{y1}">{text}</word>'
+            for text, x0, y0, x1, y1 in words
+        )
+        xml += "</line></block></flow></page>"
+        rows = parse_bbox_page(xml, 23)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["unicode_codepoint"], "U+2C8D9")
+        self.assertEqual(rows[0]["glyph"], chr(0x2C8D9))
+        self.assertTrue(rows[0]["glyph_reconstructed_from_ucs"])
+        self.assertEqual(rows[0]["sequence_codes"], [1])
+
     def test_parenthesized_row(self):
         rows=parse_page("一（1画） 一（1） 0001 04E00",1,"pdftotext")
         self.assertEqual(rows[0]["sequence_codes"],[1])

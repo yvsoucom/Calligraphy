@@ -1,6 +1,6 @@
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
-"""Text-first/OCR-fallback extraction of the GF 0023—2020 8,105-row table.
+"""Text-layer extraction of the GF 0023—2020 8,105-row table; OCR is explicit opt-in.
 
 The official PDF is already checked into the repository. This tool only creates
 an external review package and diagnostics; it never writes Layer 2.
@@ -74,14 +74,17 @@ def _parse_positioned_words(words, page, method, page_width, row_errors=None):
                 ]
                 exact = [w for w in candidates
                          if len(w["text"]) == 1 and ord(w["text"]) == cp_value]
-                if not exact:
-                    nearby = min(candidates, key=lambda w: abs(w["y_center"] - anchor_y), default=None)
-                    if nearby:
-                        raise ValueError(
-                            f"{cp}: glyph/UCS mismatch {nearby['text']!r} on PDF page {page}"
-                        )
-                    continue
-                glyph_word = min(exact, key=lambda w: w["x_min"])
+                glyph_reconstructed_from_ucs = not bool(exact)
+                if exact:
+                    glyph_word = min(exact, key=lambda w: w["x_min"])
+                elif candidates:
+                    # Some PDF font ToUnicode maps return an unrelated BMP
+                    # character for an otherwise correctly positioned glyph.
+                    # The row's explicit UCS column is the identity authority;
+                    # retain the glyph cell's leftmost CJK word only as geometry.
+                    glyph_word = min(candidates, key=lambda w: w["x_min"])
+                else:
+                    raise ValueError(f"{cp}: missing glyph cell before UCS anchor on PDF page {page}")
                 count_tokens = sorted([
                     w for w in half
                     if glyph_word["x_min"] - 8 <= w["x_center"] <= glyph_word["x_max"] + 8
@@ -108,7 +111,8 @@ def _parse_positioned_words(words, page, method, page_width, row_errors=None):
                         f"{cp}: count {count} != sequence length {len(codes)} on page {page}"
                     )
                 rows.append({
-                    "glyph": glyph_word["text"], "unicode_codepoint": cp,
+                    "glyph": chr(cp_value), "unicode_codepoint": cp,
+                    "glyph_reconstructed_from_ucs": glyph_reconstructed_from_ucs,
                     "stroke_count": count, "sequence_codes": codes,
                     "primary_feature_names_zh": [NAMES[x] for x in codes],
                     "primary_feature_sequence": [EN[x] for x in codes],
@@ -302,7 +306,9 @@ def select_ocr_pages(page_counts, page_errors, page_count):
         selected.append(page_count)
     return selected
 
-def extract(pdf: Path, mode="hybrid", dpi=300, diagnostics: Path|None=None):
+def extract(pdf: Path, mode="text", dpi=300, diagnostics: Path|None=None):
+    if mode not in ("text", "ocr"):
+        raise ValueError("mode must be 'text' or explicit opt-in 'ocr'")
     if not pdf.is_file(): raise FileNotFoundError(pdf)
     digest=hashlib.sha256(pdf.read_bytes()).hexdigest()
     info=subprocess.run(["pdfinfo",str(pdf)],check=True,capture_output=True,text=True).stdout
@@ -321,10 +327,10 @@ def extract(pdf: Path, mode="hybrid", dpi=300, diagnostics: Path|None=None):
             if row_errors:
                 errors[str(n)]="; ".join(row_errors)
     ocr_rows=[]; ocr_pages=[]
-    if mode=="ocr" or (mode=="hybrid" and len({r["unicode_codepoint"] for r in text_rows})<EXPECTED):
-        # OCR only table pages that yielded fewer than the normal 14 entries
-        # or failed text parsing. This avoids re-OCRing all 581 pages.
-        ocr_targets = range(1,pages+1) if mode=="ocr" else select_ocr_pages(
+    # OCR is never an automatic fallback. It runs only when explicitly
+    # requested and the text layer is short of the expected unique identities.
+    if mode=="ocr" and len({r["unicode_codepoint"] for r in text_rows})<EXPECTED:
+        ocr_targets = select_ocr_pages(
             page_counts, {int(number): message for number, message in errors.items()}, pages
         )
         with tempfile.TemporaryDirectory(prefix="gf0023-") as tmp:
@@ -382,7 +388,7 @@ def extract(pdf: Path, mode="hybrid", dpi=300, diagnostics: Path|None=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("--pdf",type=Path,default=PDF)
-    p.add_argument("--output",type=Path,default=OUTPUT); p.add_argument("--mode",choices=("text","ocr","hybrid"),default="hybrid")
+    p.add_argument("--output",type=Path,default=OUTPUT); p.add_argument("--mode",choices=("text","ocr"),default="text")
     p.add_argument("--ocr-dpi",type=int,default=300); p.add_argument("--diagnostics",type=Path)
     p.add_argument("--diagnostic-only",action="store_true")
     p.add_argument("--sample-only",action="store_true")
