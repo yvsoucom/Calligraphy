@@ -940,3 +940,17 @@ The user approved continuing the repair of the failing `test_retrieval_is_cached
 - Retained the regression assertions: two occurrences of the same glyph each receive their own component tree, while remote source retrieval is cached once per source URL.
 - The neighboring single-occurrence test retains its valid TSV fixture. No corpus data, source policy, or production code was changed.
 - CI must confirm the targeted regression and full workflow before this repair is considered validated. All changes remain on `research/three-layer-agi`; `master` is not modified or merged.
+
+
+## 2027-01-02 — Li Bai CWSR v1.2.2 canonical-corpus-first regeneration preparation
+
+The user approved continuing regeneration of the Li Bai 《静夜思》 Kaishu score instance using the general composer.
+
+- Updated character_knowledge_resolver.py to query the canonical Layer-2 character corpus by exact Unicode identity before inspecting Layer-1 character-specific stroke-sequence records. It resolves the corpus index entry to its shard and verifies the exact cwsr.character.U+XXXX entity ID.
+- The resolver distinguishes a valid-index not_found result from canonical_corpus_unavailable (missing/invalid index, invalid shard reference, missing shard, or index/shard inconsistency). It does not treat corpus unavailability as evidence that a glyph is absent.
+- Each score occurrence now retains a compact information.attributes.canonical_layer2_character reference containing canonical entity identity, Unicode, source-supported identity status, corpus epistemic status, record path, identity source references, and candidate decomposition IDs/status/source references/limitations. The IDS tree/raw expression is not copied into this identity pointer.
+- Existing license-cleared Layer-1 stroke-sequence claims remain a separate enrichment track; they do not redefine canonical identity. The selective CHISE/CJKVI fallback continues to run only for glyphs absent from the canonical corpus and remains fail-closed when the corpus index is unavailable.
+- Added tests for exact Unicode lookup, not_found versus unavailable status, index/shard entity mismatch, and retention of canonical identity metadata on actual score occurrences. Existing checks continue to prohibit promotion of candidate IDS data or use of removed stroke sources.
+- Retargeted the active ordinary-text Li Bai request to score ID cwsr-libai-jingyesi-kaishu-v1-2-2 and Score Version 1.2.2-draft; retained the poem text unchanged. Updated request evidence rules to require canonical Layer-2 identity first and prohibit use of pending/unreviewed GF 0023-derived claims.
+- Important generation gate: the canonical corpus is identity/decomposition knowledge, not a reviewed source of Kaishu stroke plans. The current GF 0023-derived claims are pending human review and redistribution permission is not verified; removed Hanzi Writer geometry data are not restored. The composer must continue to fail closed if any poem character lacks a determinate, permitted stroke plan. No stroke sequence is to be invented merely to force score publication.
+- Validation is pending the next Calligraphy test suite run. A score instance has not yet been generated or published. Changes remain on research/three-layer-agi; master is untouched and no merge is performed.
