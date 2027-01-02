@@ -39,6 +39,10 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
                 self.assertEqual(glyph, instance["glyph"])
                 self.assertEqual("candidate", instance["epistemic_status"])
                 self.assertTrue(instance["decomposition_candidates"])
+                self.assertTrue(all(
+                    "stroke_plan" not in form
+                    for form in instance.get("forms", [])
+                ))
 
     def test_canonical_layer2_index_distinguishes_absence_from_unavailability(self):
         with tempfile.TemporaryDirectory() as tmp:
