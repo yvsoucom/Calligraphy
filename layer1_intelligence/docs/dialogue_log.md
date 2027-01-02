@@ -966,3 +966,12 @@ Further audit found 17 reusable cwsr.character records under layer2_notation/not
 - Repository audit found the notation_instance README documents the command python -m layer2_notation.notation_instance.import_character_instances, but that module is absent from the current branch directory. The 17 generated character JSON records are present and usable; regeneration of that importer is a separate reproducibility gap and has not been silently assumed to exist.
 - The reusable character records therefore provide identity and candidate structure only. The composer still requires a determinate, source-cleared stroke plan or exact source-supported segmentation for every score occurrence. No such stroke plan is supplied by these 17 records. GF 0023 claims remain pending review and the removed Hanzi Writer dataset is unavailable under current clearance policy. Generation must fail closed until permitted stroke evidence or explicit human-authored stroke plans are supplied.
 - CI validation is pending. No score instance has been generated or published. Changes remain on research/three-layer-agi; master remains untouched.
+
+
+## 2027-01-02 — Canonical character-instance precedence in selective IDS fallback
+
+- Extended the selective CHISE/CJKVI adapter so a script-matching reusable Layer-2 cwsr.character instance also blocks remote IDS fallback, even if the broad indexed character corpus has no entry. Remote IDS is now queried only when both canonical Layer-2 sources are absent.
+- The adapter records canonical corpus and canonical character-instance hit/miss counts separately and preserves any richer decomposition provenance already attached by the character resolver rather than overwriting it with a minimal pointer.
+- Added a regression test where the corpus index misses but an exact Kaishu Layer-2 character instance exists; no external source is queried, and existing candidate decomposition metadata remains intact.
+- The current 17 Li Bai glyph records are present as candidate-only character instances. They do not supply stroke plans. The score generation gate remains intentionally closed until every character has a determinate, permitted stroke sequence or exact source-supported segmentation.
+- CI validation for the latest commit is pending. No score output has been generated or committed; master remains untouched.
