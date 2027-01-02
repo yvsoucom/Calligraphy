@@ -5,7 +5,10 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from layer1_intelligence.notation_authoring.character_knowledge_resolver import (\n    resolve_character_knowledge, _load_exact_glyph_records,\n    _load_canonical_character_record,\n)
+from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
+    resolve_character_knowledge, _load_exact_glyph_records,
+    _load_canonical_character_record,
+)
 from layer1_intelligence.notation_authoring.general_cwsr_composer import load_text_request, compose_score
 
 ROOT = Path(__file__).resolve().parents[3]
