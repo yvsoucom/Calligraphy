@@ -2085,11 +2085,10 @@ def compose_score(
         script_profile=request.script_profile, character_form=target_character_form,
         enabled=request.auto_decompose_components,
     )
-    # Multi-source IDS comparison checks every exact-glyph occurrence, including
-    # those with pre-existing reviewed trees. It never overwrites explicit/reviewed
-    # trees; for other glyphs it selects the highest-rated applicable IDS candidate,
-    # retaining conflicting, atomic and unparsed assertions without assigning
-    # calligraphic stroke ownership or character-form class.
+    # Canonical Layer-2 character identity is checked before external IDS fallback.
+    # CHISE/CJKVI are queried only for exact glyphs absent from the canonical corpus;
+    # retrieved structures remain candidate elements and never assign stroke
+    # ownership, stroke order, or character-form class.
     component_tree_coverage["multi_source_ids"] = apply_multi_source_decomposition(
         score, effective_knowledge_root, script_profile=request.script_profile,
         language=request.language, enabled=request.auto_decompose_components,

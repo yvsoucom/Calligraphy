@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.0.0",
-  "assessed_on": "2026-12-28",
+  "registry_version": "1.1.0",
+  "assessed_on": "2027-01-02",
   "branch": "research/three-layer-agi",
   "title": "Character decomposition and glyph-structure source registry",
   "rating_scale": {
@@ -51,7 +51,15 @@
       ],
       "lineage": "Core CHISE IDS corpus; some data are derived from or expanded using CDP materials.",
       "license": "GPL-2.0-or-later for the IDS package as documented by CHISE-derived distributions; confirm exact file terms before redistribution.",
-      "recommended_use": "High-priority structural reference; retain exact IDS and entity references."
+      "recommended_use": "High-priority structural reference; retain exact IDS and entity references.",
+      "runtime_retrieval": {
+        "status": "integrated_on_demand",
+        "repository": "https://github.com/chise/ids",
+        "upstream": "https://gitlab.chise.org/CHISE/ids",
+        "revision": "0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc",
+        "file_selection": "Exact codepoint range selects one IDS-UCS file; no local snapshot is stored.",
+        "license_scope": "GPL-2.0-or-later; preserve source attribution and provenance."
+      }
     },
     {
       "id": "kanji_database_project_ids",
@@ -103,7 +111,15 @@
       ],
       "lineage": "CHISE-derived IDS data, with additional project curation and extensions.",
       "license": "ids.txt follows CHISE terms; other data are documented as GPL-2.0. Check file-specific terms.",
-      "recommended_use": "Strong practical IDS source; count inherited CHISE data as one lineage, not an independent corroboration."
+      "recommended_use": "Strong practical IDS source; count inherited CHISE data as one lineage, not an independent corroboration.",
+      "runtime_retrieval": {
+        "status": "integrated_on_demand",
+        "repository": "https://github.com/cjkvi/cjkvi-ids",
+        "revision": "86b4d16159f0079437870408f0ca186e529015db",
+        "file": "ids.txt",
+        "file_lineage": "CHISE-derived; same lineage group as CHISE-IDS.",
+        "license_scope": "ids.txt follows CHISE terms; preserve source attribution and provenance."
+      }
     },
     {
       "id": "babelstone_ids",
@@ -332,5 +348,12 @@
     "Preserve alternative decompositions and script/region/glyph variants rather than flattening them into one universal structure.",
     "Rights clearance is separate from trust rating; do not redistribute data until file-level license obligations are resolved."
   ],
-  "license_notice": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License."
+  "license_notice": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
+  "retrieval_policy": {
+    "mode": "selective_on_demand_character_lookup",
+    "canonical_precedence": "The exact Unicode character index in layer2_notation/character_corpus/indexes/index.json is checked first. External IDS lookup is skipped whenever the canonical Layer-2 record exists, even if optional decomposition claims are incomplete.",
+    "storage": "No complete third-party IDS dataset or raw source row is bundled or cached. Exact retrieved expressions are parsed transiently and represented as candidate component elements with source URL, pinned revision, locator, license and expression hash.",
+    "review": "Retrieved structures remain candidates and do not establish etymology, calligraphic component membership, stroke ownership, stroke order or character-form classification.",
+    "lineage": "CHISE-IDS and cjkvi-ids ids.txt share CHISE lineage; agreement between them is not independent corroboration."
+  }
 }

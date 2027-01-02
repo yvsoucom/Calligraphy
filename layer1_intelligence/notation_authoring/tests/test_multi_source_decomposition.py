@@ -1,13 +1,45 @@
-"""Parser tests for IDS syntax; no third-party cross-source data is bundled."""
+"""Tests for corpus-first, selective remote IDS candidate retrieval."""
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
 from layer1_intelligence.notation_authoring.multi_source_decomposition import (
-    SNAPSHOT_RELATIVE_PATH, parse_ids_expression, _target_region,
+    apply_multi_source_decomposition,
+    parse_ids_expression,
+    _target_region,
 )
 
 
 class MultiSourceDecompositionTests(unittest.TestCase):
+    def _roots(self, *, canonical=()):
+        temp = tempfile.TemporaryDirectory()
+        root = Path(temp.name)
+        knowledge = root / "layer1_intelligence" / "knowledge"
+        (knowledge / "sources/calligraphy/source_registry").mkdir(parents=True)
+        registry = {
+            "sources": [
+                {"id": "chise_ids", "name": "CHISE-IDS", "trust_rating": 4.7},
+                {"id": "cjkvi_ids", "name": "CJKVI-IDS", "trust_rating": 4.4},
+            ]
+        }
+        (knowledge / "sources/calligraphy/source_registry/decomposition_datasets.json").write_text(
+            json.dumps(registry), encoding="utf-8"
+        )
+        index_path = root / "layer2_notation/character_corpus/indexes/index.json"
+        index_path.parent.mkdir(parents=True)
+        entries = [{"unicode": f"U+{ord(glyph):04X}", "file": "shards/test.json"} for glyph in canonical]
+        index_path.write_text(json.dumps({"entries": entries}), encoding="utf-8")
+        return temp, root, knowledge
+
+    def _score(self, glyph):
+        return {
+            "provenance": [],
+            "work": {"pages": [{"lines": [{"characters": [
+                {"character_id": "c1", "glyph": glyph, "information": {}}
+            ]}]}]},
+        }
+
     def test_parse_binary_and_nested_ids(self):
         tree = parse_ids_expression("⿱⿰亡月王")
         self.assertEqual(tree["operator"], "⿱")
@@ -17,8 +49,9 @@ class MultiSourceDecompositionTests(unittest.TestCase):
         tree = parse_ids_expression("⿲男女男")
         self.assertEqual(len(tree["children"]), 3)
 
-    def test_atomic_entry_is_not_a_decomposition(self):
+    def test_atomic_and_extended_expression_are_not_promoted(self):
         self.assertIsNone(parse_ids_expression("乡"))
+        self.assertIsNone(parse_ids_expression("&U-i001+2FF1;千北"))
 
     def test_trailing_noise_is_rejected(self):
         self.assertIsNone(parse_ids_expression("⿰日月extra"))
@@ -28,10 +61,100 @@ class MultiSourceDecompositionTests(unittest.TestCase):
         self.assertEqual(_target_region("zh-TW"), "T")
         self.assertIsNone(_target_region("en"))
 
-    def test_mixed_license_snapshot_is_not_bundled(self):
-        repo_root = Path(__file__).resolve().parents[3]
-        snapshot_path = repo_root / "layer1_intelligence" / "knowledge" / SNAPSHOT_RELATIVE_PATH
-        self.assertFalse(snapshot_path.exists())
+    def test_canonical_layer2_record_prevents_external_lookup(self):
+        temp, root, knowledge = self._roots(canonical=["明"])
+        self.addCleanup(temp.cleanup)
+        calls = []
+        score = self._score("明")
+        report = apply_multi_source_decomposition(
+            score, knowledge, script_profile="kaishu", language="zh-Hans",
+            source_fetcher=lambda url: calls.append(url) or "",
+            repo_root=root,
+        )
+        self.assertEqual(report["canonical_corpus_hits"], 1)
+        self.assertEqual(report["trees_attached"], 0)
+        self.assertEqual(calls, [])
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        self.assertEqual(
+            character["information"]["attributes"]["layer2_character_corpus"]["status"],
+            "canonical_record_present",
+        )
+
+    def test_absent_canonical_record_retrieves_both_sources_as_candidate_elements(self):
+        temp, root, knowledge = self._roots()
+        self.addCleanup(temp.cleanup)
+        urls = []
+        def fetcher(url):
+            urls.append(url)
+            return "U+9F8D\t龍\t⿰月龍\n"
+        score = self._score("龍")
+        report = apply_multi_source_decomposition(
+            score, knowledge, script_profile="kaishu", language="zh-Hant",
+            source_fetcher=fetcher, repo_root=root,
+        )
+        self.assertEqual(report["canonical_corpus_misses"], 1)
+        self.assertEqual(report["trees_attached"], 1)
+        self.assertEqual(len(urls), 2)
+        tree = score["work"]["pages"][0]["lines"][0]["characters"][0]["component_tree"]
+        self.assertEqual(tree["root"]["decomposition_status"], "candidate")
+        self.assertIn("chise_ids", tree["notes"])
+        self.assertEqual(len(tree["source_records"]), 2)
+        self.assertEqual(
+            {item["source_profile"] for item in tree["source_records"]},
+            {"chise_ids", "cjkvi_ids"},
+        )
+        self.assertNotIn("⿰月龍", json.dumps(tree))
+
+    def test_retrieval_is_cached_but_each_occurrence_gets_its_own_tree(self):
+        temp, root, knowledge = self._roots()
+        self.addCleanup(temp.cleanup)
+        calls = []
+        score = self._score("龍")
+        score["work"]["pages"][0]["lines"][0]["characters"].append(
+            {"character_id": "c2", "glyph": "龍", "information": {}}
+        )
+        def fetcher(url):
+            calls.append(url)
+            return "U+9F8D\\t龍\\t⿰月龍\\n"
+        report = apply_multi_source_decomposition(
+            score, knowledge, script_profile="kaishu",
+            source_fetcher=fetcher, repo_root=root,
+        )
+        chars = score["work"]["pages"][0]["lines"][0]["characters"]
+        self.assertEqual(report["trees_attached"], 2)
+        self.assertTrue(all("component_tree" in item for item in chars))
+        self.assertEqual(len(calls), 2)
+
+    def test_verified_independent_character_is_not_decomposed(self):
+        temp, root, knowledge = self._roots()
+        self.addCleanup(temp.cleanup)
+        score = self._score("一")
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        character["character_form_type"] = "independent"
+        character["character_form_evidence"] = {"evidence_status": "verified"}
+        calls = []
+        report = apply_multi_source_decomposition(
+            score, knowledge, script_profile="kaishu",
+            source_fetcher=lambda url: calls.append(url) or "",
+            repo_root=root,
+        )
+        self.assertEqual(report["verified_independent_characters_skipped"], 1)
+        self.assertEqual(calls, [])
+        self.assertNotIn("component_tree", character)
+
+    def test_missing_canonical_index_fails_closed(self):
+        temp, root, knowledge = self._roots()
+        self.addCleanup(temp.cleanup)
+        index_path = root / "layer2_notation/character_corpus/indexes/index.json"
+        index_path.unlink()
+        calls = []
+        report = apply_multi_source_decomposition(
+            self._score("龍"), knowledge, script_profile="kaishu",
+            source_fetcher=lambda url: calls.append(url) or "",
+            repo_root=root,
+        )
+        self.assertEqual(report["status"], "canonical_corpus_unavailable")
+        self.assertEqual(calls, [])
 
 
 if __name__ == "__main__":

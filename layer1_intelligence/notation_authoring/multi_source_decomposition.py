@@ -1,16 +1,23 @@
-"""Resolve exact-glyph IDS structures from explicitly license-cleared snapshots.
+"""Retrieve exact-glyph IDS candidates from remote references on demand.
 
-Only exact-glyph entries from MIT, CC0 or Public-Domain source datasets can enter
-MIT-distributed score instances. Source trust selects a preferred description
-only after exact glyph and regional scope matching. This module does not infer
-calligraphic stroke ownership or character-form class.
+The canonical Layer-2 character corpus is checked first. External IDS is consulted
+only when the exact Unicode character is absent from that corpus. Retrieved IDS
+is converted into candidate component elements; raw dataset rows are never
+persisted in the repository or copied into score source records.
+
+CHISE-IDS and CJKVI ids.txt share lineage: CJKVI documents ids.txt as CHISE-derived.
+Agreement between them is therefore one lineage, not independent corroboration.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 IDC_ARITY = {
     "⿰": 2, "⿱": 2, "⿴": 2, "⿵": 2, "⿶": 2, "⿷": 2,
@@ -26,31 +33,61 @@ IDC_POSITION = {
     "⿺": ["enclosing", "enclosed"], "⿻": ["overlay", "underlay"],
     "⿼": ["enclosing", "enclosed"], "⿽": ["enclosing", "enclosed"],
 }
-SNAPSHOT_RELATIVE_PATH = Path("sources/calligraphy/decomposition_datasets/li_bai_ids_crosscheck_v1.json")
 REGISTRY_RELATIVE_PATH = Path("sources/calligraphy/source_registry/decomposition_datasets.json")
+CORPUS_INDEX_RELATIVE_PATH = Path("layer2_notation/character_corpus/indexes/index.json")
+
+CHISE_REVISION = "0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc"
+CJKVI_REVISION = "86b4d16159f0079437870408f0ca186e529015db"
+CHISE_RAW_BASE = f"https://raw.githubusercontent.com/chise/ids/{CHISE_REVISION}/"
+CJKVI_IDS_URL = (
+    f"https://raw.githubusercontent.com/cjkvi/cjkvi-ids/{CJKVI_REVISION}/ids.txt"
+)
+
+# Source files are selected by codepoint range; no complete dataset is checked in.
+CHISE_FILE_RANGES = (
+    (0x3400, 0x4DB5, "IDS-UCS-Ext-A.txt"),
+    (0x4E00, 0x9FA5, "IDS-UCS-Basic.txt"),
+    (0xF900, 0xFA2D, "IDS-UCS-Compat.txt"),
+    (0x20000, 0x21FFF, "IDS-UCS-Ext-B-1.txt"),
+    (0x22000, 0x23FFF, "IDS-UCS-Ext-B-2.txt"),
+    (0x24000, 0x25FFF, "IDS-UCS-Ext-B-3.txt"),
+    (0x26000, 0x27FFF, "IDS-UCS-Ext-B-4.txt"),
+    (0x28000, 0x29FFF, "IDS-UCS-Ext-B-5.txt"),
+    (0x2A000, 0x2A6D6, "IDS-UCS-Ext-B-6.txt"),
+    (0x2A700, 0x2B738, "IDS-UCS-Ext-C.txt"),
+    (0x2B740, 0x2B81D, "IDS-UCS-Ext-D.txt"),
+    (0x2B820, 0x2CEA1, "IDS-UCS-Ext-E.txt"),
+    (0x2CEB0, 0x2EBE0, "IDS-UCS-Ext-F.txt"),
+    (0x30000, 0x3134A, "IDS-UCS-Ext-G.txt"),
+    (0x31350, 0x323AF, "IDS-UCS-Ext-H.txt"),
+    (0x2EBF0, 0x2EE5D, "IDS-UCS-Ext-I.txt"),
+    (0x2F800, 0x2FA1D, "IDS-UCS-Compat-Supplement.txt"),
+)
+
+SourceFetcher = Callable[[str], str]
 
 
-def _read_json(path: Path) -> dict[str, Any]:
+def _read_json(path: Path) -> dict[str, Any] | None:
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-        raise ValueError(f"Cannot load decomposition source data: {path}") from exc
-    if not isinstance(data, dict):
-        raise ValueError(f"Decomposition source data must be a JSON object: {path}")
-    return data
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return None
+    return value if isinstance(value, dict) else None
 
 
-def _clean_ids(value: str) -> str:
-    value = value.strip()
-    if value.startswith("^"):
-        value = value[1:]
-    value = re.sub(r"\$\([^)]*\)$", "", value)
-    return value.strip()
+def _fetch_text(url: str, *, timeout: float = 8.0) -> str:
+    request = Request(url, headers={"User-Agent": "Calligraphy-CWSR-IDS-Resolver/1.0"})
+    with urlopen(request, timeout=timeout) as response:
+        return response.read().decode("utf-8")
 
 
 def parse_ids_expression(expression: str) -> dict[str, Any] | None:
-    """Parse a strict Unicode IDS expression; return None for atomic/unsupported data."""
-    value = _clean_ids(expression)
+    """Parse a strict Unicode IDS expression; unsupported extensions stay unresolved."""
+    value = expression.strip()
+    if value.startswith("^"):
+        value = value[1:]
+    value = re.sub(r"\$\([^)]*\)$", "", value).strip()
+    value = re.sub(r"\[[A-Z]+\]$", "", value).strip()
     if not value or value[0] not in IDC_ARITY:
         return None
     cursor = 0
@@ -71,9 +108,7 @@ def parse_ids_expression(expression: str) -> dict[str, Any] | None:
         root = parse_node()
     except (ValueError, RecursionError):
         return None
-    if cursor != len(value):
-        return None
-    return root
+    return root if cursor == len(value) else None
 
 
 def _target_region(language: str | None) -> str | None:
@@ -86,31 +121,13 @@ def _target_region(language: str | None) -> str | None:
     return None
 
 
-def _source_ratings(registry: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    return {item["id"]: item for item in registry.get("sources", [])
-            if isinstance(item, dict) and isinstance(item.get("id"), str)}
-
-
-def _applicable_variants(source_record: dict[str, Any], region: str | None) -> list[dict[str, Any]]:
-    variants = source_record.get("variants")
-    if isinstance(variants, list):
-        eligible = []
-        for item in variants:
-            if not isinstance(item, dict) or not isinstance(item.get("ids"), str):
-                continue
-            regions = item.get("regions", [])
-            if region and regions and region != "unspecified" and region not in regions:
-                continue
-            eligible.append(item)
-        return eligible
-    expression = source_record.get("ids_expression")
-    return [{"ids": expression, "regions": [], "variant_role": "primary"}] if isinstance(expression, str) else []
-
-
 def _tree_node(parsed: dict[str, Any], occurrence_id: str, path: str = "root") -> dict[str, Any]:
     if "operator" not in parsed:
-        return {"node_id": f"{occurrence_id}:ids:{path}", "glyph": parsed["glyph"],
-                "decomposition_status": "candidate"}
+        return {
+            "node_id": f"{occurrence_id}:ids:{path}",
+            "glyph": parsed["glyph"],
+            "decomposition_status": "candidate",
+        }
     operator = parsed["operator"]
     children = []
     for index, child in enumerate(parsed["children"]):
@@ -118,220 +135,352 @@ def _tree_node(parsed: dict[str, Any], occurrence_id: str, path: str = "root") -
         node["position"] = IDC_POSITION[operator][index]
         children.append(node)
     return {
-        "node_id": f"{occurrence_id}:ids:{path}", "glyph": parsed["glyph"],
+        "node_id": f"{occurrence_id}:ids:{path}",
+        "glyph": operator,
         "relation_operator": operator,
         "operand_order": list(range(1, len(children) + 1)),
-        "children": children, "decomposition_status": "candidate",
+        "children": children,
+        "decomposition_status": "candidate",
     }
+
+
+def _canonical_corpus_index(repo_root: Path) -> tuple[dict[str, dict[str, Any]] | None, str]:
+    path = repo_root / CORPUS_INDEX_RELATIVE_PATH
+    data = _read_json(path)
+    if data is None or not isinstance(data.get("entries"), list):
+        return None, "unavailable_or_invalid"
+    index = {}
+    for item in data["entries"]:
+        if isinstance(item, dict) and isinstance(item.get("unicode"), str):
+            index[item["unicode"].upper()] = item
+    return index, "available"
+
+
+def _canonical_entry_for_glyph(
+    glyph: str, index: dict[str, dict[str, Any]]
+) -> dict[str, Any] | None:
+    return index.get(f"U+{ord(glyph):04X}")
+
+
+def _chise_url_for_glyph(glyph: str) -> str | None:
+    codepoint = ord(glyph)
+    if codepoint in {0xFA1F, 0xFA23}:
+        return CHISE_RAW_BASE + "IDS-UCS-Ext-A.txt"
+    for first, last, filename in CHISE_FILE_RANGES:
+        if first <= codepoint <= last:
+            return CHISE_RAW_BASE + filename
+    return None
+
+
+def _parse_source_lines(
+    text: str, glyph: str, *, source_id: str, url: str,
+    revision: str, lineage_group: str, license_text: str,
+) -> list[dict[str, Any]]:
+    codepoint = ord(glyph)
+    wanted_codepoints = {f"U+{codepoint:04X}"}
+    if codepoint > 0xFFFF:
+        wanted_codepoints.add(f"U-{codepoint:08X}")
+    records = []
+    for line_number, line in enumerate(text.splitlines(), start=1):
+        if not line or line.startswith("#") or line.startswith(";;"):
+            continue
+        fields = line.split("\t")
+        if len(fields) < 3 or fields[0].upper() not in wanted_codepoints or fields[1] != glyph:
+            continue
+        for column, raw_expression in enumerate(fields[2:], start=3):
+            apparent = raw_expression.startswith("@apparent=")
+            expression = raw_expression[len("@apparent="):] if apparent else raw_expression
+            expression = expression.strip()
+            if not expression:
+                continue
+            # Region tags are source annotations, not part of the IDS grammar.
+            region_match = re.search(r"\[([A-Z]+)\]$", expression)
+            regions = list(region_match.group(1)) if region_match else []
+            normalized = re.sub(r"\[[A-Z]+\]$", "", expression).strip()
+            parsed = parse_ids_expression(normalized)
+            records.append({
+                "source_id": source_id,
+                "line_number": line_number,
+                "column": column,
+                "ids_sha256": hashlib.sha256(expression.encode("utf-8")).hexdigest(),
+                "parsed": parsed,
+                "expression_present": True,
+                "variant_role": "apparent" if apparent else ("regional" if regions else "primary"),
+                "regions": regions,
+                "source_url": url,
+                "source_revision": revision,
+                "lineage_group": lineage_group,
+                "license": license_text,
+            })
+    return records
+
+
+def _source_definitions(glyph: str) -> list[dict[str, str]]:
+    chise_url = _chise_url_for_glyph(glyph)
+    sources = []
+    if chise_url:
+        sources.append({
+            "source_id": "chise_ids",
+            "url": chise_url,
+            "revision": CHISE_REVISION,
+            "lineage_group": "chise_ids",
+            "license": "GPL-2.0-or-later; CHISE IDS package license; source data retained as attributed candidate evidence.",
+            "trust_rating": "4.7",
+        })
+    sources.append({
+        "source_id": "cjkvi_ids",
+        "url": CJKVI_IDS_URL,
+        "revision": CJKVI_REVISION,
+        "lineage_group": "chise_ids",
+        "license": "ids.txt follows CHISE terms (GPL-2.0-or-later); file-specific terms apply.",
+        "trust_rating": "4.4",
+    })
+    return sources
+
+
+def _registry_metadata(knowledge_root: Path) -> dict[str, dict[str, Any]]:
+    data = _read_json(Path(knowledge_root) / REGISTRY_RELATIVE_PATH) or {}
+    return {
+        item["id"]: item for item in data.get("sources", [])
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+
+
+def _fetch_candidates(
+    glyph: str, *, language: str | None, fetcher: SourceFetcher,
+    cache: dict[str, str],
+) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    region = _target_region(language)
+    candidates: list[dict[str, Any]] = []
+    source_status: list[dict[str, str]] = []
+    for source in _source_definitions(glyph):
+        try:
+            if source["url"] not in cache:
+                cache[source["url"]] = fetcher(source["url"])
+            records = _parse_source_lines(
+                cache[source["url"]], glyph,
+                source_id=source["source_id"], url=source["url"],
+                revision=source["revision"], lineage_group=source["lineage_group"],
+                license_text=source["license"],
+            )
+            applicable = [
+                item for item in records
+                if not item["regions"] or not region or region in item["regions"]
+            ]
+            source_status.append({
+                "source_id": source["source_id"],
+                "status": "matched" if applicable else ("record_without_applicable_region" if records else "no_exact_record"),
+            })
+            for item in applicable:
+                item["trust_rating"] = float(source["trust_rating"])
+                candidates.append(item)
+        except (HTTPError, URLError, TimeoutError, OSError, UnicodeError, ValueError) as exc:
+            source_status.append({
+                "source_id": source["source_id"],
+                "status": "unavailable",
+                "reason": type(exc).__name__,
+            })
+    return candidates, source_status
 
 
 def apply_multi_source_decomposition(
     score: dict[str, Any], knowledge_root: Path, *, script_profile: str,
     language: str | None = None, enabled: bool = True,
+    source_fetcher: SourceFetcher | None = None,
+    repo_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Attach highest-trust exact-glyph IDS as a candidate; preserve all source conflicts."""
-    report = {"enabled": enabled, "examined_occurrences": 0, "matched_occurrences": 0,
-              "trees_attached": 0, "preexisting_trees_not_overwritten": 0,
-              "atomic_or_unexpanded": 0, "unmatched_occurrences": 0,
-              "conflict_occurrences": [], "unparsed_source_occurrences": [],
-              "source_snapshot": str(SNAPSHOT_RELATIVE_PATH),
-              "selection_policy": "exact glyph and applicable region first; highest source-trust rating selects preferred IDS; all alternatives retained; source lineage is not counted as independent votes",
-              "limitations": ["IDS describes graphic structure, not calligraphic component theory.",
-                              "No stroke ownership, component-local stroke order, or character-form classification is inferred."]}
-    if not enabled:
-        return report
-    snapshot_path = Path(knowledge_root) / SNAPSHOT_RELATIVE_PATH
-    registry_path = Path(knowledge_root) / REGISTRY_RELATIVE_PATH
-    if not snapshot_path.is_file() or not registry_path.is_file():
-        report["status"] = "source_snapshot_unavailable"
-        return report
-    snapshot = _read_json(snapshot_path)
-    registry = _read_json(registry_path)
-    ratings = _source_ratings(registry)
-    def cleared_license(value: Any) -> bool:
-        text = str(value or "").casefold()
-        if "public domain" in text or "cc0" in text or "cc-zero" in text:
-            return True
-        if "mit" not in text:
-            return False
-        return not any(term in text for term in (
-            "gpl", "lgpl", "agpl", "cc by", "cc-by", "sharealike", "unknown",
-            "inspect and preserve", "select and preserve", "separate terms", "data license",
-        ))
-    licensed_source_ids = {
-        item.get("id") for item in registry.get("sources", [])
-        if isinstance(item, dict) and item.get("id") and cleared_license(item.get("license"))
+    """Attach exact-glyph remote IDS as candidate component elements, corpus-first."""
+    report: dict[str, Any] = {
+        "enabled": enabled,
+        "examined_occurrences": 0,
+        "canonical_corpus_hits": 0,
+        "canonical_corpus_misses": 0,
+        "trees_attached": 0,
+        "preexisting_trees_not_overwritten": 0,
+        "verified_independent_characters_skipped": 0,
+        "atomic_or_unexpanded": 0,
+        "unmatched_occurrences": 0,
+        "conflict_occurrences": [],
+        "source_failures": [],
+        "source_status": [],
+        "selection_policy": (
+            "canonical Layer-2 exact Unicode record takes precedence; remote IDS is queried "
+            "only when that record is absent; highest-rated applicable parseable candidate "
+            "is represented as authored component elements; all alternatives and lineage "
+            "are retained; CHISE and CHISE-derived CJKVI are one lineage"
+        ),
+        "limitations": [
+            "IDS describes graphic structure, not calligraphic component theory.",
+            "No stroke ownership, component-local stroke order, or character-form class is inferred.",
+            "CHISE and CJKVI ids.txt are related sources and are not independent confirmations.",
+            "Raw source rows are retrieved transiently and are not bundled or copied into score source_records.",
+        ],
     }
-    entries = []
-    excluded_source_ids = set()
-    for raw_entry in snapshot.get("entries", []):
-        if not isinstance(raw_entry, dict):
-            continue
-        entry = dict(raw_entry)
-        eligible = []
-        for source_item in raw_entry.get("sources", []):
-            if not isinstance(source_item, dict):
-                continue
-            source_id = source_item.get("source_id")
-            if source_id in licensed_source_ids:
-                eligible.append(source_item)
-            elif source_id:
-                excluded_source_ids.add(source_id)
-        entry["sources"] = eligible
-        if eligible:
-            entries.append(entry)
-    report["license_policy"] = "Only explicit MIT, CC0 or Public-Domain source datasets may contribute records to an MIT-distributed score."
-    report["excluded_non_mit_source_ids"] = sorted(excluded_source_ids)
-    index = {item.get("glyph"): item for item in entries if isinstance(item, dict)}
-    region = _target_region(language)
+    if not enabled:
+        report["status"] = "disabled"
+        return report
+
+    root = Path(repo_root) if repo_root is not None else Path(knowledge_root).resolve().parents[1]
+    corpus_index, corpus_status = _canonical_corpus_index(root)
+    report["canonical_corpus_status"] = corpus_status
+    if corpus_index is None:
+        # Fail closed: without a working canonical index, do not consult external IDS.
+        report["status"] = "canonical_corpus_unavailable"
+        return report
+
+    fetcher = source_fetcher or _fetch_text
+    network_cache: dict[str, str] = {}
+    registry = _registry_metadata(Path(knowledge_root))
     provenance = score.setdefault("provenance", [])
-    for source_id in ("cjkvi_ids", "babelstone_ids", "yi_bai_ids"):
-        metadata = ratings.get(source_id)
-        if metadata and not any(
-            isinstance(item, dict) and item.get("provenance_id") == f"prov-decomposition-{source_id}"
-            for item in provenance
-        ):
-            provenance.append({
-                "provenance_id": f"prov-decomposition-{source_id}",
-                "epistemic_status": "sourced",
-                "source": metadata.get("name", source_id),
-                "description": (
-                    f"Exact-glyph IDS source snapshot {snapshot.get('snapshot_id', 'unknown')}; "
-                    f"upstream revision {snapshot.get('sources', {}).get(source_id, {}).get('revision', 'unspecified')}; "
-                    "source trust rating is suitability metadata, not per-entry certainty."
-                ),
-            })
+    retrieval_cache: dict[str, tuple[list[dict[str, Any]], list[dict[str, str]]]] = {}
 
     for page in score.get("work", {}).get("pages", []):
         for line in page.get("lines", []):
             for character in line.get("characters", []):
                 report["examined_occurrences"] += 1
-                preexisting_tree = isinstance(character.get("component_tree"), dict)
                 glyph = character.get("glyph")
-                entry = index.get(glyph)
-                if not entry:
+                if not isinstance(glyph, str) or len(glyph) != 1:
                     report["unmatched_occurrences"] += 1
                     continue
-                report["matched_occurrences"] += 1
-                source_candidates = []
-                source_assertions = []
-                retained_records = []
-                for source_item in entry.get("sources", []):
-                    if not isinstance(source_item, dict):
-                        continue
-                    source_id = source_item.get("source_id")
-                    metadata = ratings.get(source_id, {})
-                    rating = metadata.get("trust_rating", 0)
-                    for variant in _applicable_variants(source_item, region):
-                        ids = variant["ids"]
-                        retained_records.append({
-                            "glyph": glyph,
-                            "unicode_codepoint": f"U+{ord(glyph):04X}",
-                            "record_url": source_item.get("source_url", metadata.get("url", "https://example.invalid/")),
-                            "retrieved_at": snapshot.get("retrieved_at", "unknown"),
-                            "ids_expression": ids,
-                            "content_sha256": source_item.get("snapshot_sha256"),
-                            "source_profile": source_id or "unknown",
-                        })
-                        parsed = parse_ids_expression(ids) if variant.get("usable_for_tree", True) else None
-                        if parsed:
-                            source_candidates.append({
-                                "source_id": source_id, "rating": rating,
-                                "ids": ids, "parsed": parsed,
-                                "regions": variant.get("regions", []),
-                                "lineage": metadata.get("lineage", ""),
-                            })
-                            assertion_status = "parsed_decomposition"
-                        else:
-                            cleaned = _clean_ids(ids)
-                            assertion_status = (
-                                "atomic_or_unexpanded"
-                                if cleaned == glyph or not any(operator in cleaned for operator in IDC_ARITY)
-                                else "unparsed_source_expression"
-                            )
-                        source_assertions.append({
-                            "source_id": source_id, "rating": rating,
-                            "ids": ids, "evidence_status": assertion_status,
-                            "regions": variant.get("regions", []),
-                        })
 
-                normalized = {json.dumps(item["parsed"], ensure_ascii=False, sort_keys=True)
-                              for item in source_candidates}
-                has_structural_conflict = len(normalized) > 1
-                has_atomic_conflict = (
-                    bool(source_candidates)
-                    and any(item["evidence_status"] == "atomic_or_unexpanded"
-                            for item in source_assertions)
-                )
-                has_unparsed_alternative = any(
-                    item["evidence_status"] == "unparsed_source_expression"
-                    for item in source_assertions
-                )
-                has_unparsed_vs_atomic_conflict = (
-                    not source_candidates
-                    and any(item["evidence_status"] == "atomic_or_unexpanded" for item in source_assertions)
-                    and any(item["evidence_status"] == "unparsed_source_expression" for item in source_assertions)
-                )
-                has_conflict = has_structural_conflict or has_atomic_conflict or has_unparsed_vs_atomic_conflict
-                if has_unparsed_alternative:
-                    report["unparsed_source_occurrences"].append({
-                        "character_id": character.get("character_id"), "glyph": glyph,
-                        "sources": [{"source_id": item["source_id"], "rating": item["rating"],
-                                     "ids": item["ids"]} for item in source_assertions
-                                    if item["evidence_status"] == "unparsed_source_expression"],
-                        "status": "preserved_raw; not interpreted as a confirmed conflict",
+                canonical_entry = _canonical_entry_for_glyph(glyph, corpus_index)
+                if canonical_entry is not None:
+                    report["canonical_corpus_hits"] += 1
+                    character.setdefault("information", {}).setdefault("attributes", {})[
+                        "layer2_character_corpus"
+                    ] = {
+                        "status": "canonical_record_present",
+                        "unicode": f"U+{ord(glyph):04X}",
+                        "record_path": canonical_entry.get("file"),
+                        "source": "layer2_notation/character_corpus",
+                        "precedence": "authoritative_over_external_ids_fallback",
+                    }
+                    continue
+                report["canonical_corpus_misses"] += 1
+                form_evidence = character.get("character_form_evidence", {})
+                if (character.get("character_form_type") == "independent"
+                        and isinstance(form_evidence, dict)
+                        and form_evidence.get("evidence_status") == "verified"):
+                    report["verified_independent_characters_skipped"] += 1
+                    continue
+                if glyph not in retrieval_cache:
+                    retrieval_cache[glyph] = _fetch_candidates(
+                        glyph, language=language, fetcher=fetcher, cache=network_cache,
+                    )
+                    report["source_status"].append({
+                        "glyph": glyph,
+                        "sources": retrieval_cache[glyph][1],
                     })
-
-                if not source_candidates:
-                    report["atomic_or_unexpanded"] += 1
-                    if has_conflict:
-                        report["conflict_occurrences"].append({
-                            "character_id": character.get("character_id"), "glyph": glyph,
-                            "selected_source": None, "selected_rating": None,
-                            "alternatives": source_assertions,
-                            "resolution": "conflict_retained; no parseable highest-trust tree available; no tree emitted",
-                        })
+                candidates, source_status = retrieval_cache[glyph]
+                if not candidates:
+                    report["unmatched_occurrences"] += 1
+                    if any(item.get("status") == "unavailable" for item in source_status):
+                        report["source_failures"].append({"glyph": glyph, "sources": source_status})
                     continue
 
-                source_candidates.sort(key=lambda item: (item["rating"], item["source_id"]), reverse=True)
-                winner = source_candidates[0]
-                if has_conflict:
-                    report["conflict_occurrences"].append({
-                        "character_id": character.get("character_id"), "glyph": glyph,
-                        "selected_source": winner["source_id"], "selected_rating": winner["rating"],
-                        "alternatives": source_assertions,
-                        "resolution": "highest_rated_applicable_parseable_source_selected; all source assertions retained",
-                    })
-                if preexisting_tree:
-                    report["preexisting_trees_not_overwritten"] += 1
-                    continue  # explicit or reviewed exact-scope trees outrank IDS candidates
+                parsed_candidates = [item for item in candidates if item.get("parsed")]
+                if not parsed_candidates:
+                    report["atomic_or_unexpanded"] += 1
+                    continue
+
+                normalized = {
+                    json.dumps(item["parsed"], ensure_ascii=False, sort_keys=True)
+                    for item in parsed_candidates
+                }
+                source_ids = sorted({item["source_id"] for item in candidates})
+                lineage_groups = sorted({item["lineage_group"] for item in candidates})
+                has_conflict = len(normalized) > 1
+                parsed_candidates.sort(
+                    key=lambda item: (item["trust_rating"], item["source_id"]),
+                    reverse=True,
+                )
+                winner = parsed_candidates[0]
+
                 occurrence_id = character.get("character_id", f"character-{ord(glyph):X}")
+                if isinstance(character.get("component_tree"), dict):
+                    report["preexisting_trees_not_overwritten"] += 1
+                    continue
+
                 tree = _tree_node(winner["parsed"], occurrence_id)
-                # Root glyph identifies the exact character occurrence; the
-                # selected IDS expression remains in the attributed source records.
                 tree["glyph"] = glyph
                 tree["source_refs"] = [f"knowledge.source.{winner['source_id']}"]
-                tree["provenance_refs"] = [f"prov-decomposition-{winner['source_id']}"]
+                provenance_ids = []
+                retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+                for source_id in source_ids:
+                    source_item = next(item for item in candidates if item["source_id"] == source_id)
+                    provenance_id = f"prov-decomposition-{source_id}-{ord(glyph):X}"
+                    provenance_ids.append(provenance_id)
+                    metadata = registry.get(source_id, {})
+                    if not any(
+                        isinstance(item, dict) and item.get("provenance_id") == provenance_id
+                        for item in provenance
+                    ):
+                        provenance.append({
+                            "provenance_id": provenance_id,
+                            "epistemic_status": "sourced",
+                            "source": metadata.get("name", source_id),
+                            "description": (
+                                f"Selective exact-glyph retrieval for {glyph}; revision {source_item['source_revision']}; "
+                                f"locator line {source_item['line_number']}, column {source_item['column']}; "
+                                f"lineage {source_item['lineage_group']}; terms {source_item['license']}; "
+                                f"expression SHA-256 {source_item['ids_sha256']}. "
+                                "Structural candidate only; does not verify calligraphic component membership."
+                            ),
+                            "retrieved_at": retrieved_at,
+                            "sha256": source_item["ids_sha256"],
+                        })
+                tree["provenance_refs"] = provenance_ids
                 tree["notes"] = (
-                    f"Candidate IDS selected from {winner['source_id']} (source rating "
-                    f"{winner['rating']}/5) for exact glyph {glyph}. "
-                    + ("Conflicting source expressions are retained in source_records; "
-                       "selection does not prove calligraphic component membership. " if has_conflict else "")
-                    + "No stroke ownership or character-form class is inferred."
+                    f"Candidate component structure for exact glyph {glyph}, retrieved from "
+                    f"{', '.join(source_ids)}. "
+                    + ("Conflicting IDS expressions were retained in the retrieval report. " if has_conflict else "")
+                    + "Source lineage groups: " + ", ".join(lineage_groups) + ". "
+                    + "No stroke ownership, stroke order, or character-form class is inferred."
                 )
+                source_records = []
+                for item in candidates:
+                    source_records.append({
+                        "glyph": glyph,
+                        "unicode_codepoint": f"U+{ord(glyph):04X}",
+                        "record_url": item["source_url"],
+                        "retrieved_at": retrieved_at,
+                        "content_sha256": item["ids_sha256"],
+                        "source_profile": item["source_id"],
+                    })
                 character["component_tree"] = {
-                    "notation": "unicode_ids", "analysis_kind": "external_graphic_structure",
-                    "glyph_form_ref": f"source-snapshot:{snapshot.get('snapshot_id', 'unknown')}:{glyph}",
+                    "notation": "unicode_ids",
+                    "analysis_kind": "external_graphic_structure",
+                    "glyph_form_ref": f"selective-retrieval:{glyph}",
                     "script_profile": script_profile,
-                    "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                    "source_profile": "selective CHISE/CJKVI IDS retrieval; lineage-aware candidate evidence",
                     "root": tree,
-                    "source_refs": sorted({f"knowledge.source.{item['source_id']}" for item in source_assertions}),
-                    "source_records": retained_records,
-                    "provenance_refs": sorted({f"prov-decomposition-{item['source_id']}" for item in source_assertions}),
+                    "source_refs": [f"knowledge.source.{item}" for item in source_ids],
+                    "source_records": source_records,
+                    "provenance_refs": provenance_ids,
                     "notes": tree["notes"],
                 }
                 report["trees_attached"] += 1
+                if has_conflict:
+                    report["conflict_occurrences"].append({
+                        "character_id": occurrence_id,
+                        "glyph": glyph,
+                        "selected_source": winner["source_id"],
+                        "alternatives": [
+                            {
+                                "source_id": item["source_id"],
+                                "lineage_group": item["lineage_group"],
+                                "expression_sha256": item["ids_sha256"],
+                            }
+                            for item in candidates
+                        ],
+                        "resolution": "highest-rated applicable parseable candidate selected; all source assertions retained",
+                    })
+
     report["status"] = "completed"
-    report["source_ids"] = sorted({item.get("source_id") for entry in entries
-                                   for item in entry.get("sources", []) if item.get("source_id")})
+    matched_source_ids = set()
+    for glyph_result in report["source_status"]:
+        for source_result in glyph_result.get("sources", []):
+            if source_result.get("status") == "matched":
+                matched_source_ids.add(source_result["source_id"])
+    report["source_ids"] = sorted(matched_source_ids)
     return report

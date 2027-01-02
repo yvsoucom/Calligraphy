@@ -914,3 +914,18 @@ The user directed that verified/exact PDF text must be used without OCR, and app
 - Preserve the extraction diagnostics and require all 8,105 unique identities before corpus review/application. No OCR-derived or unverified data is silently promoted.
 
 This work is confined to `integration/gf0023-corpus`. The canonical corpus is not modified by the parser/workflow change itself. The next full CI run must confirm the 8,105-row result before any corpus integration. `research/three-layer-agi` and `master` remain untouched; no merge is authorized.
+
+
+## 2027-01-02 — Corpus-first selective CHISE-IDS and CJKVI-IDS retrieval
+
+The user approved integrating CHISE-IDS and CJKVI-IDS as supplementary exact-character IDS sources. This is a selective authoring/retrieval path, not a bulk corpus import.
+
+- The composer checks the canonical Layer-2 character corpus index first. If the exact Unicode character record exists, it takes precedence and external IDS retrieval is skipped even when optional decomposition knowledge is incomplete.
+- Only when the exact canonical character record is absent may the composer query CHISE-IDS and CJKVI `ids.txt`. Retrieval is exact-glyph, transient and on demand; the complete datasets and raw source rows are not bundled or persisted.
+- Parseable IDS is represented as candidate component elements in the authored score. The score retains source IDs, pinned upstream revision, source URL, line/column locator, declared license, lineage group and expression hash. Raw IDS strings are not copied into the score's source-record metadata.
+- CHISE-IDS is GPL-2.0-or-later. CJKVI `ids.txt` follows CHISE terms and is CHISE-derived. Their agreement is one lineage, not independent corroboration. File-specific terms remain explicit; neither source is relicensed as MIT.
+- IDS structure does not establish etymology, calligraphic component membership, stroke ownership, stroke order or character-form classification. All retrieved structures remain candidates and require review.
+- The general permissive-source corpus importer continues to exclude CHISE/CJKVI; this runtime authoring adapter does not alter the canonical corpus or import either dataset.
+- The Li Bai-specific IDS snapshot remains excluded from generic fallback.
+
+Implementation target: `research/three-layer-agi`. Validation must cover canonical precedence, fallback only on canonical absence, transient retrieval, source-lineage handling, candidate status, duplicate glyph occurrences, and fail-closed behavior when the canonical corpus index is unavailable. No changes to `master`.

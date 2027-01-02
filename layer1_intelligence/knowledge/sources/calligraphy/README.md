@@ -20,6 +20,7 @@ Canonical Layer-1 repository for source witnesses, institutional records, rights
 2. Bibliographic source metadata and external URLs may remain when the underlying source data are not redistributed.
 3. Default to MIT/CC0/Public-Domain assets only. A permissive non-MIT resource (for example CC BY 4.0, Taiwan OGDL 1.0 or APL) may be admitted only under an explicit multi-license decision with its own notice and attribution; it must never be relabeled MIT. Do not bundle ShareAlike, non-commercial, unlicensed, or provenance-unclear content without a separate rights review.
 4. A calligrapher attribution, work identification, source witness, and digital asset are separate facts.
+5. Narrow authoring exception: CHISE-IDS and CJKVI `ids.txt` may be queried selectively at runtime as structural references for exact characters absent from the canonical Layer-2 character corpus. The composer does not bundle the datasets or persist raw source rows; it authors candidate component elements and preserves exact source lineage, file/revision, locator, license and content hash. These sources remain GPL/CHISE-licensed references and are not relicensed as MIT. The CJKVI `ids.txt` stream is CHISE-derived and must not be counted as independent corroboration.
 
 ## Evidence handling rules
 
