@@ -560,6 +560,40 @@ def resolve_character_knowledge(
             "source_records": [],
         }
 
+        if canonical.get("status") == "found":
+            identity_source_refs = list(dict.fromkeys(
+                str(item.get("source_ref"))
+                for item in canonical.get("identity_evidence", [])
+                if isinstance(item, dict) and item.get("source_ref")
+            ))
+            canonical_summary = {
+                "entity_id": canonical.get("entity_id"),
+                "unicode": canonical.get("unicode"),
+                "entity_status": canonical.get("entity_status"),
+                "epistemic_status": canonical.get("epistemic_status"),
+                "record_source": canonical.get("record_source"),
+                "identity_source_refs": identity_source_refs,
+                "decomposition_candidates": [
+                    {
+                        "decomposition_id": item.get("decomposition_id"),
+                        "status": item.get("status"),
+                        "source_refs": item.get("source_refs", []),
+                        "limitations": item.get("limitations", []),
+                    }
+                    for item in canonical.get("decomposition_candidates", [])
+                ],
+            }
+            for page in score.get("work", {}).get("pages", []):
+                for line in page.get("lines", []):
+                    for character in line.get("characters", []):
+                        if character.get("glyph") != glyph:
+                            continue
+                        attributes = character.setdefault("information", {}).setdefault(
+                            "attributes", {}
+                        )
+                        # Store an identity/evidence pointer, not a copied IDS tree.
+                        attributes["canonical_layer2_character"] = canonical_summary
+
         valid_sequences = []
         invalid_sequence_records = []
         for path, record in sequence_matches:
