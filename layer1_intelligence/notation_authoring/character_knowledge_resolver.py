@@ -63,6 +63,78 @@ def _read_json(path: Path) -> Any | None:
         return None
 
 
+def _load_canonical_character_record(glyph: str, repo_root: Path) -> dict[str, Any]:
+    """Resolve exact Unicode identity from the canonical Layer-2 character corpus.
+
+    Corpus identity is checked before any Layer-1 character-specific enrichment.
+    A missing/unreadable index is distinct from a valid index with no exact glyph;
+    callers must not interpret an unavailable corpus as proof of character absence.
+    """
+    corpus_root = Path(repo_root) / "layer2_notation" / "character_corpus"
+    index_path = corpus_root / "indexes" / "index.json"
+    index = _read_json(index_path)
+    if not isinstance(index, dict) or not isinstance(index.get("entries"), list):
+        return {"status": "canonical_corpus_unavailable", "reason": "canonical_index_missing_or_invalid"}
+
+    unicode_id = f"U+{ord(glyph):04X}"
+    entry = next((
+        item for item in index["entries"]
+        if isinstance(item, dict) and item.get("unicode") == unicode_id
+    ), None)
+    if entry is None:
+        return {"status": "not_found", "unicode": unicode_id}
+    relative_file = entry.get("file")
+    if not isinstance(relative_file, str) or not relative_file:
+        return {"status": "canonical_corpus_unavailable", "reason": "invalid_index_file_reference", "unicode": unicode_id}
+    shard_path = corpus_root / relative_file
+    try:
+        shard_path.resolve().relative_to(corpus_root.resolve())
+    except ValueError:
+        return {"status": "canonical_corpus_unavailable", "reason": "index_file_reference_escapes_corpus", "unicode": unicode_id}
+    shard = _read_json(shard_path)
+    if not isinstance(shard, dict) or not isinstance(shard.get("records"), list):
+        return {"status": "canonical_corpus_unavailable", "reason": "character_shard_missing_or_invalid", "unicode": unicode_id}
+
+    entity_id = f"cwsr.character.{unicode_id}"
+    record = next((
+        item for item in shard["records"]
+        if isinstance(item, dict)
+        and isinstance(item.get("entity_semantics"), dict)
+        and item["entity_semantics"].get("entity_id") == entity_id
+    ), None)
+    if record is None:
+        return {"status": "canonical_corpus_unavailable", "reason": "index_record_not_found_in_shard", "unicode": unicode_id}
+
+    semantics = record["entity_semantics"]
+    decompositions = [
+        decomposition
+        for form in record.get("forms", []) if isinstance(form, dict)
+        for decomposition in form.get("decompositions", []) if isinstance(decomposition, dict)
+    ]
+    return {
+        "status": "found",
+        "unicode": unicode_id,
+        "entity_id": entity_id,
+        "entity_status": semantics.get("status"),
+        "epistemic_status": record.get("epistemic_status"),
+        "identity_definition": semantics.get("identity_definition"),
+        "names": semantics.get("names", []),
+        "identity_evidence": semantics.get("evidence", []),
+        "decomposition_candidates": [
+            {
+                "decomposition_id": item.get("decomposition_id"),
+                "status": item.get("status"),
+                "method": item.get("method"),
+                "source_refs": item.get("source_refs", []),
+                "limitations": item.get("limitations", []),
+                "tree": item.get("tree"),
+            }
+            for item in decompositions
+        ],
+        "record_source": str(shard_path.relative_to(repo_root)),
+    }
+
+
 def _script_matches(value: Any, requested: str) -> bool:
     if not isinstance(value, str) or not value.strip():
         return False
@@ -454,7 +526,14 @@ def resolve_character_knowledge(
     ))
     added_provenance: set[str] = set()
 
+    canonical_corpus_status = "available"
     for glyph in unique_glyphs:
+        # Canonical Layer-2 character identity is always resolved first. Layer-1
+        # stroke-sequence claims remain a separate, source-scoped enrichment track;
+        # they cannot replace or redefine the canonical character entity.
+        canonical = _load_canonical_character_record(glyph, repo_root)
+        if canonical.get("status") == "canonical_corpus_unavailable":
+            canonical_corpus_status = "unavailable"
         matches = _load_exact_glyph_records(glyph, request.script_profile, knowledge_root)
         sequence_matches = [
             (path, record) for path, record in matches
@@ -468,6 +547,8 @@ def resolve_character_knowledge(
         glyph_row: dict[str, Any] = {
             "glyph": glyph,
             "script_profile": request.script_profile,
+            "canonical_layer2_character": canonical,
+            "canonical_identity_status": canonical.get("status"),
             "exact_record_match_count": len(matches),
             "sequence_record_count": len(sequence_matches),
             "component_record_count": len(structure_matches),
@@ -688,7 +769,9 @@ def resolve_character_knowledge(
         occurrences.append(glyph_row)
 
     return {
-        "resolver": "exact_glyph_layer1_knowledge_with_cwsr_taxonomy_checks",
+        "resolver": "canonical_layer2_character_corpus_first_with_layer1_source_enrichment",
+        "canonical_corpus_status": canonical_corpus_status,
+        "canonical_corpus_path": "layer2_notation/character_corpus",
         "script_profile": request.script_profile,
         "unique_glyph_count": len(unique_glyphs),
         "stroke_plans_added": sum(1 for item in occurrences if item["stroke_plan_added"]),
