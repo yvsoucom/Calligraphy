@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
     resolve_character_knowledge, _load_exact_glyph_records,
-    _load_canonical_character_record,
+    _load_canonical_character_record, _load_canonical_notation_character_instance,
 )
 from layer1_intelligence.notation_authoring.general_cwsr_composer import load_text_request, compose_score
 
@@ -34,6 +34,11 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
                 record = _load_canonical_character_record(glyph, ROOT)
                 self.assertEqual("found", record["status"])
                 self.assertEqual(f"cwsr.character.U+{ord(glyph):04X}", record["entity_id"])
+                instance = _load_canonical_notation_character_instance(glyph, "kaishu", ROOT)
+                self.assertEqual("found", instance["status"])
+                self.assertEqual(glyph, instance["glyph"])
+                self.assertEqual("candidate", instance["epistemic_status"])
+                self.assertTrue(instance["decomposition_candidates"])
 
     def test_canonical_layer2_index_distinguishes_absence_from_unavailability(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -154,6 +159,11 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
             self.assertEqual("cwsr.character.U+" + f"{ord(glyph):04X}", canonical.get("entity_id"))
             self.assertEqual("candidate", canonical.get("epistemic_status"))
             self.assertTrue(canonical.get("identity_source_refs"))
+            canonical_instance = character.get("information", {}).get("attributes", {}).get(
+                "canonical_layer2_character_instance", {}
+            )
+            self.assertEqual(glyph, canonical_instance.get("glyph"))
+            self.assertEqual("candidate", canonical_instance.get("epistemic_status"))
             self.assertNotIn(
                 "source_stroke_segmentation",
                 character.get("information", {}).get("attributes", {}),
