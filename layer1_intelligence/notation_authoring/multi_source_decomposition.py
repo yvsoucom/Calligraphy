@@ -320,7 +320,29 @@ def apply_multi_source_decomposition(
         report["status"] = "disabled"
         return report
 
-    root = Path(repo_root) if repo_root is not None else Path(knowledge_root).resolve().parents[1]
+    if repo_root is not None:
+        root = Path(repo_root)
+    else:
+        resolved_knowledge_root = Path(knowledge_root).resolve()
+        root = next(
+            (
+                candidate
+                for candidate in (resolved_knowledge_root, *resolved_knowledge_root.parents)
+                if (candidate / "layer2_notation" / "character_corpus" / "indexes" / "index.json").is_file()
+                or (candidate / "layer2_notation").is_dir()
+            ),
+            None,
+        )
+        if root is None:
+            for candidate in resolved_knowledge_root.parents:
+                if candidate.name == "layer1_intelligence":
+                    root = candidate.parent
+                    break
+    if root is None:
+        report["canonical_corpus_status"] = "repository_root_unresolved"
+        report["status"] = "canonical_corpus_unavailable"
+        return report
+
     corpus_index, corpus_status = _canonical_corpus_index(root)
     report["canonical_corpus_status"] = corpus_status
     if corpus_index is None:
