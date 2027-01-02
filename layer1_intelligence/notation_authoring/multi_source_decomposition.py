@@ -412,17 +412,16 @@ def apply_multi_source_decomposition(
                     report["canonical_corpus_misses"] += 1
                 if canonical_instance is not None:
                     report["canonical_character_instance_hits"] += 1
-                    character.setdefault("information", {}).setdefault("attributes", {})[
-                        "canonical_layer2_character_instance"
-                    ] = {
-                        "record_id": canonical_instance.get("record_id"),
-                        "schema_version": canonical_instance.get("schema_version"),
-                        "glyph": glyph,
-                        "script_profile": script_profile,
-                        "epistemic_status": canonical_instance.get("epistemic_status"),
-                        "source": "layer2_notation/notation_instance/instances/characters",
-                        "precedence": "authoritative_over_external_ids_fallback",
-                    }
+                    instance_ref = character.setdefault("information", {}).setdefault(
+                        "attributes", {}
+                    ).setdefault("canonical_layer2_character_instance", {})
+                    instance_ref.setdefault("record_id", canonical_instance.get("record_id"))
+                    instance_ref.setdefault("schema_version", canonical_instance.get("schema_version"))
+                    instance_ref.setdefault("glyph", glyph)
+                    instance_ref.setdefault("script_profile", script_profile)
+                    instance_ref.setdefault("epistemic_status", canonical_instance.get("epistemic_status"))
+                    instance_ref["source"] = "layer2_notation/notation_instance/instances/characters"
+                    instance_ref["precedence"] = "authoritative_over_external_ids_fallback"
                 else:
                     report["canonical_character_instance_misses"] += 1
                 if canonical_found:
