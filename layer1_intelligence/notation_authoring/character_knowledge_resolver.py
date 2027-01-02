@@ -135,6 +135,74 @@ def _load_canonical_character_record(glyph: str, repo_root: Path) -> dict[str, A
     }
 
 
+def _load_canonical_notation_character_instance(
+    glyph: str, script_profile: str, repo_root: Path
+) -> dict[str, Any]:
+    """Load the reusable Layer-2 cwsr.character instance for an exact glyph."""
+    path = (
+        Path(repo_root) / "layer2_notation" / "notation_instance" / "instances"
+        / "characters" / f"u{ord(glyph):04x}.json"
+    )
+    record = _read_json(path)
+    if record is None:
+        return {"status": "not_found"}
+    identity = record.get("identity")
+    if (
+        record.get("schema_id") != "cwsr.character"
+        or not isinstance(identity, dict)
+        or identity.get("glyph") != glyph
+    ):
+        return {"status": "canonical_character_instance_unavailable", "reason": "invalid_or_mismatched_character_record"}
+    profiles = record.get("script_profiles", [])
+    if not isinstance(profiles, list) or script_profile not in profiles:
+        return {"status": "not_found", "reason": "script_profile_not_available"}
+
+    forms = [
+        form for form in record.get("forms", [])
+        if isinstance(form, dict)
+        and form.get("glyph") == glyph
+        and form.get("script_profile") == script_profile
+    ]
+    source_refs = record.get("source_refs", [])
+    form_source_refs = [
+        source for form in forms for source in form.get("source_refs", [])
+        if isinstance(source, dict)
+    ]
+    decompositions = [
+        decomposition
+        for form in forms
+        for decomposition in form.get("decompositions", [])
+        if isinstance(decomposition, dict)
+    ]
+    return {
+        "status": "found",
+        "record_id": record.get("record_id"),
+        "schema_version": record.get("schema_version"),
+        "glyph": glyph,
+        "script_profile": script_profile,
+        "epistemic_status": record.get("epistemic_status"),
+        "source_refs": source_refs,
+        "form_count": len(forms),
+        "decomposition_candidates": [
+            {
+                "decomposition_id": item.get("decomposition_id"),
+                "status": item.get("status"),
+                "analysis_model": item.get("analysis_model"),
+                "method": item.get("method"),
+                "source_refs": item.get("source_refs", []),
+                "limitations": item.get("limitations", []),
+                "source_components": (
+                    item.get("tree", {}).get("metadata", {}).get("source_components", [])
+                    if isinstance(item.get("tree"), dict) else []
+                ),
+            }
+            for item in decompositions
+        ],
+        "form_source_refs": form_source_refs,
+        "record_source": str(path.relative_to(repo_root)),
+    }
+
+
 def _script_matches(value: Any, requested: str) -> bool:
     if not isinstance(value, str) or not value.strip():
         return False
@@ -532,6 +600,9 @@ def resolve_character_knowledge(
         # stroke-sequence claims remain a separate, source-scoped enrichment track;
         # they cannot replace or redefine the canonical character entity.
         canonical = _load_canonical_character_record(glyph, repo_root)
+        canonical_instance = _load_canonical_notation_character_instance(
+            glyph, request.script_profile, repo_root
+        )
         if canonical.get("status") == "canonical_corpus_unavailable":
             canonical_corpus_status = "unavailable"
         matches = _load_exact_glyph_records(glyph, request.script_profile, knowledge_root)
@@ -549,6 +620,8 @@ def resolve_character_knowledge(
             "script_profile": request.script_profile,
             "canonical_layer2_character": canonical,
             "canonical_identity_status": canonical.get("status"),
+            "canonical_notation_character_instance": canonical_instance,
+            "canonical_notation_character_instance_status": canonical_instance.get("status"),
             "exact_record_match_count": len(matches),
             "sequence_record_count": len(sequence_matches),
             "component_record_count": len(structure_matches),
@@ -593,6 +666,27 @@ def resolve_character_knowledge(
                         )
                         # Store an identity/evidence pointer, not a copied IDS tree.
                         attributes["canonical_layer2_character"] = canonical_summary
+                        if canonical_instance.get("status") == "found":
+                            attributes["canonical_layer2_character_instance"] = {
+                                "record_id": canonical_instance.get("record_id"),
+                                "schema_version": canonical_instance.get("schema_version"),
+                                "glyph": canonical_instance.get("glyph"),
+                                "script_profile": canonical_instance.get("script_profile"),
+                                "epistemic_status": canonical_instance.get("epistemic_status"),
+                                "record_source": canonical_instance.get("record_source"),
+                                "source_refs": canonical_instance.get("source_refs", []),
+                                "form_source_refs": canonical_instance.get("form_source_refs", []),
+                                "decomposition_candidates": [
+                                    {
+                                        "decomposition_id": item.get("decomposition_id"),
+                                        "status": item.get("status"),
+                                        "source_refs": item.get("source_refs", []),
+                                        "limitations": item.get("limitations", []),
+                                        "source_components": item.get("source_components", []),
+                                    }
+                                    for item in canonical_instance.get("decomposition_candidates", [])
+                                ],
+                            }
 
         valid_sequences = []
         invalid_sequence_records = []
