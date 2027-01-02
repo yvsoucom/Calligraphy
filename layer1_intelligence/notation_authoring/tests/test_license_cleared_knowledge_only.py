@@ -27,6 +27,14 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
         self.assertTrue(record["identity_evidence"])
         self.assertTrue(record["record_source"].endswith("characters_0001.json"))
 
+    def test_all_unique_li_bai_poem_glyphs_exist_in_canonical_layer2_corpus(self):
+        poem = "床前明月光疑是地上霜举头望明月低头思故乡"
+        for glyph in dict.fromkeys(poem):
+            with self.subTest(glyph=glyph):
+                record = _load_canonical_character_record(glyph, ROOT)
+                self.assertEqual("found", record["status"])
+                self.assertEqual(f"cwsr.character.U+{ord(glyph):04X}", record["entity_id"])
+
     def test_canonical_layer2_index_distinguishes_absence_from_unavailability(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
