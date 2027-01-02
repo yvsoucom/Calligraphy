@@ -89,6 +89,12 @@ class MultiSourceDecompositionTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         calls = []
         score = self._score("明")
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        character["information"]["attributes"] = {
+            "canonical_layer2_character_instance": {
+                "decomposition_candidates": [{"decomposition_id": "candidate-preserved"}]
+            }
+        }
         report = apply_multi_source_decomposition(
             score, knowledge, script_profile="kaishu", language="zh-Hans",
             source_fetcher=lambda url: calls.append(url) or "",
@@ -121,6 +127,10 @@ class MultiSourceDecompositionTests(unittest.TestCase):
         instance_ref = character["information"]["attributes"]["canonical_layer2_character_instance"]
         self.assertEqual("明", instance_ref["glyph"])
         self.assertEqual("candidate", instance_ref["epistemic_status"])
+        self.assertEqual(
+            "candidate-preserved",
+            instance_ref["decomposition_candidates"][0]["decomposition_id"],
+        )
 
     def test_absent_canonical_record_retrieves_both_sources_as_candidate_elements(self):
         temp, root, knowledge = self._roots()
