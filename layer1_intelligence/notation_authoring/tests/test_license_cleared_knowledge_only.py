@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from layer1_intelligence.notation_authoring.character_knowledge_resolver import resolve_character_knowledge, _load_exact_glyph_records
+from layer1_intelligence.notation_authoring.character_knowledge_resolver import (\n    resolve_character_knowledge, _load_exact_glyph_records,\n    _load_canonical_character_record,\n)
 from layer1_intelligence.notation_authoring.general_cwsr_composer import load_text_request, compose_score
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -14,6 +14,51 @@ REQUEST = ROOT / "layer1_intelligence" / "notation_authoring" / "requests" / "li
 
 
 class LicenseClearedKnowledgeTests(unittest.TestCase):
+    def test_canonical_layer2_corpus_resolves_exact_unicode_identity(self):
+        record = _load_canonical_character_record("㐀", ROOT)
+        self.assertEqual("found", record["status"])
+        self.assertEqual("U+3400", record["unicode"])
+        self.assertEqual("cwsr.character.U+3400", record["entity_id"])
+        self.assertEqual("SOURCE_SUPPORTED", record["entity_status"])
+        self.assertEqual("candidate", record["epistemic_status"])
+        self.assertTrue(record["identity_evidence"])
+        self.assertTrue(record["record_source"].endswith("characters_0001.json"))
+
+    def test_canonical_layer2_index_distinguishes_absence_from_unavailability(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            corpus = root / "layer2_notation/character_corpus"
+            (corpus / "indexes").mkdir(parents=True)
+            (corpus / "shards").mkdir()
+            (corpus / "indexes/index.json").write_text(
+                json.dumps({"entries": []}), encoding="utf-8"
+            )
+            absent = _load_canonical_character_record("明", root)
+            self.assertEqual("not_found", absent["status"])
+
+            (corpus / "indexes/index.json").unlink()
+            unavailable = _load_canonical_character_record("明", root)
+            self.assertEqual("canonical_corpus_unavailable", unavailable["status"])
+
+    def test_canonical_index_shard_record_must_match_exact_unicode_entity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            corpus = root / "layer2_notation/character_corpus"
+            (corpus / "indexes").mkdir(parents=True)
+            (corpus / "shards").mkdir()
+            (corpus / "indexes/index.json").write_text(
+                json.dumps({"entries": [{"unicode": "U+660E", "file": "shards/one.json"}]}),
+                encoding="utf-8",
+            )
+            (corpus / "shards/one.json").write_text(
+                json.dumps({"records": [{
+                    "entity_semantics": {"entity_id": "cwsr.character.U+6607"}
+                }]}), encoding="utf-8",
+            )
+            result = _load_canonical_character_record("明", root)
+            self.assertEqual("canonical_corpus_unavailable", result["status"])
+            self.assertEqual("index_record_not_found_in_shard", result["reason"])
+
     def test_uncleared_resource_files_are_not_bundled(self):
         forbidden = [
             KNOWLEDGE / "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
