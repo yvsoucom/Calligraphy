@@ -137,6 +137,12 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
             )
             character = score["work"]["pages"][0]["lines"][0]["characters"][0]
             self.assertNotIn("stroke_plan", character)
+            canonical = character.get("information", {}).get("attributes", {}).get(
+                "canonical_layer2_character", {}
+            )
+            self.assertEqual("cwsr.character.U+" + f"{ord(glyph):04X}", canonical.get("entity_id"))
+            self.assertEqual("candidate", canonical.get("epistemic_status"))
+            self.assertTrue(canonical.get("identity_source_refs"))
             self.assertNotIn(
                 "source_stroke_segmentation",
                 character.get("information", {}).get("attributes", {}),
