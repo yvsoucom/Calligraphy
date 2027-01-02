@@ -929,3 +929,14 @@ The user approved integrating CHISE-IDS and CJKVI-IDS as supplementary exact-cha
 - The Li Bai-specific IDS snapshot remains excluded from generic fallback.
 
 Implementation target: `research/three-layer-agi`. Validation must cover canonical precedence, fallback only on canonical absence, transient retrieval, source-lineage handling, candidate status, duplicate glyph occurrences, and fail-closed behavior when the canonical corpus index is unavailable. No changes to `master`.
+
+
+## 2027-01-02 — Correct IDS retrieval test TSV fixture
+
+The user approved continuing the repair of the failing `test_retrieval_is_cached_but_each_occurrence_gets_its_own_tree` test on `research/three-layer-agi`.
+
+- The test's mocked CHISE/CJKVI response encoded tab and newline delimiters as literal backslash sequences, so the TSV parser could not split the row and no component trees were attached.
+- Corrected the fixture to return a valid TSV row with actual tab/newline escape sequences (`\t` and `\n` in Python source). The production parser and retrieval behavior were left unchanged.
+- Retained the regression assertions: two occurrences of the same glyph each receive their own component tree, while remote source retrieval is cached once per source URL.
+- The neighboring single-occurrence test retains its valid TSV fixture. No corpus data, source policy, or production code was changed.
+- CI must confirm the targeted regression and full workflow before this repair is considered validated. All changes remain on `research/three-layer-agi`; `master` is not modified or merged.
