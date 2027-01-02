@@ -162,6 +162,30 @@ def _canonical_entry_for_glyph(
     return index.get(f"U+{ord(glyph):04X}")
 
 
+def _canonical_character_instance_for_glyph(
+    glyph: str, script_profile: str, repo_root: Path
+) -> dict[str, Any] | None:
+    """Return a matching reusable Layer-2 character instance, if one exists."""
+    path = (
+        repo_root / "layer2_notation" / "notation_instance" / "instances"
+        / "characters" / f"u{ord(glyph):04x}.json"
+    )
+    record = _read_json(path)
+    if not isinstance(record, dict):
+        return None
+    identity = record.get("identity")
+    profiles = record.get("script_profiles", [])
+    if (
+        record.get("schema_id") != "cwsr.character"
+        or not isinstance(identity, dict)
+        or identity.get("glyph") != glyph
+        or not isinstance(profiles, list)
+        or script_profile not in profiles
+    ):
+        return None
+    return record
+
+
 def _chise_url_for_glyph(glyph: str) -> str | None:
     codepoint = ord(glyph)
     if codepoint in {0xFA1F, 0xFA23}:
@@ -295,6 +319,8 @@ def apply_multi_source_decomposition(
         "examined_occurrences": 0,
         "canonical_corpus_hits": 0,
         "canonical_corpus_misses": 0,
+        "canonical_character_instance_hits": 0,
+        "canonical_character_instance_misses": 0,
         "trees_attached": 0,
         "preexisting_trees_not_overwritten": 0,
         "verified_independent_characters_skipped": 0,
@@ -304,8 +330,9 @@ def apply_multi_source_decomposition(
         "source_failures": [],
         "source_status": [],
         "selection_policy": (
-            "canonical Layer-2 exact Unicode record takes precedence; remote IDS is queried "
-            "only when that record is absent; highest-rated applicable parseable candidate "
+            "canonical Layer-2 character corpus and reusable script-scoped character instances "
+            "take precedence; remote IDS is queried only when both are absent; highest-rated "
+            "applicable parseable candidate "
             "is represented as authored component elements; all alternatives and lineage "
             "are retained; CHISE and CHISE-derived CJKVI are one lineage"
         ),
@@ -366,6 +393,10 @@ def apply_multi_source_decomposition(
                     continue
 
                 canonical_entry = _canonical_entry_for_glyph(glyph, corpus_index)
+                canonical_instance = _canonical_character_instance_for_glyph(
+                    glyph, script_profile, root
+                )
+                canonical_found = canonical_entry is not None or canonical_instance is not None
                 if canonical_entry is not None:
                     report["canonical_corpus_hits"] += 1
                     character.setdefault("information", {}).setdefault("attributes", {})[
@@ -377,8 +408,25 @@ def apply_multi_source_decomposition(
                         "source": "layer2_notation/character_corpus",
                         "precedence": "authoritative_over_external_ids_fallback",
                     }
+                else:
+                    report["canonical_corpus_misses"] += 1
+                if canonical_instance is not None:
+                    report["canonical_character_instance_hits"] += 1
+                    character.setdefault("information", {}).setdefault("attributes", {})[
+                        "canonical_layer2_character_instance"
+                    ] = {
+                        "record_id": canonical_instance.get("record_id"),
+                        "schema_version": canonical_instance.get("schema_version"),
+                        "glyph": glyph,
+                        "script_profile": script_profile,
+                        "epistemic_status": canonical_instance.get("epistemic_status"),
+                        "source": "layer2_notation/notation_instance/instances/characters",
+                        "precedence": "authoritative_over_external_ids_fallback",
+                    }
+                else:
+                    report["canonical_character_instance_misses"] += 1
+                if canonical_found:
                     continue
-                report["canonical_corpus_misses"] += 1
                 form_evidence = character.get("character_form_evidence", {})
                 if (character.get("character_form_type") == "independent"
                         and isinstance(form_evidence, dict)
