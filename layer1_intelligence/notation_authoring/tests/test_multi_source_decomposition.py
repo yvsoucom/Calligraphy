@@ -89,12 +89,6 @@ class MultiSourceDecompositionTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         calls = []
         score = self._score("明")
-        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
-        character["information"]["attributes"] = {
-            "canonical_layer2_character_instance": {
-                "decomposition_candidates": [{"decomposition_id": "candidate-preserved"}]
-            }
-        }
         report = apply_multi_source_decomposition(
             score, knowledge, script_profile="kaishu", language="zh-Hans",
             source_fetcher=lambda url: calls.append(url) or "",
@@ -114,6 +108,12 @@ class MultiSourceDecompositionTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         calls = []
         score = self._score("明")
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        character["information"]["attributes"] = {
+            "canonical_layer2_character_instance": {
+                "decomposition_candidates": [{"decomposition_id": "candidate-preserved"}]
+            }
+        }
         report = apply_multi_source_decomposition(
             score, knowledge, script_profile="kaishu", language="zh-Hans",
             source_fetcher=lambda url: calls.append(url) or "",
