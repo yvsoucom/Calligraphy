@@ -86,7 +86,7 @@ class MultiSourceDecompositionTests(unittest.TestCase):
         urls = []
         def fetcher(url):
             urls.append(url)
-            return "U+9F8D" + "\t" + "龍" + "\t" + "⿰月龍" + "\n"
+            return "U+9F8D" + "\\t" + "龍" + "\\t" + "⿰月龍" + "\\n"
         score = self._score("龍")
         report = apply_multi_source_decomposition(
             score, knowledge, script_profile="kaishu", language="zh-Hant",
@@ -115,7 +115,7 @@ class MultiSourceDecompositionTests(unittest.TestCase):
         )
         def fetcher(url):
             calls.append(url)
-            return "U+9F8D\\t龍\\t⿰月龍\\n"
+            return "U+9F8D\t龍\t⿰月龍\n"
         report = apply_multi_source_decomposition(
             score, knowledge, script_profile="kaishu",
             source_fetcher=fetcher, repo_root=root,
