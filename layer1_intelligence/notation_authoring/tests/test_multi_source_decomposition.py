@@ -12,7 +12,7 @@ from layer1_intelligence.notation_authoring.multi_source_decomposition import (
 
 
 class MultiSourceDecompositionTests(unittest.TestCase):
-    def _roots(self, *, canonical=()):
+    def _roots(self, *, canonical=(), canonical_instances=()):
         temp = tempfile.TemporaryDirectory()
         root = Path(temp.name)
         knowledge = root / "layer1_intelligence" / "knowledge"
@@ -30,6 +30,29 @@ class MultiSourceDecompositionTests(unittest.TestCase):
         index_path.parent.mkdir(parents=True)
         entries = [{"unicode": f"U+{ord(glyph):04X}", "file": "shards/test.json"} for glyph in canonical]
         index_path.write_text(json.dumps({"entries": entries}), encoding="utf-8")
+        character_dir = root / "layer2_notation/notation_instance/instances/characters"
+        character_dir.mkdir(parents=True)
+        for glyph in canonical_instances:
+            record = {
+                "schema_id": "cwsr.character",
+                "schema_version": "1.2.0",
+                "record_id": f"cwsr.character.{ord(glyph):04X}.zh-Hans.standard",
+                "identity": {"glyph": glyph},
+                "script_profiles": ["kaishu"],
+                "epistemic_status": "candidate",
+                "forms": [{
+                    "glyph": glyph,
+                    "script_profile": "kaishu",
+                    "status": "candidate",
+                    "decompositions": [{
+                        "decomposition_id": f"candidate-{ord(glyph):04X}",
+                        "status": "candidate",
+                    }],
+                }],
+            }
+            (character_dir / f"u{ord(glyph):04x}.json").write_text(
+                json.dumps(record), encoding="utf-8"
+            )
         return temp, root, knowledge
 
     def _score(self, glyph):
@@ -79,6 +102,25 @@ class MultiSourceDecompositionTests(unittest.TestCase):
             character["information"]["attributes"]["layer2_character_corpus"]["status"],
             "canonical_record_present",
         )
+
+    def test_canonical_character_instance_prevents_external_ids_lookup(self):
+        temp, root, knowledge = self._roots(canonical_instances=["明"])
+        self.addCleanup(temp.cleanup)
+        calls = []
+        score = self._score("明")
+        report = apply_multi_source_decomposition(
+            score, knowledge, script_profile="kaishu", language="zh-Hans",
+            source_fetcher=lambda url: calls.append(url) or "",
+            repo_root=root,
+        )
+        self.assertEqual(report["canonical_corpus_misses"], 1)
+        self.assertEqual(report["canonical_character_instance_hits"], 1)
+        self.assertEqual(report["trees_attached"], 0)
+        self.assertEqual(calls, [])
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        instance_ref = character["information"]["attributes"]["canonical_layer2_character_instance"]
+        self.assertEqual("明", instance_ref["glyph"])
+        self.assertEqual("candidate", instance_ref["epistemic_status"])
 
     def test_absent_canonical_record_retrieves_both_sources_as_candidate_elements(self):
         temp, root, knowledge = self._roots()
